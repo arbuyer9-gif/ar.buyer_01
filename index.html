@@ -900,21 +900,87 @@
             gap: 10px;
         }
 
+        .profile-modal .history-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+        }
+
+        /* Цветовые статусы заказов */
         .order-status {
-            padding: 3px 8px;
+            padding: 4px 10px;
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            border-radius: 2px;
+            border-radius: 3px;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .status-processing { background: #d97706; color: #fff; }
-        .status-purchased { background: #2563eb; color: #fff; }
-        .status-shipping { background: #9333ea; color: #fff; }
-        .status-delivered { background: #16a34a; color: #fff; }
+        .status-processing,
+        .status-yellow {
+            background: #eab308;
+            color: #111111;
+        }
 
-        /* Исправленный скролл и позиционирование модальных окон */
+        .status-delivered,
+        .status-green {
+            background: #16a34a;
+            color: #ffffff;
+        }
+
+        .status-error,
+        .status-refund,
+        .status-cancelled,
+        .status-red {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .status-purchased {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .status-shipping {
+            background: #9333ea;
+            color: #ffffff;
+        }
+
+        .status-delay {
+            background: #f97316;
+            color: #ffffff;
+        }
+
+        .status-custom {
+            background: #0B2B20;
+            color: #D4AF37;
+            border: 1px solid #D4AF37;
+        }
+
+        .quick-status-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .quick-status-btn {
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
+            border-radius: 3px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .quick-status-btn:hover {
+            transform: translateY(-1px);
+        }
+
         .auth-modal {
             position: fixed;
             top: 0;
@@ -1325,7 +1391,18 @@
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px;">
-                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminOrdersTitle">3. Все Заказы Клиентов (Управление Статусом):</h5>
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminOrdersTitle">3. Все Заказы Клиентов (Быстрые статусы, цвета и ручной текст):</h5>
+
+                    <div style="background: var(--bg-card); padding: 12px; border: 1px solid var(--border-subtle); margin-bottom: 14px;">
+                        <div style="font-size: 11px; font-weight: 600; color: var(--brand-green); margin-bottom: 8px;">Добавить заказ клиенту вручную (по Email / WhatsApp):</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <input type="email" id="manualOrderEmail" placeholder="Email клиента (напр. client@mail.com)" style="padding: 6px 8px; font-size: 11px; flex: 1; min-width: 180px;">
+                            <input type="text" id="manualOrderItem" placeholder="Товар / запрос (напр. LV Neverfull MM)" style="padding: 6px 8px; font-size: 11px; flex: 1.5; min-width: 200px;">
+                            <input type="text" id="manualOrderPrice" placeholder="Сумма (напр. 180 000 KGS)" style="padding: 6px 8px; font-size: 11px; width: 140px;">
+                            <button type="button" class="btn-luxury btn-gold" style="padding: 6px 12px; font-size: 10px;" onclick="addManualOrderForClient()">+ Добавить заказ</button>
+                        </div>
+                    </div>
+
                     <div id="adminOrdersList" style="display: flex; flex-direction: column; gap: 10px;">
                         <p style="font-size: 11px; color: var(--text-muted);" data-i18n="adminNoOrdersText">Заказов пока нет.</p>
                     </div>
@@ -1645,13 +1722,13 @@
             <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 20px;" data-i18n="vipModalDesc">Введите ваш персональный VIP-код для входа в закрытую зону релиза.</p>
             <div class="form-group">
                 <label data-i18n="labelVipCode">Ваш VIP-Код</label>
-                <input type="text" id="vipCodeInput" placeholder="7777" style="text-align: center; letter-spacing: 2px; text-transform: uppercase;">
+                <input type="text" id="vipCodeInput" placeholder="7777" style="text-align: center; letter-spacing: 2px; text-transform: uppercase;" onkeydown="if(event.key==='Enter'){event.preventDefault();submitVipCode();}">
             </div>
             <button class="btn-luxury btn-gold" style="width: 100%;" onclick="submitVipCode()" data-i18n="btnActivateVip">АКТИВИРОВАТЬ КОД</button>
         </div>
     </div>
 
-    <div class="auth-modal" id="profileModal" onclick="if(event.target===this)closeProfileModal()">
+    <div class="auth-modal profile-modal" id="profileModal" onclick="if(event.target===this)closeProfileModal()">
         <div class="auth-box">
             <button type="button" class="modal-close-btn" onclick="closeProfileModal()" aria-label="Закрыть">✕</button>
             
@@ -1712,12 +1789,31 @@
             CNY: '¥'
         };
 
-        const statusLabels = {
-            processing: { text: 'В обработке', class: 'status-processing' },
-            purchased: { text: 'Выкуплено', class: 'status-purchased' },
-            shipping: { text: 'В доставке', class: 'status-shipping' },
-            delivered: { text: 'Доставлено', class: 'status-delivered' }
-        };
+        const statusPresets = [
+            { code: 'processing', label: '🟡 В обработке', cssClass: 'status-yellow' },
+            { code: 'purchased', label: '🔵 Выкуплено', cssClass: 'status-purchased' },
+            { code: 'shipping', label: '🟣 В доставке', cssClass: 'status-shipping' },
+            { code: 'delivered', label: '🟢 Доставлено', cssClass: 'status-green' },
+            { code: 'error', label: '🔴 Произошла ошибка', cssClass: 'status-red' },
+            { code: 'delay', label: '🟠 Задержка', cssClass: 'status-delay' },
+            { code: 'refund', label: '🔴 Возврат', cssClass: 'status-red' },
+            { code: 'cancelled', label: '🔴 Отмена заказа', cssClass: 'status-red' }
+        ];
+
+        function resolveStatusBadge(statusObjOrCode) {
+            if (!statusObjOrCode) {
+                return { label: '🟡 В обработке', cssClass: 'status-yellow' };
+            }
+            if (typeof statusObjOrCode === 'object') {
+                return {
+                    label: statusObjOrCode.label || '🟡 В обработке',
+                    cssClass: statusObjOrCode.cssClass || 'status-custom'
+                };
+            }
+            const found = statusPresets.find(p => p.code === statusObjOrCode);
+            if (found) return found;
+            return { label: statusObjOrCode, cssClass: 'status-custom' };
+        }
 
         const i18n = {
             ru: {
@@ -1765,7 +1861,7 @@
                 btnCreateVip: "Создать VIP-код",
                 adminPromoTitle: "2. Управление Промокодами на скидку:",
                 btnCreatePromo: "Создать промокод",
-                adminOrdersTitle: "3. Все Заказы Клиентов (Управление Статусом):",
+                adminOrdersTitle: "3. Все Заказы Клиентов (Быстрые статусы, цвета и ручной текст):",
                 adminNoOrdersText: "Заказов пока нет.",
                 vipTitleText: "ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ",
                 vipHistoryTitle: "ИСТОРИЯ ВАШИХ VIP-ЗАКАЗОВ",
@@ -2067,7 +2163,7 @@
             }
         };
 
-        let vipDatabase = {
+        const defaultVipCodes = {
             "7777": "BLACK",
             "0000": "BLACK",
             "SILVER-100": "SILVER",
@@ -2075,6 +2171,8 @@
             "PLATINUM-300": "PLATINUM",
             "BLACK-9900": "BLACK"
         };
+
+        let vipDatabase = { ...defaultVipCodes };
 
         let promoDatabase = {
             "VIP10": 10,
@@ -2136,15 +2234,24 @@
             }
             const savedCodes = localStorage.getItem('ar_buyer_vip_codes');
             if (savedCodes) {
-                vipDatabase = JSON.parse(savedCodes);
+                try {
+                    const parsed = JSON.parse(savedCodes);
+                    vipDatabase = { ...defaultVipCodes, ...parsed };
+                } catch (_) {
+                    vipDatabase = { ...defaultVipCodes };
+                }
             }
             const savedPromos = localStorage.getItem('ar_buyer_promos');
             if (savedPromos) {
-                promoDatabase = JSON.parse(savedPromos);
+                try {
+                    promoDatabase = JSON.parse(savedPromos);
+                } catch (_) {}
             }
             const savedOrders = localStorage.getItem('ar_buyer_orders');
             if (savedOrders) {
-                userOrders = JSON.parse(savedOrders);
+                try {
+                    userOrders = JSON.parse(savedOrders);
+                } catch (_) {}
             }
             updateProfileButtonUI();
             switchLang('ru');
@@ -2513,7 +2620,7 @@
         }
 
         function loginWithEmail() {
-            const emailInput = document.getElementById('userEmailInput').value.trim();
+            const emailInput = document.getElementById('userEmailInput').value.trim().toLowerCase();
             if (!emailInput || !emailInput.includes('@')) {
                 alert('Пожалуйста, введите корректный Email адрес.');
                 return;
@@ -2544,6 +2651,44 @@
             }
         }
 
+        function getAllOrdersUnified() {
+            const allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+            const unified = [];
+
+            userOrders.forEach((o, idx) => {
+                unified.push({
+                    source: 'vip',
+                    vipIndex: idx,
+                    email: o.email || 'VIP',
+                    id: o.id,
+                    item: o.item,
+                    price: o.price,
+                    date: o.date,
+                    tier: o.tier || 'VIP',
+                    status: o.status || 'processing'
+                });
+            });
+
+            Object.keys(allOrdersDb).forEach(email => {
+                const list = Array.isArray(allOrdersDb[email]) ? allOrdersDb[email] : [];
+                list.forEach((o, idx) => {
+                    unified.push({
+                        source: 'client',
+                        email: email,
+                        clientIndex: idx,
+                        id: o.id,
+                        item: o.item,
+                        price: o.price,
+                        date: o.date,
+                        tier: 'CLIENT',
+                        status: o.status || 'processing'
+                    });
+                });
+            });
+
+            return unified;
+        }
+
         function renderClientHistory() {
             const historyListEl = document.getElementById('clientProfileHistoryList');
             if (!currentUserEmail) return;
@@ -2557,9 +2702,7 @@
             }
 
             historyListEl.innerHTML = userClientOrders.map(o => {
-                const syncedOrder = userOrders.find(item => item.id === o.id);
-                const stKey = (syncedOrder && syncedOrder.status) || o.status || 'processing';
-                const st = statusLabels[stKey] || statusLabels.processing;
+                const st = resolveStatusBadge(o.status);
 
                 return `
                     <div class="history-item">
@@ -2567,21 +2710,24 @@
                             <strong style="color: var(--brand-green);">${o.id}</strong> • ${o.item}
                             <div style="font-size: 10px; color: var(--text-muted);">${o.date} • ${o.price}</div>
                         </div>
-                        <span class="order-status ${st.class}">${st.text}</span>
+                        <span class="order-status ${st.cssClass}">${st.label}</span>
                     </div>
                 `;
             }).join('');
         }
 
         function submitVipCode() {
-            const input = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-            if (!input) {
+            const rawInput = document.getElementById('vipCodeInput').value.trim();
+            const upperInput = rawInput.toUpperCase();
+            if (!rawInput) {
                 alert('Пожалуйста, введите код.');
                 return;
             }
 
-            if (vipDatabase[input]) {
-                const tier = vipDatabase[input];
+            const matchedKey = Object.keys(vipDatabase).find(k => k.trim().toUpperCase() === upperInput);
+
+            if (matchedKey) {
+                const tier = vipDatabase[matchedKey];
                 activeVipTier = tier;
 
                 const section = document.getElementById('vipSectionTier');
@@ -2609,11 +2755,26 @@
                 price: price,
                 date: new Date().toLocaleDateString('ru-RU'),
                 tier: activeVipTier || 'SILVER',
+                email: currentUserEmail || '',
                 status: 'processing'
             };
 
             userOrders.unshift(newOrder);
             localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
+
+            if (currentUserEmail) {
+                let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+                if (!allOrdersDb[currentUserEmail]) allOrdersDb[currentUserEmail] = [];
+                allOrdersDb[currentUserEmail].unshift({
+                    id: newOrder.id,
+                    item: itemName + ` (${activeVipTier || 'VIP'})`,
+                    price: price,
+                    date: newOrder.date,
+                    status: 'processing'
+                });
+                localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
+            }
+
             renderHistoryUI();
 
             const whatsappNumber = '996709972571';
@@ -2635,49 +2796,135 @@
 
             if (userOrders.length === 0) {
                 list.innerHTML = `<p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);">${t.emptyHistoryText}</p>`;
-                adminList.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">${t.adminNoOrdersText}</p>`;
-                return;
+            } else {
+                list.innerHTML = userOrders.map(o => {
+                    const st = resolveStatusBadge(o.status);
+                    return `
+                        <div class="history-item">
+                            <div>
+                                <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
+                                <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
+                            </div>
+                            <span class="order-status ${st.cssClass}">${st.label}</span>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            list.innerHTML = userOrders.map(o => {
-                const st = statusLabels[o.status] || statusLabels.processing;
-                return `
-                    <div class="history-item">
-                        <div>
-                            <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
-                            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
-                        </div>
-                        <span class="order-status ${st.class}">${st.text}</span>
-                    </div>
-                `;
-            }).join('');
+            const unifiedOrders = getAllOrdersUnified();
+            if (unifiedOrders.length === 0) {
+                adminList.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">${t.adminNoOrdersText}</p>`;
+            } else {
+                adminList.innerHTML = unifiedOrders.map((o, rowIdx) => {
+                    const st = resolveStatusBadge(o.status);
+                    const quickButtonsHtml = statusPresets.map(p => `
+                        <button type="button" class="quick-status-btn ${p.cssClass}" onclick="applyPresetOrderStatus(${rowIdx}, '${p.code}')">${p.label}</button>
+                    `).join('');
 
-            adminList.innerHTML = userOrders.map((o, idx) => `
-                <div style="background: #fff; padding: 10px; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 10px; flex-wrap: wrap;">
-                    <div>
-                        <strong>${o.id}</strong> (${o.tier}) — ${o.item} [${o.price}]
-                    </div>
-                    <div>
-                        <select onchange="updateOrderStatus(${idx}, this.value)" style="padding: 3px; font-size: 11px;">
-                            <option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option>
-                            <option value="purchased" ${o.status==='purchased'?'selected':''}>Выкуплено</option>
-                            <option value="shipping" ${o.status==='shipping'?'selected':''}>В доставке</option>
-                            <option value="delivered" ${o.status==='delivered'?'selected':''}>Доставлено</option>
-                        </select>
-                    </div>
-                </div>
-            `).join('');
+                    return `
+                        <div style="background: #fff; padding: 12px; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <div>
+                                    <strong>${o.id}</strong> (${o.tier}) • <span style="color: var(--brand-green); font-weight: 600;">${o.email || 'Без Email'}</span> — ${o.item} [${o.price}]
+                                </div>
+                                <span class="order-status ${st.cssClass}">${st.label}</span>
+                            </div>
+
+                            <div class="quick-status-btns">${quickButtonsHtml}</div>
+
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px;">
+                                <input type="text" id="customStatusInput_${rowIdx}" placeholder="Свой статус (напр. Выкуплено в Париже, ждём отправку)" style="padding: 5px 8px; font-size: 11px; border: 1px solid var(--border-subtle); flex: 1; min-width: 220px;">
+                                <select id="customStatusColor_${rowIdx}" style="padding: 5px 8px; font-size: 11px; border: 1px solid var(--border-subtle);">
+                                    <option value="status-yellow">🟡 Жёлтый</option>
+                                    <option value="status-green">🟢 Зелёный</option>
+                                    <option value="status-red">🔴 Красный</option>
+                                    <option value="status-custom" selected>✨ Золото / Тёмный</option>
+                                </select>
+                                <button type="button" class="btn-luxury" style="padding: 5px 10px; font-size: 10px;" onclick="applyCustomOrderStatus(${rowIdx})">Применить свой текст</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             if (currentUserEmail) {
                 renderClientHistory();
             }
         }
 
-        function updateOrderStatus(index, newStatus) {
-            userOrders[index].status = newStatus;
-            localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
+        function setOrderStatusByRow(rowIdx, statusValue) {
+            const unified = getAllOrdersUnified();
+            const target = unified[rowIdx];
+            if (!target) return;
+
+            if (target.source === 'vip') {
+                if (userOrders[target.vipIndex]) {
+                    userOrders[target.vipIndex].status = statusValue;
+                    localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
+                }
+            } else if (target.source === 'client') {
+                const allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+                if (allOrdersDb[target.email] && allOrdersDb[target.email][target.clientIndex]) {
+                    allOrdersDb[target.email][target.clientIndex].status = statusValue;
+                    localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
+                }
+            }
+
             renderHistoryUI();
-            alert('Статус заказа успешно обновлен!');
+        }
+
+        function applyPresetOrderStatus(rowIdx, presetCode) {
+            setOrderStatusByRow(rowIdx, presetCode);
+        }
+
+        function applyCustomOrderStatus(rowIdx) {
+            const input = document.getElementById(`customStatusInput_${rowIdx}`);
+            const colorSelect = document.getElementById(`customStatusColor_${rowIdx}`);
+            if (!input) return;
+            const customText = input.value.trim();
+            if (!customText) {
+                alert('Введите текст статуса.');
+                return;
+            }
+            const cssClass = colorSelect ? colorSelect.value : 'status-custom';
+            setOrderStatusByRow(rowIdx, { label: customText, cssClass });
+            input.value = '';
+        }
+
+        function addManualOrderForClient() {
+            const emailInput = document.getElementById('manualOrderEmail');
+            const itemInput = document.getElementById('manualOrderItem');
+            const priceInput = document.getElementById('manualOrderPrice');
+
+            const email = (emailInput.value.trim() || currentUserEmail || 'whatsapp-client@arbuyer.local').toLowerCase();
+            const item = itemInput.value.trim();
+            const price = priceInput.value.trim() || 'По согласованию';
+
+            if (!item) {
+                alert('Введите название товара или заказа.');
+                return;
+            }
+
+            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+            if (!allOrdersDb[email]) allOrdersDb[email] = [];
+
+            const newOrder = {
+                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                item: item,
+                price: price,
+                date: new Date().toLocaleDateString('ru-RU'),
+                status: 'processing'
+            };
+
+            allOrdersDb[email].unshift(newOrder);
+            localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
+
+            emailInput.value = '';
+            itemInput.value = '';
+            priceInput.value = '';
+
+            renderHistoryUI();
+            alert(`Заказ ${newOrder.id} добавлен для ${email}`);
         }
 
         function applyPromoCode() {
@@ -2775,6 +3022,7 @@
                 uploadBtns.forEach(b => b.style.display = 'block');
                 sizeEditors.forEach(ed => ed.style.display = 'flex');
                 editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+                renderHistoryUI();
                 closeAllDrawers();
                 adminPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
