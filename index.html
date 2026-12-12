@@ -78,7 +78,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 16px;
         }
 
         .header-left {
@@ -139,8 +139,15 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
+            margin-left: auto;
+        }
+
+        .header-cart-wrap {
+            display: flex;
+            align-items: center;
+            padding-left: 6px;
         }
 
         .cart-icon-btn {
@@ -150,11 +157,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 4px;
         }
 
         .cart-icon-btn svg {
-            width: 22px;
-            height: 22px;
+            width: 23px;
+            height: 23px;
             stroke: var(--brand-green);
             fill: none;
             stroke-width: 1.5;
@@ -167,8 +175,8 @@
 
         .cart-badge {
             position: absolute;
-            top: -7px;
-            right: -9px;
+            top: -4px;
+            right: -6px;
             background: var(--accent-gold);
             color: var(--brand-green);
             font-size: 9px;
@@ -240,15 +248,28 @@
         }
 
         .admin-toggle-btn {
-            padding: 8px 14px;
+            width: 100%;
+            padding: 10px 14px;
             font-size: 10px;
-            letter-spacing: 1.5px;
-            background: var(--accent-gold);
-            color: var(--brand-green);
-            font-weight: 700;
-            border: none;
+            letter-spacing: 2px;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            border: 1px solid var(--border-subtle);
             cursor: pointer;
             text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .admin-toggle-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--brand-green);
+        }
+
+        .drawer-footer-admin {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
         }
 
         .drawer-overlay {
@@ -1132,16 +1153,17 @@
                     <option value="CNY">¥ CNY</option>
                 </select>
 
-                <div class="cart-icon-btn" onclick="openCart()">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M6 9V7a6 6 0 1 1 12 0v2m-14 0h16l1 12H3L4 9z"/>
-                    </svg>
-                    <span class="cart-badge" id="cartCount">0</span>
-                </div>
-
                 <button class="vip-access-btn" onclick="openAuthModal()" id="profileBtnText">ПРОФИЛЬ</button>
                 <button class="vip-access-btn" onclick="openVipModal()" data-i18n="btnVipKey">VIP КЛЮЧ</button>
-                <button class="admin-toggle-btn" id="adminBtn" onclick="toggleAdminMode()" data-i18n="adminBtnText">ADMIN</button>
+
+                <div class="header-cart-wrap">
+                    <div class="cart-icon-btn" onclick="openCart()" aria-label="Корзина">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 9V7a6 6 0 1 1 12 0v2m-14 0h16l1 12H3L4 9z"/>
+                        </svg>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -1531,13 +1553,19 @@
                 <li><a onclick="filterCatalog('Часы', this)" data-i18n="catWatches">Часы</a></li>
             </ul>
         </div>
-        <div class="support-box">
-            <div class="support-title" data-i18n="supportTitle">Служба поддержки</div>
-            <ul class="support-list">
-                <li><span data-i18n="labelSupportText">Служба поддержки</span>: <a href="mailto:arbuyersupport@gmail.com">arbuyersupport@gmail.com</a></li>
-                <li><span data-i18n="labelContactUs">Связаться с нами</span>: <a href="https://wa.me/996709972571" target="_blank">+996 709 972 571</a></li>
-                <li><span data-i18n="labelSocials">Социальные сети</span>: <a href="https://instagram.com/ar.buyer_01" target="_blank">inst: ar.buyer_01</a></li>
-            </ul>
+        <div>
+            <div class="support-box">
+                <div class="support-title" data-i18n="supportTitle">Служба поддержки</div>
+                <ul class="support-list">
+                    <li><span data-i18n="labelSupportText">Служба поддержки</span>: <a href="mailto:arbuyersupport@gmail.com">arbuyersupport@gmail.com</a></li>
+                    <li><span data-i18n="labelContactUs">Связаться с нами</span>: <a href="https://wa.me/996709972571" target="_blank">+996 709 972 571</a></li>
+                    <li><span data-i18n="labelSocials">Социальные сети</span>: <a href="https://instagram.com/ar.buyer_01" target="_blank">inst: ar.buyer_01</a></li>
+                </ul>
+            </div>
+
+            <div class="drawer-footer-admin">
+                <button class="admin-toggle-btn" id="adminBtn" onclick="toggleAdminMode()" data-i18n="adminBtnText">ADMIN</button>
+            </div>
         </div>
     </div>
 
@@ -2677,6 +2705,8 @@
                 uploadBtns.forEach(b => b.style.display = 'block');
                 sizeEditors.forEach(ed => ed.style.display = 'flex');
                 editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+                closeAllDrawers();
+                adminPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
                 document.querySelectorAll('.catalog-price').forEach(priceEl => {
                     const cleanDigits = priceEl.innerText.replace(/[^0-9]/g, '');
@@ -2686,8 +2716,8 @@
                 });
 
                 adminBtn.innerText = t.adminBtnText || "ADMIN";
-                adminBtn.style.background = 'var(--accent-gold)';
-                adminBtn.style.color = 'var(--brand-green)';
+                adminBtn.style.background = 'transparent';
+                adminBtn.style.color = 'var(--text-muted)';
                 adminPanel.style.display = 'none';
                 deleteBtns.forEach(b => b.style.display = 'none');
                 uploadBtns.forEach(b => b.style.display = 'none');
