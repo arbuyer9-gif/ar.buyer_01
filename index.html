@@ -567,24 +567,66 @@
             overflow: hidden;
             position: relative;
             border: 1px solid var(--border-subtle);
+            cursor: pointer;
         }
 
-        .card-img-container img {
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 4;
+            background: rgba(11, 43, 32, 0.55);
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(251, 249, 245, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-gold);
+            transform: scale(1.25);
         }
 
         .upload-img-btn {
             position: absolute;
-            bottom: 10px;
-            background: rgba(11, 43, 32, 0.85);
+            bottom: 34px;
+            background: rgba(11, 43, 32, 0.88);
             color: var(--accent-gold);
             font-size: 10px;
             padding: 5px 10px;
             cursor: pointer;
             border: 1px solid var(--accent-gold);
             display: none;
+            z-index: 6;
         }
 
         .catalog-category {
@@ -670,6 +712,105 @@
             font-size: 11px;
             border: 1px solid var(--border-subtle);
             background: #fff;
+        }
+
+        /* Модальное окно просмотра товара с приближением и видео */
+        .product-view-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 29, 22, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1020;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-view-modal.active {
+            display: flex;
+        }
+
+        .product-view-box {
+            background: var(--bg-cream);
+            border: 1px solid var(--accent-gold);
+            max-width: 780px;
+            width: 100%;
+            padding: 28px;
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .gallery-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            background: #141414;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-media-item {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity 0.4s ease, transform 0.35s ease;
+            pointer-events: none;
+        }
+
+        .gallery-media-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-media-item.zoomed {
+            transform: scale(1.85);
+            cursor: zoom-out;
+        }
+
+        .gallery-media-item:not(.zoomed):not(video):not(iframe) {
+            cursor: zoom-in;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .gallery-thumb {
+            padding: 5px 10px;
+            font-size: 11px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            cursor: pointer;
+            color: var(--brand-green);
+            white-space: nowrap;
+        }
+
+        .gallery-thumb.active {
+            background: var(--brand-green);
+            color: var(--accent-gold);
+            border-color: var(--brand-green);
         }
 
         .vip-tier-section {
@@ -951,6 +1092,7 @@
             .hero h1 { font-size: 36px; }
             .container { padding: 0 20px; }
             .history-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .gallery-stage { height: 260px; }
         }
     </style>
 </head>
@@ -1099,8 +1241,8 @@
                             <option value="Ювелирные изделия">Ювелирные изделия</option>
                             <option value="Часы">Часы</option>
                         </select>
-                        <input type="text" id="newItemTitle" placeholder="Название (напр. Loro Piana Summer Walk)">
-                        <input type="number" id="newItemPriceKgs" placeholder="Цена в KGS (напр. 120000)">
+                        <input type="text" id="newItemTitle" placeholder="Название (напр. Louis Vuitton Neverfull)">
+                        <input type="number" id="newItemPriceKgs" placeholder="Цена в KGS (напр. 180000)">
                         <input type="text" id="newItemDesc" placeholder="Краткое описание товара">
                     </div>
 
@@ -1149,13 +1291,18 @@
             <!-- Сетка каталога -->
             <div class="catalog-grid" id="catalogGrid">
                 
-                <div class="catalog-card" data-category="Сумки">
+                <div class="catalog-card" data-category="Сумки" data-gallery='["https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85"]' data-video="">
                     <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
                     <div>
-                        <div class="card-img-container">
-                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Bags">
-                            <button class="upload-img-btn" onclick="triggerImgUpload(this)">Загрузить фото</button>
-                            <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Bags 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80" alt="Bags 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
                         </div>
                         <div class="catalog-category" data-i18n="c1Cat">Сумки</div>
                         <h3 class="catalog-title" data-i18n="c1Title">Сумки & Аксессуары</h3>
@@ -1172,19 +1319,29 @@
                             <div class="card-size-editor">
                                 <input type="text" placeholder="Новый размер">
                                 <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
                             </div>
                         </div>
                     </div>
-                    <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
                 </div>
 
-                <div class="catalog-card" data-category="Обувь">
+                <div class="catalog-card" data-category="Обувь" data-gallery='["https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"]' data-video="">
                     <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
                     <div>
-                        <div class="card-img-container">
-                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="Shoes">
-                            <button class="upload-img-btn" onclick="triggerImgUpload(this)">Загрузить фото</button>
-                            <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="Shoes 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="Shoes 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
                         </div>
                         <div class="catalog-category" data-i18n="c2Cat">Обувь</div>
                         <h3 class="catalog-title" data-i18n="c2Title">Гардероб & Обувь</h3>
@@ -1202,19 +1359,29 @@
                             <div class="card-size-editor">
                                 <input type="text" placeholder="Новый размер">
                                 <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
                             </div>
                         </div>
                     </div>
-                    <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
                 </div>
 
-                <div class="catalog-card" data-category="Парфюмы">
+                <div class="catalog-card" data-category="Парфюмы" data-gallery='["https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85"]' data-video="">
                     <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
                     <div>
-                        <div class="card-img-container">
-                            <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Perfume">
-                            <button class="upload-img-btn" onclick="triggerImgUpload(this)">Загрузить фото</button>
-                            <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Perfume 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Perfume 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
                         </div>
                         <div class="catalog-category" data-i18n="c3Cat">Парфюмы</div>
                         <h3 class="catalog-title" data-i18n="c3Title">Селективная Парфюмерия</h3>
@@ -1230,19 +1397,29 @@
                             <div class="card-size-editor">
                                 <input type="text" placeholder="Новый размер">
                                 <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
                             </div>
                         </div>
                     </div>
-                    <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
                 </div>
 
-                <div class="catalog-card" data-category="Часы">
+                <div class="catalog-card" data-category="Часы" data-gallery='["https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85"]' data-video="">
                     <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
                     <div>
-                        <div class="card-img-container">
-                            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Watches">
-                            <button class="upload-img-btn" onclick="triggerImgUpload(this)">Загрузить фото</button>
-                            <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Watches 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=600&q=80" alt="Watches 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
                         </div>
                         <div class="catalog-category" data-i18n="c4Cat">Часы</div>
                         <h3 class="catalog-title" data-i18n="c4Title">Часы & Ювелирные Изделия</h3>
@@ -1258,10 +1435,15 @@
                             <div class="card-size-editor">
                                 <input type="text" placeholder="Новый размер">
                                 <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
                             </div>
                         </div>
                     </div>
-                    <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
                 </div>
 
             </div>
@@ -1326,9 +1508,37 @@
         </div>
     </footer>
 
-    <!-- ГЛОБАЛЬНЫЕ ВЫЕЗЖАЮЩИЕ ПАНЕЛИ И МОДАЛЬНЫЕ ОКНА (ВЫНЕСЕНЫ В КОРЕНЬ) -->
+    <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ТОВАРА (КАРУСЕЛЬ + ЗУМ + ВИДЕО) -->
+    <div class="product-view-modal" id="productViewModal">
+        <div class="product-view-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <div>
+                    <div class="catalog-category" id="viewerCategory" style="margin-bottom: 2px;">КАТЕГОРИЯ</div>
+                    <h3 id="viewerTitle" style="font-family: var(--font-title); color: var(--brand-green); font-size: 20px;">Название товара</h3>
+                </div>
+                <button type="button" onclick="closeProductViewer()" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--brand-green);">✕</button>
+            </div>
 
-    <!-- Дммер / Затемнение фона -->
+            <div class="gallery-stage" id="viewerStage"></div>
+
+            <div class="gallery-controls">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="stepViewerSlide(-1)">← Назад</button>
+                    <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="stepViewerSlide(1)">Вперёд →</button>
+                    <button type="button" class="btn-luxury" id="viewerZoomBtn" style="padding: 6px 12px; font-size: 10px;" onclick="toggleViewerZoom()">Приблизить (Zoom)</button>
+                </div>
+                <div id="viewerPrice" style="font-family: var(--font-title); font-weight: 700; color: var(--brand-green); font-size: 16px;"></div>
+            </div>
+
+            <div class="gallery-thumbs" id="viewerThumbs"></div>
+
+            <p id="viewerDesc" style="font-size: 12px; color: var(--text-muted); margin: 16px 0 20px;"></p>
+
+            <button type="button" class="btn-luxury btn-gold" style="width: 100%;" onclick="addViewedProductToCart()">ДОБАВИТЬ В КОРЗИНУ</button>
+        </div>
+    </div>
+
+    <!-- ГЛОБАЛЬНЫЕ ВЫЕЗЖАЮЩИЕ ПАНЕЛИ И МОДАЛЬНЫЕ ОКНА -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeAllDrawers()"></div>
 
     <!-- Боковое меню -->
@@ -1440,6 +1650,11 @@
         let activePromoName = "";
         let currentUserEmail = localStorage.getItem('ar_buyer_current_user') || null;
         let draftSizes = [];
+
+        let activeViewerCard = null;
+        let viewerMediaList = [];
+        let viewerCurrentIndex = 0;
+        let viewerIsZoomed = false;
 
         const ADMIN_PASSWORD = "12332112_01.02.2007_15.08.2006";
 
@@ -1868,7 +2083,7 @@
                 document.getElementById('themeBrandColor').value = savedTheme.brand;
                 document.getElementById('themeAccentColor').value = savedTheme.accent;
             }
-            const savedCatalog = localStorage.getItem('ar_buyer_catalog_v3');
+            const savedCatalog = localStorage.getItem('ar_buyer_catalog_v4');
             if (savedCatalog) {
                 document.getElementById('catalogGrid').innerHTML = savedCatalog;
             }
@@ -1889,6 +2104,203 @@
             renderHistoryUI();
             renderDraftSizes();
         });
+
+        /* Карусель на карточке */
+        function setCardSlide(card, index, event) {
+            if (event) event.stopPropagation();
+            const slides = Array.from(card.querySelectorAll('.carousel-slide'));
+            const dots = Array.from(card.querySelectorAll('.carousel-dot'));
+            if (slides.length === 0) return;
+
+            const safeIndex = ((index % slides.length) + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === safeIndex));
+            dots.forEach((d, i) => d.classList.toggle('active', i === safeIndex));
+        }
+
+        function handleCardImageClick(container, event) {
+            if (event.target.closest('.upload-img-btn') || event.target.closest('.carousel-dot')) return;
+            const card = container.closest('.catalog-card');
+            const slides = Array.from(card.querySelectorAll('.carousel-slide'));
+            if (slides.length > 1) {
+                const currentIdx = slides.findIndex(s => s.classList.contains('active'));
+                setCardSlide(card, (currentIdx + 1) % slides.length);
+            } else {
+                openProductViewer(card);
+            }
+        }
+
+        function rebuildCardCarousel(card, images) {
+            const container = card.querySelector('.card-img-container');
+            const uploadBtn = container.querySelector('.upload-img-btn');
+            const fileInput = container.querySelector('input[type="file"]');
+
+            container.querySelectorAll('.carousel-slide, .carousel-dots').forEach(el => el.remove());
+
+            images.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+                img.src = src;
+                img.alt = 'Item ' + (i + 1);
+                container.insertBefore(img, uploadBtn);
+            });
+
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'carousel-dots';
+            images.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('onclick', `setCardSlide(this.closest('.catalog-card'), ${i}, event)`);
+                dotsWrap.appendChild(dot);
+            });
+            container.insertBefore(dotsWrap, uploadBtn);
+
+            if (uploadBtn && isAdmin) uploadBtn.style.display = 'block';
+            if (fileInput) container.appendChild(fileInput);
+
+            card.setAttribute('data-gallery', JSON.stringify(images));
+        }
+
+        /* Просмотр товара с зумом и видео */
+        function parseVideoEmbed(url) {
+            if (!url) return null;
+            const trimmed = url.trim();
+            const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch) {
+                return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+            }
+            const vimeoMatch = trimmed.match(/vimeo\.com\/(\d+)/);
+            if (vimeoMatch) {
+                return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+            }
+            return { type: 'video', src: trimmed };
+        }
+
+        function openProductViewer(card) {
+            activeViewerCard = card;
+            viewerIsZoomed = false;
+            document.getElementById('viewerZoomBtn').innerText = 'Приблизить (Zoom)';
+
+            const cat = card.querySelector('.catalog-category')?.innerText || '';
+            const title = card.querySelector('.catalog-title')?.innerText || '';
+            const price = card.querySelector('.catalog-price')?.innerText || '';
+            const desc = card.querySelector('.catalog-desc')?.innerText || '';
+
+            let gallery = [];
+            try {
+                gallery = JSON.parse(card.getAttribute('data-gallery') || '[]');
+            } catch (_) {
+                gallery = [];
+            }
+            if (gallery.length === 0) {
+                const imgSrc = card.querySelector('img')?.src;
+                if (imgSrc) gallery = [imgSrc];
+            }
+
+            viewerMediaList = gallery.map((src, i) => ({
+                kind: 'image',
+                src,
+                label: `Ракурс ${i + 1}`
+            }));
+
+            const videoSrc = card.getAttribute('data-video') || '';
+            if (videoSrc) {
+                const parsed = parseVideoEmbed(videoSrc);
+                if (parsed) {
+                    viewerMediaList.push({
+                        kind: parsed.type,
+                        src: parsed.src,
+                        label: 'Видео'
+                    });
+                }
+            }
+
+            document.getElementById('viewerCategory').innerText = cat;
+            document.getElementById('viewerTitle').innerText = title;
+            document.getElementById('viewerPrice').innerText = price;
+            document.getElementById('viewerDesc').innerText = desc;
+
+            const stage = document.getElementById('viewerStage');
+            const thumbs = document.getElementById('viewerThumbs');
+            stage.innerHTML = '';
+            thumbs.innerHTML = '';
+
+            viewerMediaList.forEach((item, idx) => {
+                let mediaEl;
+                if (item.kind === 'iframe') {
+                    mediaEl = document.createElement('iframe');
+                    mediaEl.src = item.src;
+                    mediaEl.style.border = 'none';
+                    mediaEl.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    mediaEl.allowFullscreen = true;
+                } else if (item.kind === 'video') {
+                    mediaEl = document.createElement('video');
+                    mediaEl.src = item.src;
+                    mediaEl.controls = true;
+                    mediaEl.playsInline = true;
+                } else {
+                    mediaEl = document.createElement('img');
+                    mediaEl.src = item.src;
+                    mediaEl.alt = title;
+                    mediaEl.addEventListener('click', toggleViewerZoom);
+                }
+                mediaEl.className = 'gallery-media-item' + (idx === 0 ? ' active' : '');
+                stage.appendChild(mediaEl);
+
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = 'gallery-thumb' + (idx === 0 ? ' active' : '');
+                thumbBtn.innerText = item.label;
+                thumbBtn.onclick = () => setViewerSlide(idx);
+                thumbs.appendChild(thumbBtn);
+            });
+
+            viewerCurrentIndex = 0;
+            document.getElementById('productViewModal').classList.add('active');
+        }
+
+        function setViewerSlide(idx) {
+            if (viewerMediaList.length === 0) return;
+            viewerIsZoomed = false;
+            document.getElementById('viewerZoomBtn').innerText = 'Приблизить (Zoom)';
+            viewerCurrentIndex = ((idx % viewerMediaList.length) + viewerMediaList.length) % viewerMediaList.length;
+
+            const items = Array.from(document.querySelectorAll('#viewerStage .gallery-media-item'));
+            const thumbs = Array.from(document.querySelectorAll('#viewerThumbs .gallery-thumb'));
+
+            items.forEach((el, i) => {
+                el.classList.remove('zoomed');
+                el.classList.toggle('active', i === viewerCurrentIndex);
+                if (el.tagName === 'VIDEO' && i !== viewerCurrentIndex) {
+                    el.pause();
+                }
+            });
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === viewerCurrentIndex));
+        }
+
+        function stepViewerSlide(delta) {
+            setViewerSlide(viewerCurrentIndex + delta);
+        }
+
+        function toggleViewerZoom() {
+            const activeEl = document.querySelector('#viewerStage .gallery-media-item.active');
+            if (!activeEl || activeEl.tagName !== 'IMG') return;
+            viewerIsZoomed = !viewerIsZoomed;
+            activeEl.classList.toggle('zoomed', viewerIsZoomed);
+            document.getElementById('viewerZoomBtn').innerText = viewerIsZoomed ? 'Сбросить зум' : 'Приблизить (Zoom)';
+        }
+
+        function closeProductViewer() {
+            document.querySelectorAll('#viewerStage video').forEach(v => v.pause());
+            document.getElementById('productViewModal').classList.remove('active');
+        }
+
+        function addViewedProductToCart() {
+            if (!activeViewerCard) return;
+            const actionBtn = activeViewerCard.querySelector('.btn-card-action');
+            closeProductViewer();
+            if (actionBtn) addToCartFromElement(actionBtn);
+        }
 
         function applyThemeColors(theme) {
             const root = document.documentElement;
@@ -2021,583 +2433,4 @@
         }
 
         function closeVipModal() {
-            document.getElementById('vipModal').classList.remove('active');
-        }
-
-        /* Управление профилем и авторизацией по Email */
-        function openAuthModal() {
-            document.getElementById('profileModal').classList.add('active');
-            if (currentUserEmail) {
-                document.getElementById('profileAuthSection').style.display = 'none';
-                document.getElementById('profileInfoSection').style.display = 'block';
-                document.getElementById('currentUserEmailDisplay').innerText = currentUserEmail;
-                renderClientHistory();
-            } else {
-                document.getElementById('profileAuthSection').style.display = 'block';
-                document.getElementById('profileInfoSection').style.display = 'none';
-            }
-        }
-
-        function closeProfileModal() {
-            document.getElementById('profileModal').classList.remove('active');
-        }
-
-        function loginWithEmail() {
-            const emailInput = document.getElementById('userEmailInput').value.trim();
-            if (!emailInput || !emailInput.includes('@')) {
-                alert('Пожалуйста, введите корректный Email адрес.');
-                return;
-            }
-            currentUserEmail = emailInput;
-            localStorage.setItem('ar_buyer_current_user', currentUserEmail);
-            updateProfileButtonUI();
-            openAuthModal();
-        }
-
-        function logoutUser() {
-            currentUserEmail = null;
-            localStorage.removeItem('ar_buyer_current_user');
-            updateProfileButtonUI();
-            closeProfileModal();
-        }
-
-        function updateProfileButtonUI() {
-            const btn = document.getElementById('profileBtnText');
-            if (currentUserEmail) {
-                btn.innerText = "ПРОФИЛЬ";
-                btn.style.background = "var(--accent-gold)";
-                btn.style.color = "var(--brand-green)";
-            } else {
-                btn.innerText = "ВХОД";
-                btn.style.background = "var(--brand-green)";
-                btn.style.color = "var(--accent-gold)";
-            }
-        }
-
-        function renderClientHistory() {
-            const historyListEl = document.getElementById('clientProfileHistoryList');
-            if (!currentUserEmail) return;
-
-            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
-            let userClientOrders = allOrdersDb[currentUserEmail] || [];
-
-            if (userClientOrders.length === 0) {
-                historyListEl.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--text-muted);">У вас пока нет оформленных заказов.</p>`;
-                return;
-            }
-
-            historyListEl.innerHTML = userClientOrders.map(o => `
-                <div class="history-item">
-                    <div>
-                        <strong style="color: var(--brand-green);">${o.id}</strong> • ${o.item}
-                        <div style="font-size: 10px; color: var(--text-muted);">${o.date} • ${o.price}</div>
-                    </div>
-                    <span class="order-status status-processing">В обработке</span>
-                </div>
-            `).join('');
-        }
-
-        function submitVipCode() {
-            const input = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-            if (!input) {
-                alert('Пожалуйста, введите код.');
-                return;
-            }
-
-            if (vipDatabase[input]) {
-                const tier = vipDatabase[input];
-                activeVipTier = tier;
-
-                const section = document.getElementById('vipSectionTier');
-                const badge = document.getElementById('vipTierBadge');
-                const grid = document.getElementById('vipTierGrid');
-
-                badge.innerText = tier + ' VIP ACCESS';
-                badge.className = 'vip-tier-badge tier-' + tier.toLowerCase();
-                grid.innerHTML = vipTierContent[tier] || vipTierContent.SILVER;
-                
-                section.style.display = 'block';
-                closeVipModal();
-                switchCurrency(currentCurrency);
-                renderHistoryUI();
-                section.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                alert('Неверный VIP-код.');
-            }
-        }
-
-        function addVipOrder(itemName, price) {
-            const newOrder = {
-                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                item: itemName,
-                price: price,
-                date: new Date().toLocaleDateString('ru-RU'),
-                tier: activeVipTier || 'SILVER',
-                status: 'processing'
-            };
-
-            userOrders.unshift(newOrder);
-            localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
-            renderHistoryUI();
-
-            const whatsappNumber = '996709972571';
-            const message = encodeURIComponent(
-                `Здравствуйте, личный байер!\n\n` +
-                `Запрос на бронирование VIP-релиза:\n` +
-                `• Товар: ${itemName}\n` +
-                `• Цена: ${price}\n` +
-                `• Код заказа: ${newOrder.id}\n\n` +
-                `Уточните, пожалуйста, наличие и реквизиты.`
-            );
-            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-        }
-
-        function renderHistoryUI() {
-            const list = document.getElementById('vipHistoryList');
-            const adminList = document.getElementById('adminOrdersList');
-            const t = i18n[currentLang] || i18n.ru;
-
-            if (userOrders.length === 0) {
-                list.innerHTML = `<p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);">${t.emptyHistoryText}</p>`;
-                adminList.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">${t.adminNoOrdersText}</p>`;
-                return;
-            }
-
-            const statusLabels = {
-                processing: { text: 'В обработке', class: 'status-processing' },
-                purchased: { text: 'Выкуплено', class: 'status-purchased' },
-                shipping: { text: 'В доставке', class: 'status-shipping' },
-                delivered: { text: 'Доставлено', class: 'status-delivered' }
-            };
-
-            list.innerHTML = userOrders.map(o => `
-                <div class="history-item">
-                    <div>
-                        <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
-                        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
-                    </div>
-                    <span class="order-status ${statusLabels[o.status].class}">${statusLabels[o.status].text}</span>
-                </div>
-            `).join('');
-
-            adminList.innerHTML = userOrders.map((o, idx) => `
-                <div style="background: #fff; padding: 10px; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
-                    <div>
-                        <strong>${o.id}</strong> (${o.tier}) — ${o.item} [${o.price}]
-                    </div>
-                    <div>
-                        <select onchange="updateOrderStatus(${idx}, this.value)" style="padding: 3px; font-size: 11px;">
-                            <option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option>
-                            <option value="purchased" ${o.status==='purchased'?'selected':''}>Выкуплено</option>
-                            <option value="shipping" ${o.status==='shipping'?'selected':''}>В доставке</option>
-                            <option value="delivered" ${o.status==='delivered'?'selected':''}>Доставлено</option>
-                        </select>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updateOrderStatus(index, newStatus) {
-            userOrders[index].status = newStatus;
-            localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
-            renderHistoryUI();
-            alert('Статус заказа успешно обновлен!');
-        }
-
-        function applyPromoCode() {
-            const input = document.getElementById('promoInput').value.trim().toUpperCase();
-            const statusEl = document.getElementById('promoDiscountStatus');
-
-            if (!input) {
-                alert('Введите промокод!');
-                return;
-            }
-
-            if (promoDatabase[input]) {
-                appliedDiscountPercent = promoDatabase[input];
-                activePromoName = input;
-                statusEl.innerText = `ПРОМОКОД ${input} ПРИМЕНЕН: -${appliedDiscountPercent}%`;
-                updateCartUI();
-            } else {
-                alert('Промокод не найден или недействителен.');
-            }
-        }
-
-        function triggerImgUpload(btn) {
-            btn.nextElementSibling.click();
-        }
-
-        function handleImageUpload(event, input) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    input.closest('.card-img-container').querySelector('img').src = e.target.result;
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-
-        function toggleAdminMode() {
-            const t = i18n[currentLang] || i18n.ru;
-            if (!isAdmin) {
-                const pass = prompt("Введите пароль администратора:");
-                if (pass !== ADMIN_PASSWORD) {
-                    alert("Неверный пароль!");
-                    return;
-                }
-            }
-
-            isAdmin = !isAdmin;
-            const adminBtn = document.getElementById('adminBtn');
-            const adminPanel = document.getElementById('adminPanelBox');
-            const deleteBtns = document.querySelectorAll('.delete-card-btn');
-            const uploadBtns = document.querySelectorAll('.upload-img-btn');
-            const sizeEditors = document.querySelectorAll('.card-size-editor');
-            const editables = document.querySelectorAll('.catalog-title, .catalog-desc, .catalog-price, .catalog-category');
-
-            if (isAdmin) {
-                adminBtn.innerText = t.adminSaveText || "СОХРАНИТЬ";
-                adminBtn.style.background = '#28a745';
-                adminBtn.style.color = '#fff';
-                adminPanel.style.display = 'block';
-                deleteBtns.forEach(b => b.style.display = 'block');
-                uploadBtns.forEach(b => b.style.display = 'block');
-                sizeEditors.forEach(ed => ed.style.display = 'flex');
-                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
-            } else {
-                document.querySelectorAll('.catalog-price').forEach(priceEl => {
-                    const cleanDigits = priceEl.innerText.replace(/[^0-9]/g, '');
-                    if (cleanDigits) {
-                        priceEl.setAttribute('data-base-kgs', cleanDigits);
-                    }
-                });
-
-                adminBtn.innerText = t.adminBtnText || "ADMIN";
-                adminBtn.style.background = 'var(--accent-gold)';
-                adminBtn.style.color = 'var(--brand-green)';
-                adminPanel.style.display = 'none';
-                deleteBtns.forEach(b => b.style.display = 'none');
-                uploadBtns.forEach(b => b.style.display = 'none');
-                sizeEditors.forEach(ed => ed.style.display = 'none');
-                editables.forEach(el => el.removeAttribute('contenteditable'));
-                
-                localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
-                alert('Все изменения сохранены!');
-            }
-        }
-
-        function addDraftSize() {
-            const input = document.getElementById('newItemSizeInput');
-            const val = input.value.trim();
-            if (!val) return;
-            val.split(',').forEach(part => {
-                const clean = part.trim();
-                if (clean && !draftSizes.includes(clean)) {
-                    draftSizes.push(clean);
-                }
-            });
-            input.value = '';
-            renderDraftSizes();
-        }
-
-        function removeDraftSize(idx) {
-            draftSizes.splice(idx, 1);
-            renderDraftSizes();
-        }
-
-        function renderDraftSizes() {
-            const container = document.getElementById('draftSizesList');
-            if (!container) return;
-            if (draftSizes.length === 0) {
-                container.innerHTML = `<span style="font-size: 11px; color: var(--text-muted);">Ячейки размеров не добавлены (будет использован вариант Standard, если не добавить).</span>`;
-                return;
-            }
-            container.innerHTML = draftSizes.map((s, idx) => `
-                <span class="size-tag-item">${s}<button type="button" onclick="removeDraftSize(${idx})">✕</button></span>
-            `).join('');
-        }
-
-        function addNewCatalogCard() {
-            const category = document.getElementById('newItemCategory').value;
-            const title = document.getElementById('newItemTitle').value.trim() || 'Новый Товар';
-            const rawPrice = parseInt(document.getElementById('newItemPriceKgs').value, 10);
-            const baseKgs = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 100000;
-            const desc = document.getElementById('newItemDesc').value.trim() || 'Описание эксклюзивного товара.';
-            const sizesToRender = draftSizes.length > 0 ? [...draftSizes] : ['Standard'];
-
-            const chipsHtml = sizesToRender.map((sz, i) => `
-                <span class="size-chip ${i === 0 ? 'active' : ''}" onclick="handleSizeChipClick(this, event)">${sz}</span>
-            `).join('');
-
-            const grid = document.getElementById('catalogGrid');
-            const newCard = document.createElement('div');
-            newCard.className = 'catalog-card';
-            newCard.setAttribute('data-category', category);
-            newCard.innerHTML = `
-                <button class="delete-card-btn" style="display:block;" onclick="deleteCard(this)">Удалить</button>
-                <div>
-                    <div class="card-img-container">
-                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="New Item">
-                        <button class="upload-img-btn" style="display:block;" onclick="triggerImgUpload(this)">Загрузить фото</button>
-                        <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
-                    </div>
-                    <div class="catalog-category" contenteditable="true">${category}</div>
-                    <h3 class="catalog-title" contenteditable="true">${title}</h3>
-                    <div class="catalog-price" contenteditable="true" data-base-kgs="${baseKgs}">${baseKgs.toLocaleString('ru-RU')} KGS</div>
-                    <p class="catalog-desc" contenteditable="true">${desc}</p>
-                    
-                    <div class="size-box">
-                        <div class="size-title">В наличии:</div>
-                        <div class="size-chips">${chipsHtml}</div>
-                        <div class="card-size-editor" style="display:flex;">
-                            <input type="text" placeholder="Новый размер">
-                            <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
-                        </div>
-                    </div>
-                </div>
-                <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)">ПЕРЕЙТИ</button>
-            `;
-            grid.appendChild(newCard);
-
-            document.getElementById('newItemTitle').value = '';
-            document.getElementById('newItemPriceKgs').value = '';
-            document.getElementById('newItemDesc').value = '';
-            draftSizes = [];
-            renderDraftSizes();
-
-            switchCurrency(currentCurrency);
-            localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
-        }
-
-        function addSizeToExistingCard(btn) {
-            const editor = btn.closest('.card-size-editor');
-            const input = editor.querySelector('input');
-            const val = input.value.trim();
-            if (!val) return;
-
-            const chipsContainer = btn.closest('.size-box').querySelector('.size-chips');
-            val.split(',').forEach(part => {
-                const clean = part.trim();
-                if (!clean) return;
-                const chip = document.createElement('span');
-                chip.className = 'size-chip';
-                chip.textContent = clean;
-                chip.setAttribute('onclick', 'handleSizeChipClick(this, event)');
-                chipsContainer.appendChild(chip);
-            });
-            input.value = '';
-            localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
-        }
-
-        function handleSizeChipClick(chipElement, event) {
-            if (isAdmin && event && event.shiftKey) {
-                const container = chipElement.parentElement;
-                if (container.children.length > 1) {
-                    const wasActive = chipElement.classList.contains('active');
-                    chipElement.remove();
-                    if (wasActive && container.firstElementChild) {
-                        container.firstElementChild.classList.add('active');
-                    }
-                    localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
-                } else {
-                    alert('Должен остаться хотя бы один размер/вариант.');
-                }
-                return;
-            }
-            selectSize(chipElement);
-        }
-
-        function createVipCode() {
-            const code = document.getElementById('newVipCode').value.trim().toUpperCase();
-            const tier = document.getElementById('newVipTier').value;
-
-            if (!code) {
-                alert('Введите название или цифры кода.');
-                return;
-            }
-
-            vipDatabase[code] = tier;
-            localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
-            alert(`Успешно создан VIP-код ${code} (${tier})!`);
-            document.getElementById('newVipCode').value = '';
-        }
-
-        function createPromoCode() {
-            const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
-            const discount = parseInt(document.getElementById('newPromoDiscount').value);
-
-            if (!code || isNaN(discount) || discount <= 0 || discount > 100) {
-                alert('Введите корректный промокод и процент скидки (от 1 до 100)!');
-                return;
-            }
-
-            promoDatabase[code] = discount;
-            localStorage.setItem('ar_buyer_promos', JSON.stringify(promoDatabase));
-            alert(`Успешно создан промокод ${code} со скидкой ${discount}%!`);
-            document.getElementById('newPromoCode').value = '';
-            document.getElementById('newPromoDiscount').value = '';
-        }
-
-        function deleteCard(btn) {
-            if (confirm('Удалить эту карточку из каталога?')) {
-                btn.closest('.catalog-card').remove();
-                localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
-            }
-        }
-
-        function selectSize(chipElement) {
-            const parent = chipElement.parentElement;
-            parent.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
-            chipElement.classList.add('active');
-        }
-
-        function openMenu() {
-            closeAllDrawers();
-            document.getElementById('drawerOverlay').classList.add('active');
-            document.getElementById('sideDrawer').classList.add('active');
-        }
-
-        function openCart() {
-            closeAllDrawers();
-            document.getElementById('drawerOverlay').classList.add('active');
-            document.getElementById('cartDrawer').classList.add('active');
-        }
-
-        function closeAllDrawers() {
-            document.getElementById('drawerOverlay').classList.remove('active');
-            document.getElementById('sideDrawer').classList.remove('active');
-            document.getElementById('cartDrawer').classList.remove('active');
-        }
-
-        function addToCartFromElement(btn) {
-            const card = btn.closest('.catalog-card');
-            const title = card.querySelector('.catalog-title').innerText;
-            const priceEl = card.querySelector('.catalog-price');
-            const baseKgs = parseFloat(priceEl.getAttribute('data-base-kgs')) || 100000;
-            const priceText = priceEl.innerText;
-            
-            let selectedSize = 'Standard';
-            const activeChip = card.querySelector('.size-chip.active');
-            if (activeChip) selectedSize = activeChip.innerText;
-
-            cart.push({ name: title, size: selectedSize, priceText: priceText, baseKgs: baseKgs });
-            updateCartUI();
-            openCart();
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            document.getElementById('cartCount').innerText = cart.length;
-            const list = document.getElementById('cartItemsList');
-            const totalSumEl = document.getElementById('cartTotalSum');
-            const t = i18n[currentLang] || i18n.ru;
-            
-            if (cart.length === 0) {
-                list.innerHTML = `<p style="font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 30px;" data-i18n="emptyCartText">${t.emptyCartText}</p>`;
-                totalSumEl.innerText = "0 " + currentCurrency;
-                return;
-            }
-
-            list.innerHTML = cart.map((item, idx) => `
-                <div class="cart-item">
-                    <div class="cart-item-info">
-                        <h4>${item.name}</h4>
-                        <p>Размер: ${item.size} • ${item.priceText}</p>
-                    </div>
-                    <div class="cart-remove-btn" onclick="removeFromCart(${idx})">✕</div>
-                </div>
-            `).join('');
-
-            let rawTotalKgs = cart.reduce((sum, i) => sum + i.baseKgs, 0);
-            if (appliedDiscountPercent > 0) {
-                rawTotalKgs = rawTotalKgs * (1 - appliedDiscountPercent / 100);
-            }
-
-            const rate = exchangeRates[currentCurrency] || 1;
-            const symbol = currencySymbols[currentCurrency] || ' KGS';
-            const finalNum = rawTotalKgs * rate;
-
-            if (currentCurrency === 'KGS') {
-                totalSumEl.innerText = Math.round(finalNum).toLocaleString('ru-RU') + symbol;
-            } else {
-                totalSumEl.innerText = symbol + ' ' + Math.round(finalNum).toLocaleString('en-US');
-            }
-        }
-
-        function checkoutCart() {
-            if (cart.length === 0) {
-                alert('Ваша корзина пуста.');
-                return;
-            }
-            if (!currentUserEmail) {
-                alert('Пожалуйста, войдите в профиль через Email перед оформлением заказа, чтобы сохранить историю покупок!');
-                openAuthModal();
-                return;
-            }
-
-            const totalSumText = document.getElementById('cartTotalSum').innerText;
-
-            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
-            if (!allOrdersDb[currentUserEmail]) allOrdersDb[currentUserEmail] = [];
-
-            cart.forEach(item => {
-                const newRecord = {
-                    id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                    item: item.name + ` (${item.size})`,
-                    price: item.priceText,
-                    date: new Date().toLocaleDateString('ru-RU')
-                };
-                allOrdersDb[currentUserEmail].unshift(newRecord);
-            });
-
-            localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
-
-            const whatsappNumber = '996709972571';
-            const itemsListText = cart.map(i => `• ${i.name} (Размер: ${i.size}) — ${i.priceText}`).join('\n');
-            let discountInfo = appliedDiscountPercent > 0 ? `\n\nПрименен промокод: ${activePromoName} (-${appliedDiscountPercent}%)` : '';
-
-            const message = encodeURIComponent(
-                `Здравствуйте, личный байер!\n\nEmail клиента: ${currentUserEmail}\n\n` +
-                `Хочу оформить заказ из корзины:\n${itemsListText}${discountInfo}\n\n` +
-                `ИТОГО СО СКИДКОЙ: ${totalSumText}\n` +
-                `Валюта: ${currentCurrency}\n\n` +
-                `Уточните, пожалуйста, наличие и реквизиты для оплаты.`
-            );
-            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-        }
-
-        document.getElementById('orderForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('clientName').value;
-            const details = document.getElementById('orderDetails').value;
-            
-            if (currentUserEmail) {
-                let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
-                if (!allOrdersDb[currentUserEmail]) allOrdersDb[currentUserEmail] = [];
-                allOrdersDb[currentUserEmail].unshift({
-                    id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
-                    item: details,
-                    price: 'По запросу',
-                    date: new Date().toLocaleDateString('ru-RU')
-                });
-                localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
-            }
-
-            const whatsappNumber = '996709972571';
-            const message = encodeURIComponent(
-                `Здравствуйте, личный байер!\n\n` +
-                `Имя: ${name}\nEmail: ${currentUserEmail || 'Не указан'}\n` +
-                `Детали запроса:\n${details}\n\n` +
-                `Валюта: ${currentCurrency}\n` +
-                `Уточните, пожалуйста, наличие, цену и возможные размеры.`
-            );
-            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-        });
-    </script>
-</body>
-</html>
+            document.getElementById('vipModal').classList
