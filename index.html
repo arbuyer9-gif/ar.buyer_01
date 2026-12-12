@@ -833,6 +833,21 @@
             border: 1px solid currentColor;
         }
 
+        .vip-client-name {
+            font-family: var(--font-title);
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .vip-name-silver { color: #C0C0C0; }
+        .vip-name-gold { color: #D4AF37; }
+        .vip-name-platinum { color: #E5E4E2; }
+        .vip-name-black { color: #050505; text-shadow: 0 0 10px rgba(212, 175, 55, 0.7), 0 0 2px rgba(255, 255, 255, 0.45); }
+
         .tier-silver { color: #C0C0C0; }
         .tier-gold { color: #D4AF37; }
         .tier-platinum { color: #E5E4E2; }
@@ -1159,6 +1174,7 @@
         <div class="container">
             <div style="text-align: center;">
                 <div class="vip-tier-badge" id="vipTierBadge">SILVER VIP</div>
+                <div class="vip-client-name" id="vipClientNameDisplay"></div>
                 <h2 style="font-family: var(--font-title); color: var(--accent-gold); margin-bottom: 30px;" data-i18n="vipTitleText">ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ</h2>
             </div>
             
@@ -1240,6 +1256,8 @@
                     <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. Создание VIP-кодов доступа (включая цифры):</h5>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <input type="text" id="newVipCode" placeholder="Код (напр. 7777 или 0000)" style="padding: 6px; font-size: 11px;">
+                        <input type="text" id="newVipFirstName" placeholder="Имя клиента (напр. Ариф)" style="padding: 6px; font-size: 11px;">
+                        <input type="text" id="newVipLastName" placeholder="Фамилия клиента (напр. Аббасов)" style="padding: 6px; font-size: 11px;">
                         <select id="newVipTier" style="padding: 6px; font-size: 11px;">
                             <option value="SILVER">SILVER</option>
                             <option value="GOLD">GOLD</option>
@@ -1990,12 +2008,12 @@
         };
 
         let vipDatabase = {
-            "7777": "BLACK",
-            "0000": "BLACK",
-            "SILVER-100": "SILVER",
-            "GOLD-200": "GOLD",
-            "PLATINUM-300": "PLATINUM",
-            "BLACK-9900": "BLACK"
+            "7777": { tier: "BLACK", firstName: "Ариф", lastName: "Аббасов" },
+            "0000": { tier: "BLACK", firstName: "", lastName: "" },
+            "SILVER-100": { tier: "SILVER", firstName: "", lastName: "" },
+            "GOLD-200": { tier: "GOLD", firstName: "", lastName: "" },
+            "PLATINUM-300": { tier: "PLATINUM", firstName: "", lastName: "" },
+            "BLACK-9900": { tier: "BLACK", firstName: "", lastName: "" }
         };
 
         let promoDatabase = {
@@ -2483,15 +2501,31 @@
             }
 
             if (vipDatabase[input]) {
-                const tier = vipDatabase[input];
+                const record = vipDatabase[input];
+                const tier = typeof record === 'string' ? record : record.tier;
+                const firstName = typeof record === 'object' && record.firstName ? record.firstName : '';
+                const lastName = typeof record === 'object' && record.lastName ? record.lastName : '';
+                const fullName = [firstName, lastName].filter(Boolean).join(' ');
+
                 activeVipTier = tier;
 
                 const section = document.getElementById('vipSectionTier');
                 const badge = document.getElementById('vipTierBadge');
+                const nameEl = document.getElementById('vipClientNameDisplay');
                 const grid = document.getElementById('vipTierGrid');
 
                 badge.innerText = tier + ' VIP ACCESS';
                 badge.className = 'vip-tier-badge tier-' + tier.toLowerCase();
+
+                if (fullName) {
+                    nameEl.innerText = fullName;
+                    nameEl.className = 'vip-client-name vip-name-' + tier.toLowerCase();
+                    nameEl.style.display = 'block';
+                } else {
+                    nameEl.innerText = '';
+                    nameEl.style.display = 'none';
+                }
+
                 grid.innerHTML = vipTierContent[tier] || vipTierContent.SILVER;
                 
                 section.style.display = 'block';
@@ -2833,6 +2867,8 @@
 
         function createVipCode() {
             const code = document.getElementById('newVipCode').value.trim().toUpperCase();
+            const firstName = document.getElementById('newVipFirstName').value.trim();
+            const lastName = document.getElementById('newVipLastName').value.trim();
             const tier = document.getElementById('newVipTier').value;
 
             if (!code) {
@@ -2840,10 +2876,13 @@
                 return;
             }
 
-            vipDatabase[code] = tier;
+            vipDatabase[code] = { tier, firstName, lastName };
             localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
-            alert(`Успешно создан VIP-код ${code} (${tier})!`);
+            const ownerInfo = [firstName, lastName].filter(Boolean).join(' ');
+            alert(`Успешно создан VIP-код ${code} (${tier})${ownerInfo ? ' для ' + ownerInfo : ''}!`);
             document.getElementById('newVipCode').value = '';
+            document.getElementById('newVipFirstName').value = '';
+            document.getElementById('newVipLastName').value = '';
         }
 
         function createPromoCode() {
