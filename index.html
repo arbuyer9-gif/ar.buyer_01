@@ -1,1081 +1,3026 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AR.BUYER_01 — By Arif Abbasov</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#0E2A1E',
-            emeraldMid: '#153B2B',
-            goldMatte: '#C8A45D',
-            goldSoft: '#E2C78B',
-            milkBg: '#F4EFE6',
-            milkCard: '#FAF7F2',
-            milkBorder: '#E5DEC9',
-            inkDark: '#16211B',
-            inkMuted: '#5C665F'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ar.buyer_01 — Ваш личный байер | Luxury Personal Shopping</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream: #FBF9F5;
+            --bg-card: #F4F0E8;
+            --brand-green: #0B2B20;
+            --accent-gold: #D4AF37;
+            --gold-light: #E6CA65;
+            --text-dark: #111111;
+            --text-muted: #555555;
+            --border-subtle: #E2DCD2;
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
         }
-      }
-    };
-  </script>
-  <style>
-    :root {
-      --bg-milk: #F4EFE6;
-      --emerald: #0E2A1E;
-      --gold: #C8A45D;
-    }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-milk);
-      color: #16211B;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    body {
-      background-color: var(--bg-milk);
-      overflow-x: hidden;
-      position: relative;
-    }
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
 
-    /* Деликатная филигрань-монограмма на фоне */
-    .filigree-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.055;
-      background-position: center 22%;
-      background-repeat: no-repeat;
-      background-size: min(560px, 78vw);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
 
-    .content-layer {
-      position: relative;
-      z-index: 1;
-    }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
 
-    .luxury-card {
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(6px);
-      border: 1px solid #E5DEC9;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-    }
+        .top-bar {
+            background-color: var(--brand-green);
+            color: var(--accent-gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
 
-    .luxury-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px -18px rgba(14, 42, 30, 0.22);
-      border-color: #C8A45D;
-    }
+        header {
+            padding: 18px 0;
+            background: rgba(251, 249, 245, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-subtle);
+        }
 
-    .modal-backdrop {
-      background: rgba(14, 42, 30, 0.58);
-      backdrop-filter: blur(5px);
-    }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-    select.lux-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2316211B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.5rem center;
-      padding-right: 1.65rem;
-    }
-  </style>
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-toggle {
+            cursor: pointer;
+            color: var(--brand-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--brand-green);
+            transition: fill 0.3s;
+        }
+
+        .menu-toggle:hover svg {
+            fill: var(--accent-gold);
+        }
+
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--brand-green);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .logo-subtext {
+            font-family: var(--font-title);
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cart-icon-btn {
+            position: relative;
+            cursor: pointer;
+            color: var(--brand-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-icon-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--brand-green);
+            fill: none;
+            stroke-width: 1.5;
+            transition: stroke 0.3s;
+        }
+
+        .cart-icon-btn:hover svg {
+            stroke: var(--accent-gold);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -7px;
+            right: -9px;
+            background: var(--accent-gold);
+            color: var(--brand-green);
+            font-size: 9px;
+            font-weight: 700;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .selector-select {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--brand-green);
+            font-family: var(--font-body);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 6px;
+            outline: none;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .btn-luxury {
+            display: inline-block;
+            padding: 10px 22px;
+            border: 1px solid var(--brand-green);
+            background: transparent;
+            color: var(--brand-green);
+            font-family: var(--font-body);
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .btn-luxury:hover {
+            background: var(--brand-green);
+            color: var(--accent-gold);
+        }
+
+        .btn-gold {
+            background: var(--brand-green);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-gold:hover {
+            background: var(--accent-gold);
+            color: var(--brand-green);
+        }
+
+        .vip-access-btn {
+            padding: 8px 16px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            background: var(--brand-green);
+            color: var(--accent-gold);
+            font-weight: 700;
+            border: 1px solid var(--accent-gold);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: var(--font-title);
+        }
+
+        .admin-toggle-btn {
+            padding: 8px 14px;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            background: var(--accent-gold);
+            color: var(--brand-green);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: -380px;
+            width: 350px;
+            height: 100vh;
+            background: var(--bg-cream);
+            border-right: 1px solid var(--border-subtle);
+            z-index: 1000;
+            transition: left 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 30px;
+            overflow-y: auto;
+        }
+
+        .side-drawer.active {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 15px;
+        }
+
+        .drawer-title {
+            font-family: var(--font-title);
+            font-size: 18px;
+            color: var(--brand-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .drawer-close {
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .drawer-menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .drawer-menu-list a {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            display: block;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .drawer-menu-list a:hover, .drawer-menu-list a.active-cat {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .support-box {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .support-title {
+            font-family: var(--font-title);
+            font-size: 13px;
+            color: var(--brand-green);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .support-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .support-list a {
+            color: var(--brand-green);
+            font-weight: 500;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: var(--bg-cream);
+            border-left: 1px solid var(--border-subtle);
+            z-index: 1000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 30px;
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 20px 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            background: var(--bg-card);
+            padding: 15px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info h4 {
+            font-family: var(--font-title);
+            font-size: 14px;
+            color: var(--brand-green);
+        }
+
+        .cart-item-info p {
+            font-size: 11px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .cart-remove-btn {
+            cursor: pointer;
+            color: #b30000;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .promo-box {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .promo-input-group input {
+            flex-grow: 1;
+            padding: 8px;
+            font-size: 11px;
+            border: 1px solid var(--border-subtle);
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .cart-total-box {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--brand-green);
+        }
+
+        .hero {
+            padding: 110px 0 90px;
+            text-align: center;
+            background: radial-gradient(circle at center, #FFFFFF 0%, var(--bg-cream) 70%);
+        }
+
+        .hero-subtitle {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 52px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--brand-green);
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 40px;
+            font-size: 15px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-title);
+            font-size: 34px;
+            color: var(--brand-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .section-header div {
+            width: 40px;
+            height: 1px;
+            background: var(--accent-gold);
+            margin: 15px auto 0;
+        }
+
+        .catalog-section {
+            padding: 90px 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .filter-status-bar {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--brand-green);
+            font-weight: 600;
+        }
+
+        .filter-status-bar span {
+            color: var(--accent-gold);
+            cursor: pointer;
+            margin-left: 10px;
+            text-decoration: underline;
+            font-size: 11px;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .catalog-card {
+            background: var(--bg-cream);
+            padding: 25px;
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .catalog-card:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 25px rgba(11, 43, 32, 0.05);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 220px;
+            background: #EFECE6;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 4;
+            background: rgba(11, 43, 32, 0.55);
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(251, 249, 245, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-gold);
+            transform: scale(1.25);
+        }
+
+        .upload-img-btn {
+            position: absolute;
+            bottom: 34px;
+            background: rgba(11, 43, 32, 0.88);
+            color: var(--accent-gold);
+            font-size: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+            border: 1px solid var(--accent-gold);
+            display: none;
+            z-index: 6;
+        }
+
+        .catalog-category {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .catalog-title {
+            font-family: var(--font-title);
+            font-size: 18px;
+            color: var(--brand-green);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .catalog-price {
+            font-family: var(--font-title);
+            font-size: 17px;
+            color: var(--brand-green);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .catalog-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .size-box {
+            margin-bottom: 20px;
+        }
+
+        .size-title {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--brand-green);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .size-chips {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .size-chip {
+            padding: 4px 10px;
+            font-size: 10px;
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .size-chip.active, .size-chip:hover {
+            background: var(--brand-green);
+            color: var(--accent-gold);
+            border-color: var(--brand-green);
+        }
+
+        .card-size-editor {
+            display: none;
+            margin-top: 10px;
+            gap: 6px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .card-size-editor input {
+            width: 90px;
+            padding: 4px 8px;
+            font-size: 11px;
+            border: 1px solid var(--border-subtle);
+            background: #fff;
+        }
+
+        .product-view-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 29, 22, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 1020;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-view-modal.active {
+            display: flex;
+        }
+
+        .product-view-box {
+            background: var(--bg-cream);
+            border: 1px solid var(--accent-gold);
+            max-width: 780px;
+            width: 100%;
+            padding: 28px;
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .gallery-stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            background: #141414;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-media-item {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity 0.4s ease, transform 0.35s ease;
+            pointer-events: none;
+        }
+
+        .gallery-media-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gallery-media-item.zoomed {
+            transform: scale(1.85);
+            cursor: zoom-out;
+        }
+
+        .gallery-media-item:not(.zoomed):not(video):not(iframe) {
+            cursor: zoom-in;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .gallery-thumb {
+            padding: 5px 10px;
+            font-size: 11px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            cursor: pointer;
+            color: var(--brand-green);
+            white-space: nowrap;
+        }
+
+        .gallery-thumb.active {
+            background: var(--brand-green);
+            color: var(--accent-gold);
+            border-color: var(--brand-green);
+        }
+
+        .vip-tier-section {
+            display: none;
+            padding: 80px 0;
+            background: #081D16;
+            color: var(--bg-cream);
+            border-top: 2px solid var(--accent-gold);
+            border-bottom: 2px solid var(--accent-gold);
+            margin-bottom: 40px;
+        }
+
+        .vip-tier-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            font-family: var(--font-title);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            border: 1px solid currentColor;
+        }
+
+        .tier-silver { color: #C0C0C0; }
+        .tier-gold { color: #D4AF37; }
+        .tier-platinum { color: #E5E4E2; }
+        .tier-black { color: #FFFFFF; background: #000; border-color: #333; }
+
+        .vip-history-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 25px;
+            margin-top: 40px;
+            border-radius: 4px;
+        }
+
+        .vip-history-title {
+            font-family: var(--font-title);
+            color: var(--accent-gold);
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .order-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .history-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .order-status {
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        .status-processing { background: #d97706; color: #fff; }
+        .status-purchased { background: #2563eb; color: #fff; }
+        .status-shipping { background: #9333ea; color: #fff; }
+        .status-delivered { background: #16a34a; color: #fff; }
+
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1005;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-box {
+            background: var(--bg-cream);
+            padding: 40px;
+            border: 1px solid var(--accent-gold);
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+        }
+
+        .auth-box h3 {
+            font-family: var(--font-title);
+            color: var(--brand-green);
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--brand-green);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .delete-card-btn {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #b30000;
+            color: #fff;
+            border: none;
+            padding: 4px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .admin-panel-box {
+            display: none;
+            background: var(--bg-cream);
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .admin-builder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .admin-builder-grid input,
+        .admin-builder-grid select {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 12px;
+            border: 1px solid var(--border-subtle);
+            background: #fff;
+        }
+
+        .size-tags-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 15px;
+        }
+
+        .size-tag-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-green);
+        }
+
+        .size-tag-item button {
+            background: none;
+            border: none;
+            color: #b30000;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .brands-section {
+            padding: 90px 0;
+            background: var(--brand-green);
+            color: var(--bg-cream);
+            text-align: center;
+            border-top: 1px solid var(--accent-gold);
+            border-bottom: 1px solid var(--accent-gold);
+        }
+
+        .brands-section h2 {
+            font-family: var(--font-title);
+            font-size: 30px;
+            color: var(--accent-gold);
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .brands-ticker {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px 45px;
+            font-family: var(--font-title);
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: rgba(251, 249, 245, 0.85);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .order-section {
+            padding: 90px 0;
+        }
+
+        .form-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 45px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        footer {
+            background: var(--brand-green);
+            color: var(--bg-cream);
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 20px;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+        }
+
+        .footer-subtext {
+            font-family: var(--font-title);
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: rgba(251, 249, 245, 0.7);
+            margin-bottom: 15px;
+        }
+
+        [contenteditable="true"] {
+            outline: 1px dashed var(--accent-gold) !important;
+            padding: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 36px; }
+            .container { padding: 0 20px; }
+            .history-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .gallery-stage { height: 260px; }
+        }
+    </style>
 </head>
-<body class="font-sans text-inkDark antialiased selection:bg-goldMatte/30">
-  <!-- Деликатная фоновая филигрань -->
-  <div id="filigreeLayer" class="filigree-layer" aria-hidden="true"></div>
+<body>
 
-  <div class="content-layer min-h-screen flex flex-col">
-    <!-- Верхняя статусная полоса -->
-    <div class="bg-emeraldDeep text-goldSoft text-[11px] tracking-[0.22em] uppercase py-2.5 px-4 text-center border-b border-goldMatte/25">
-      <span id="topBannerText">AR.BUYER_01 — INTERNATIONAL PERSONAL SHOPPING &amp; PRIVATE SOURCING</span>
+    <div class="top-bar" data-i18n="topBar">
+        Best Buyer of the Year — Эксклюзивный сервис личного байера
     </div>
 
-    <!-- Шапка: гамбургер слева, круглый логотип + название по центру, корзина справа -->
-    <header class="sticky top-0 z-30 bg-milkBg/95 backdrop-blur-md border-b border-milkBorder">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-          <!-- Левая часть: меню + быстрые кнопки Профиль и VIP ключ -->
-          <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-            <button
-              id="menuOpenBtn"
-              type="button"
-              aria-label="Открыть меню"
-              class="h-10 w-10 rounded-full border border-milkBorder bg-milkCard hover:border-goldMatte flex flex-col items-center justify-center gap-1.5 transition cursor-pointer shrink-0"
-            >
-              <span class="w-4 h-[1.5px] bg-emeraldDeep"></span>
-              <span class="w-4 h-[1.5px] bg-emeraldDeep"></span>
-              <span class="w-4 h-[1.5px] bg-emeraldDeep"></span>
-            </button>
-
-            <button
-              id="profileBtn"
-              type="button"
-              class="h-10 px-3.5 rounded-full bg-goldMatte hover:bg-goldSoft text-emeraldDeep text-[11px] font-semibold tracking-[0.14em] uppercase transition cursor-pointer whitespace-nowrap"
-            >
-              <span id="profileBtnLabel">ПРОФИЛЬ</span>
-            </button>
-
-            <button
-              id="vipKeyBtn"
-              type="button"
-              class="h-10 px-3.5 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldSoft border border-goldMatte/40 text-[11px] font-medium tracking-[0.14em] uppercase transition cursor-pointer whitespace-nowrap"
-            >
-              <span id="vipBtnLabel">VIP КЛЮЧ</span>
-            </button>
-          </div>
-
-          <!-- Центр: круглый логотип AA и название строго под ним -->
-          <a href="#" class="flex flex-col items-center text-center group select-none">
-            <div id="headerLogoCircle" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-goldMatte bg-emeraldDeep text-goldSoft flex items-center justify-center shadow-sm overflow-hidden transition group-hover:scale-[1.02]">
-              <span class="font-serif text-xl sm:text-2xl tracking-[0.08em] font-medium">AA</span>
+    <header>
+        <div class="container header-inner">
+            <div class="header-left">
+                <div class="menu-toggle" onclick="openMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                
+                <div class="logo-block">
+                    <div class="logo">ar.buyer<span>_01</span></div>
+                    <div class="logo-subtext">BY ARIF ABBASOV</div>
+                </div>
             </div>
-            <span class="mt-2 font-serif text-base sm:text-lg tracking-[0.22em] text-emeraldDeep uppercase leading-tight">
-              AR.BUYER_01
-            </span>
-            <span class="text-[10px] tracking-[0.24em] text-inkMuted uppercase mt-0.5">
-              BY ARIF ABBASOV
-            </span>
-          </a>
 
-          <!-- Правая часть: корзина в правом верхнем углу -->
-          <div class="flex items-center justify-end">
-            <button
-              id="cartBtn"
-              type="button"
-              aria-label="Корзина"
-              class="relative h-10 px-3.5 rounded-full border border-milkBorder bg-milkCard hover:border-goldMatte text-emeraldDeep flex items-center gap-2 transition cursor-pointer whitespace-nowrap"
-            >
-              <svg class="w-4 h-4 text-emeraldDeep" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-              </svg>
-              <span id="cartBtnLabel" class="hidden sm:inline text-[11px] tracking-[0.14em] uppercase font-medium">КОРЗИНА</span>
-              <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-goldMatte text-emeraldDeep text-[11px] font-semibold">
-                0
-              </span>
-            </button>
-          </div>
+            <div class="header-right">
+                <select class="selector-select" id="langSelect" onchange="switchLang(this.value)">
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                    <option value="zh">ZH</option>
+                </select>
+
+                <select class="selector-select" id="currencySelect" onchange="switchCurrency(this.value)">
+                    <option value="KGS">KGS (сом)</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="CNY">¥ CNY</option>
+                </select>
+
+                <div class="cart-icon-btn" onclick="openCart()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 9V7a6 6 0 1 1 12 0v2m-14 0h16l1 12H3L4 9z"/>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </div>
+
+                <button class="vip-access-btn" onclick="openAuthModal()" id="profileBtnText">ПРОФИЛЬ</button>
+                <button class="vip-access-btn" onclick="openVipModal()" data-i18n="btnVipKey">VIP КЛЮЧ</button>
+                <button class="admin-toggle-btn" id="adminBtn" onclick="toggleAdminMode()" data-i18n="adminBtnText">ADMIN</button>
+            </div>
         </div>
-
-        <!-- Строка выбора языка и валюты на главном экране -->
-        <div class="mt-3.5 pt-3 border-t border-milkBorder/80 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-          <div class="flex items-center gap-2 flex-wrap">
-            <label for="langSelect" class="sr-only">Язык</label>
-            <select
-              id="langSelect"
-              class="lux-select h-9 px-3 rounded-full bg-milkCard border border-milkBorder hover:border-goldMatte text-inkDark text-[11px] font-medium tracking-[0.12em] uppercase outline-none cursor-pointer"
-            >
-              <option value="ru">RU</option>
-              <option value="en">EN</option>
-              <option value="tr">TR</option>
-            </select>
-
-            <label for="currencySelect" class="sr-only">Валюта</label>
-            <select
-              id="currencySelect"
-              class="lux-select h-9 px-3.5 rounded-full bg-milkCard border border-milkBorder hover:border-goldMatte text-inkDark text-[11px] font-medium tracking-[0.08em] outline-none cursor-pointer"
-            >
-              <option value="KGS">KGS (сом)</option>
-              <option value="USD">USD ($)</option>
-              <option value="EUR">EUR (€)</option>
-              <option value="CNY">CNY (¥)</option>
-            </select>
-
-            <button
-              id="refreshRatesBtn"
-              type="button"
-              class="h-9 px-3 rounded-full border border-milkBorder bg-milkCard/70 hover:border-goldMatte text-[11px] tracking-[0.1em] uppercase text-inkMuted hover:text-emeraldDeep transition cursor-pointer"
-              title="Обновить актуальные курсы валют"
-            >
-              <span id="refreshRatesLabel">Курс: авто</span>
-            </button>
-          </div>
-
-          <div id="rateStatusText" class="text-[11px] text-inkMuted">
-            Базовая валюта каталога: KGS (сом)
-          </div>
-        </div>
-      </div>
     </header>
 
-    <!-- Главный геройский блок -->
-    <section class="relative overflow-hidden border-b border-milkBorder">
-      <div
-        id="heroPhotoBackdrop"
-        class="h-44 sm:h-56 w-full bg-cover bg-center relative"
-        style="background-image: linear-gradient(180deg, rgba(14,42,30,0.45) 0%, rgba(244,239,230,0.85) 82%, #F4EFE6 100%), url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1600&q=80');"
-      >
-        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-end pb-4">
-          <span class="text-[11px] tracking-[0.26em] uppercase text-emeraldDeep/85 font-medium">
-            HIGH LUXURY &amp; PERSONAL SHOPPING
-          </span>
+    <section class="hero">
+        <div class="container">
+            <p class="hero-subtitle" data-i18n="heroSubtitle">High Luxury & Personal Shopping</p>
+            <h1 data-i18n="heroTitle">Ваш Личный Байер</h1>
+            <p data-i18n="heroDesc">Выкуп эксклюзивных коллекций, редких релизов и подиумных позиций из официальных бутиков Европы, США и Азии. Высочайшие стандарты обслуживания и безупречный сервис.</p>
+            <a href="#order" class="btn-luxury btn-gold" data-i18n="btnHeroAction">ОФОРМИТЬ ЗАПРОС</a>
         </div>
-      </div>
-
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-14 text-center">
-        <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl text-emeraldDeep tracking-[0.04em] leading-tight">
-          ВАШ ЛИЧНЫЙ БАЙЕР
-        </h1>
-        <p id="heroSubtitle" class="mt-4 text-sm sm:text-base text-inkMuted max-w-2xl mx-auto leading-relaxed">
-          Выкуп эксклюзивных коллекций, редких релизов и подиумных позиций из официальных бутиков Европы, США и Азии. Базовая цена фиксируется в сомах (KGS) и точно пересчитывается в выбранную валюту.
-        </p>
-        <div class="mt-7 flex items-center justify-center gap-3 flex-wrap">
-          <button
-            id="openRequestBtn"
-            type="button"
-            class="px-7 py-3.5 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldSoft border border-goldMatte/40 text-xs font-medium tracking-[0.18em] uppercase transition cursor-pointer"
-          >
-            <span id="heroCtaLabel">ОФОРМИТЬ ЗАПРОС</span>
-          </button>
-          <a
-            href="#catalogSection"
-            class="px-7 py-3.5 rounded-full border border-milkBorder bg-milkCard hover:border-goldMatte text-inkDark text-xs font-medium tracking-[0.18em] uppercase transition"
-          >
-            <span id="heroCatalogLinkLabel">КАТАЛОГ</span>
-          </a>
-        </div>
-      </div>
     </section>
 
-    <!-- Каталог товаров -->
-    <main id="catalogSection" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="text-[11px] tracking-[0.24em] uppercase text-goldMatte font-semibold">CURATED SELECTION</p>
-          <h2 id="catalogHeading" class="font-serif text-3xl sm:text-4xl text-emeraldDeep mt-1">Избранные позиции</h2>
-        </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button data-cat="ALL" class="cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-emeraldDeep text-goldSoft cursor-pointer">Все</button>
-          <button data-cat="Bags" class="cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-milkCard border border-milkBorder text-inkDark hover:border-goldMatte cursor-pointer">Сумки</button>
-          <button data-cat="Fragrance" class="cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-milkCard border border-milkBorder text-inkDark hover:border-goldMatte cursor-pointer">Ароматы</button>
-          <button data-cat="Apparel" class="cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-milkCard border border-milkBorder text-inkDark hover:border-goldMatte cursor-pointer">Гардероб</button>
-        </div>
-      </div>
+    <section class="vip-tier-section" id="vipSectionTier">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="vip-tier-badge" id="vipTierBadge">SILVER VIP</div>
+                <h2 style="font-family: var(--font-title); color: var(--accent-gold); margin-bottom: 30px;" data-i18n="vipTitleText">ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ</h2>
+            </div>
+            
+            <div class="catalog-grid" id="vipTierGrid"></div>
 
-      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </main>
-
-    <!-- Блок стандартов и гарантий -->
-    <section class="border-t border-milkBorder bg-milkCard/70 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl border border-milkBorder bg-milkBg/80">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-goldMatte font-semibold">01 / AUTHENTICITY</p>
-          <h3 class="font-serif text-2xl text-emeraldDeep mt-1">Официальные бутики</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">Прямой выкуп из авторизованных магазинов и бутиков Европы, США и Азии с сохранением оригинальной комплектации.</p>
+            <div class="vip-history-box">
+                <div class="vip-history-title" data-i18n="vipHistoryTitle">ИСТОРИЯ ВАШИХ VIP-ЗАКАЗОВ</div>
+                <div class="order-history-list" id="vipHistoryList">
+                    <p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);" data-i18n="emptyHistoryText">У вас пока нет оформленных заказов.</p>
+                </div>
+            </div>
         </div>
-        <div class="p-6 rounded-2xl border border-milkBorder bg-milkBg/80">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-goldMatte font-semibold">02 / TRANSPARENT PRICING</p>
-          <h3 class="font-serif text-2xl text-emeraldDeep mt-1">Точный пересчёт валют</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">Базовая стоимость хранится в KGS (сом) и пересчитывается по актуальному курсу в USD, EUR или CNY без искажения исходной цены.</p>
-        </div>
-        <div class="p-6 rounded-2xl border border-milkBorder bg-milkBg/80">
-          <p class="text-[11px] tracking-[0.22em] uppercase text-goldMatte font-semibold">03 / PRIVATE DELIVERY</p>
-          <h3 class="font-serif text-2xl text-emeraldDeep mt-1">Бережная логистика</h3>
-          <p class="text-sm text-inkMuted mt-2 leading-relaxed">Контроль каждого этапа доставки и персональное сопровождение заказа от подтверждения до получения.</p>
-        </div>
-      </div>
     </section>
 
-    <!-- Подвал сайта с аккуратной скрытой кнопкой ADMIN в самом низу -->
-    <footer class="bg-emeraldDeep text-milkBg border-t border-goldMatte/25">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <p class="font-serif text-xl tracking-[0.2em] text-goldSoft uppercase">AR.BUYER_01</p>
-          <p class="text-xs text-milkBg/70 mt-1">By Arif Abbasov • Personal Shopping &amp; Concierge</p>
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="catalogHeader">Каталог Направлений</h2>
+                <div></div>
+            </div>
+
+            <div class="filter-status-bar" id="filterStatus">
+                <span data-i18n="filterLabelText">Показаны категории:</span> <strong id="currentFilterName" data-i18n="allFilterName">Все</strong>
+                <span id="resetFilterBtn" style="display:none;" onclick="filterCatalog('ALL', null)">(<span data-i18n="resetFilterText">Сбросить фильтр</span>)</span>
+            </div>
+
+            <div class="admin-panel-box" id="adminPanelBox">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                    <h4 style="font-family: var(--font-title); color: var(--brand-green);" data-i18n="adminPanelTitle">Панель Управления Сайтом, Каталогом и Кодами</h4>
+                    <button class="btn-luxury" style="padding: 6px 14px; font-size: 10px;" onclick="downloadUpdatedHtml()">Скачать обновленный HTML</button>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase; color: var(--brand-green);">0. Оформление и внешний вид сайта:</h5>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center; font-size: 12px;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Фон: <input type="color" id="themeBgColor" value="#FBF9F5" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Карточки: <input type="color" id="themeCardColor" value="#F4F0E8" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Основной цвет: <input type="color" id="themeBrandColor" value="#0B2B20" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Акцент: <input type="color" id="themeAccentColor" value="#D4AF37" onchange="updateThemeColors()">
+                        </label>
+                        <button class="btn-luxury" style="padding: 5px 10px; font-size: 10px;" onclick="resetThemeColors()">Сбросить цвета</button>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase; color: var(--brand-green);" data-i18n="btnAddProduct">+ Добавить новый товар в каталог</h5>
+                    <div class="admin-builder-grid">
+                        <select id="newItemCategory">
+                            <option value="Одежда">Одежда</option>
+                            <option value="Сумки">Сумки</option>
+                            <option value="Обувь">Обувь</option>
+                            <option value="Парфюмы">Парфюмы</option>
+                            <option value="Ювелирные изделия">Ювелирные изделия</option>
+                            <option value="Часы">Часы</option>
+                        </select>
+                        <input type="text" id="newItemTitle" placeholder="Название (напр. Louis Vuitton Neverfull)">
+                        <input type="number" id="newItemPriceKgs" placeholder="Цена в KGS (напр. 180000)">
+                        <input type="text" id="newItemDesc" placeholder="Краткое описание товара">
+                    </div>
+
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="newItemSizeInput" placeholder="Размер / вариант (напр. S, M, EU 41, 100ml)" style="padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-subtle); background: #fff;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSize();}">
+                        <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="addDraftSize()">+ Добавить ячейку размера</button>
+                    </div>
+
+                    <div class="size-tags-preview" id="draftSizesList"></div>
+
+                    <button type="button" class="btn-luxury btn-gold" onclick="addNewCatalogCard()">Создать карточку товара</button>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. Создание VIP-кодов доступа (включая цифры):</h5>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <input type="text" id="newVipCode" placeholder="Код (напр. 7777 или 0000)" style="padding: 6px; font-size: 11px;">
+                        <select id="newVipTier" style="padding: 6px; font-size: 11px;">
+                            <option value="SILVER">SILVER</option>
+                            <option value="GOLD">GOLD</option>
+                            <option value="PLATINUM">PLATINUM</option>
+                            <option value="BLACK">BLACK</option>
+                        </select>
+                        <button class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="createVipCode()" data-i18n="btnCreateVip">Создать VIP-код</button>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminPromoTitle">2. Управление Промокодами на скидку:</h5>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <input type="text" id="newPromoCode" placeholder="Промокод (напр. SALE10)" style="padding: 6px; font-size: 11px; text-transform: uppercase;">
+                        <input type="number" id="newPromoDiscount" placeholder="% Скидки (напр. 10)" style="padding: 6px; font-size: 11px; width: 110px;">
+                        <button class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="createPromoCode()" data-i18n="btnCreatePromo">Создать промокод</button>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminOrdersTitle">3. Все Заказы Клиентов (Управление Статусом):</h5>
+                    <div id="adminOrdersList" style="display: flex; flex-direction: column; gap: 10px;">
+                        <p style="font-size: 11px; color: var(--text-muted);" data-i18n="adminNoOrdersText">Заказов пока нет.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid">
+                
+                <div class="catalog-card" data-category="Сумки" data-gallery='["https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85"]' data-video="">
+                    <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
+                    <div>
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80" alt="Bags 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80" alt="Bags 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                        </div>
+                        <div class="catalog-category" data-i18n="c1Cat">Сумки</div>
+                        <h3 class="catalog-title" data-i18n="c1Title">Сумки & Аксессуары</h3>
+                        <div class="catalog-price" data-base-kgs="180000">180 000 KGS</div>
+                        <p class="catalog-desc" data-i18n="c1Desc">Культовые модели и редкие цвета Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior.</p>
+                        
+                        <div class="size-box">
+                            <div class="size-title" data-i18n="sizeFormatTitle">Размер / Формат:</div>
+                            <div class="size-chips">
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">Nano</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">PM</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">MM</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
+                </div>
+
+                <div class="catalog-card" data-category="Обувь" data-gallery='["https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"]' data-video="">
+                    <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
+                    <div>
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80" alt="Shoes 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="Shoes 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                        </div>
+                        <div class="catalog-category" data-i18n="c2Cat">Обувь</div>
+                        <h3 class="catalog-title" data-i18n="c2Title">Гардероб & Обувь</h3>
+                        <div class="catalog-price" data-base-kgs="85000">85 000 KGS</div>
+                        <p class="catalog-desc" data-i18n="c2Desc">Изысканные ткани и силуэты Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata.</p>
+                        
+                        <div class="size-box">
+                            <div class="size-title" data-i18n="sizeTitle">Доступные размеры:</div>
+                            <div class="size-chips">
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">EU 36</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 38</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 40</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 42</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
+                </div>
+
+                <div class="catalog-card" data-category="Парфюмы" data-gallery='["https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85"]' data-video="">
+                    <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
+                    <div>
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Perfume 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80" alt="Perfume 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                        </div>
+                        <div class="catalog-category" data-i18n="c3Cat">Парфюмы</div>
+                        <h3 class="catalog-title" data-i18n="c3Title">Селективная Парфюмерия</h3>
+                        <div class="catalog-price" data-base-kgs="52000">52 000 KGS</div>
+                        <p class="catalog-desc" data-i18n="c3Desc">Эксклюзивная линейка Louis Vuitton Les Extraits (Symphony) и закрытые ароматические коллекции.</p>
+                        
+                        <div class="size-box">
+                            <div class="size-title" data-i18n="volumeTitle">Объем флакона:</div>
+                            <div class="size-chips">
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">100 ml</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">200 ml</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
+                </div>
+
+                <div class="catalog-card" data-category="Часы" data-gallery='["https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=85"]' data-video="">
+                    <button class="delete-card-btn" onclick="deleteCard(this)">Удалить</button>
+                    <div>
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Watches 1">
+                            <img class="carousel-slide" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=600&q=80" alt="Watches 2">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                                <button type="button" class="carousel-dot" onclick="setCardSlide(this.closest('.catalog-card'), 1, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                        </div>
+                        <div class="catalog-category" data-i18n="c4Cat">Часы</div>
+                        <h3 class="catalog-title" data-i18n="c4Title">Часы & Ювелирные Изделия</h3>
+                        <div class="catalog-price" data-base-kgs="350000">350 000 KGS</div>
+                        <p class="catalog-desc" data-i18n="c4Desc">Официальный выкуп драгоценностей и часовых шедевров Cartier, Van Cleef, Rolex, Audemars Piguet, BVLGARI.</p>
+                        
+                        <div class="size-box">
+                            <div class="size-title" data-i18n="optionTitle">Опции выкупа:</div>
+                            <div class="size-chips">
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">Standard</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">Custom Size</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
+                </div>
+
+            </div>
         </div>
-        <div class="flex items-center gap-4 text-xs text-milkBg/75">
-          <span>KGS • USD • EUR • CNY</span>
-          <button
-            id="footerAdminBtn"
-            type="button"
-            class="opacity-25 hover:opacity-80 text-[10px] tracking-[0.2em] uppercase text-goldSoft transition cursor-pointer"
-          >
-            ADMIN
-          </button>
+    </section>
+
+    <section class="brands-section">
+        <div class="container">
+            <h2 data-i18n="brandsTitle">Официальные Дома Моды</h2>
+            <div class="brands-ticker">
+                <span>LOUIS VUITTON</span> • 
+                <span>BVLGARI</span> • 
+                <span>LORO PIANA</span> • 
+                <span>HERMÈS</span> • 
+                <span>CHANEL</span> • 
+                <span>DIOR</span> • 
+                <span>GUCCI</span> • 
+                <span>MIU MIU</span> • 
+                <span>BOTTEGA VENETA</span> • 
+                <span>SAINT LAURENT</span> • 
+                <span>CELINE</span> • 
+                <span>PRADA</span> • 
+                <span>BRUNELLO CUCINELLI</span> • 
+                <span>CARTIER</span> • 
+                <span>ROLEX</span> • 
+                <span>BALENCIAGA</span> • 
+                <span>ZIMMERMANN</span> • 
+                <span>PREMIATA</span>
+            </div>
         </div>
-      </div>
+    </section>
+
+    <section class="order-section" id="order">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="orderHeader">Персональный Запрос</h2>
+                <div></div>
+            </div>
+            <div class="form-wrapper">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label data-i18n="labelName">Ваше имя / Пожелания по связи</label>
+                        <input type="text" id="clientName" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="labelDetails">Детали Изделия (Бренд, Название, Размер)</label>
+                        <textarea id="orderDetails" rows="5" placeholder="Loro Piana Summer Walk size 42 / Louis Vuitton Symphony 100ml / BVLGARI B.zero1" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-luxury btn-gold" style="width: 100%;" data-i18n="btnSubmitOrder">ОТПРАВИТЬ ЛИЧНОМУ БАЙЕРУ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">ar.buyer_01</div>
+            <div class="footer-subtext">BY ARIF ABBASOV</div>
+            <p style="font-size: 11px; color: rgba(251,249,245,0.5);" data-i18n="footerRights">© 2026 AR.BUYER_01. ALL RIGHTS RESERVED. EXCLUSIVE PERSONAL SHOPPING SERVICE.</p>
+        </div>
     </footer>
-  </div>
 
-  <!-- Боковое меню (гамбургер) со скрытым входом в ADMIN -->
-  <div id="menuDrawer" class="fixed inset-0 z-40 hidden">
-    <div id="menuBackdrop" class="absolute inset-0 modal-backdrop"></div>
-    <aside class="relative z-10 w-80 max-w-[85vw] h-full bg-milkCard border-r border-milkBorder p-6 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-milkBorder">
-          <span class="font-serif text-xl tracking-[0.18em] text-emeraldDeep uppercase">МЕНЮ</span>
-          <button id="menuCloseBtn" type="button" class="text-sm px-2.5 py-1 rounded-full border border-milkBorder hover:border-goldMatte cursor-pointer">✕</button>
+    <div class="product-view-modal" id="productViewModal">
+        <div class="product-view-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <div>
+                    <div class="catalog-category" id="viewerCategory" style="margin-bottom: 2px;">КАТЕГОРИЯ</div>
+                    <h3 id="viewerTitle" style="font-family: var(--font-title); color: var(--brand-green); font-size: 20px;">Название товара</h3>
+                </div>
+                <button type="button" onclick="closeProductViewer()" style="background: none; border: none; font-size: 22px; cursor: pointer; color: var(--brand-green);">✕</button>
+            </div>
+
+            <div class="gallery-stage" id="viewerStage"></div>
+
+            <div class="gallery-controls">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="stepViewerSlide(-1)">← Назад</button>
+                    <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="stepViewerSlide(1)">Вперёд →</button>
+                    <button type="button" class="btn-luxury" id="viewerZoomBtn" style="padding: 6px 12px; font-size: 10px;" onclick="toggleViewerZoom()">Приблизить (Zoom)</button>
+                </div>
+                <div id="viewerPrice" style="font-family: var(--font-title); font-weight: 700; color: var(--brand-green); font-size: 16px;"></div>
+            </div>
+
+            <div class="gallery-thumbs" id="viewerThumbs"></div>
+
+            <p id="viewerDesc" style="font-size: 12px; color: var(--text-muted); margin: 16px 0 20px;"></p>
+
+            <button type="button" class="btn-luxury btn-gold" style="width: 100%;" onclick="addViewedProductToCart()">ДОБАВИТЬ В КОРЗИНУ</button>
         </div>
-        <nav class="mt-6 flex flex-col gap-3 text-sm">
-          <a href="#catalogSection" class="menu-link py-2 text-inkDark hover:text-emeraldDeep font-medium">Каталог</a>
-          <button id="drawerProfileBtn" type="button" class="text-left py-2 text-inkDark hover:text-emeraldDeep font-medium cursor-pointer">Профиль клиента</button>
-          <button id="drawerVipBtn" type="button" class="text-left py-2 text-inkDark hover:text-emeraldDeep font-medium cursor-pointer">VIP ключ</button>
-          <button id="drawerRequestBtn" type="button" class="text-left py-2 text-inkDark hover:text-emeraldDeep font-medium cursor-pointer">Индивидуальный запрос</button>
-        </nav>
-      </div>
-
-      <!-- Скрытый раздел ADMIN внутри бокового меню -->
-      <div class="pt-4 border-t border-milkBorder">
-        <button
-          id="drawerAdminBtn"
-          type="button"
-          class="w-full py-2.5 px-4 rounded-xl bg-emeraldDeep/5 hover:bg-emeraldDeep/10 text-inkMuted hover:text-emeraldDeep text-[11px] tracking-[0.2em] uppercase transition cursor-pointer"
-        >
-          ADMIN PANEL
-        </button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Модальное окно: Корзина -->
-  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-milkCard border border-milkBorder rounded-2xl max-w-lg w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-milkBorder">
-        <h3 class="font-serif text-2xl text-emeraldDeep">Корзина</h3>
-        <button data-close="cartModal" type="button" class="close-modal px-2.5 py-1 rounded-full border border-milkBorder text-xs cursor-pointer">✕</button>
-      </div>
-      <div id="cartItemsContainer" class="my-4 max-h-72 overflow-y-auto space-y-3 text-sm"></div>
-      <div class="pt-3 border-t border-milkBorder flex items-center justify-between">
-        <span class="text-xs uppercase tracking-[0.14em] text-inkMuted">Итого</span>
-        <span id="cartTotalDisplay" class="font-serif text-2xl text-emeraldDeep font-semibold">0 сом</span>
-      </div>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="clearCartBtn" type="button" class="px-4 py-2.5 rounded-full border border-milkBorder text-xs uppercase tracking-[0.14em] cursor-pointer">Очистить</button>
-        <button id="checkoutCartBtn" type="button" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-goldSoft text-xs uppercase tracking-[0.14em] cursor-pointer">Оформить заказ</button>
-      </div>
     </div>
-  </div>
 
-  <!-- Модальное окно: Профиль -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-milkCard border border-milkBorder rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-milkBorder">
-        <h3 class="font-serif text-2xl text-emeraldDeep">Профиль клиента</h3>
-        <button data-close="profileModal" type="button" class="close-modal px-2.5 py-1 rounded-full border border-milkBorder text-xs cursor-pointer">✕</button>
-      </div>
-      <div class="mt-4 space-y-3 text-sm">
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeAllDrawers()"></div>
+
+    <div class="side-drawer" id="sideDrawer">
         <div>
-          <label class="block text-xs uppercase tracking-[0.12em] text-inkMuted mb-1">Имя клиента</label>
-          <input id="clientNameInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-milkBg border border-milkBorder outline-none focus:border-goldMatte" placeholder="Введите имя" />
+            <div class="drawer-header">
+                <div class="drawer-title" data-i18n="drawerTitle">МЕНЮ</div>
+                <div class="drawer-close" onclick="closeAllDrawers()">✕</div>
+            </div>
+            <ul class="drawer-menu-list">
+                <li><a onclick="filterCatalog('ALL', this)" class="active-cat" data-i18n="catAll">Все категории</a></li>
+                <li><a onclick="filterCatalog('Одежда', this)" data-i18n="catClothes">Одежда</a></li>
+                <li><a onclick="filterCatalog('Сумки', this)" data-i18n="catBags">Сумки</a></li>
+                <li><a onclick="filterCatalog('Обувь', this)" data-i18n="catShoes">Обувь</a></li>
+                <li><a onclick="filterCatalog('Парфюмы', this)" data-i18n="catPerfumes">Парфюмы</a></li>
+                <li><a onclick="filterCatalog('Ювелирные изделия', this)" data-i18n="catJewelry">Ювелирные изделия</a></li>
+                <li><a onclick="filterCatalog('Часы', this)" data-i18n="catWatches">Часы</a></li>
+            </ul>
         </div>
-        <div>
-          <label class="block text-xs uppercase tracking-[0.12em] text-inkMuted mb-1">Город доставки</label>
-          <input id="clientCityInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-milkBg border border-milkBorder outline-none focus:border-goldMatte" placeholder="Бишкек / Анталья" />
+        <div class="support-box">
+            <div class="support-title" data-i18n="supportTitle">Служба поддержки</div>
+            <ul class="support-list">
+                <li><span data-i18n="labelSupportText">Служба поддержки</span>: <a href="mailto:arbuyersupport@gmail.com">arbuyersupport@gmail.com</a></li>
+                <li><span data-i18n="labelContactUs">Связаться с нами</span>: <a href="https://wa.me/996709972571" target="_blank">+996 709 972 571</a></li>
+                <li><span data-i18n="labelSocials">Социальные сети</span>: <a href="https://instagram.com/ar.buyer_01" target="_blank">inst: ar.buyer_01</a></li>
+            </ul>
         </div>
-        <div class="p-3 rounded-xl bg-milkBg border border-milkBorder text-xs text-inkMuted">
-          Статус: <span id="clientTierBadge" class="font-semibold text-emeraldDeep">Standard Client</span>
-        </div>
-      </div>
-      <div class="mt-5 flex justify-end">
-        <button id="saveProfileBtn" type="button" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-goldSoft text-xs uppercase tracking-[0.14em] cursor-pointer">Сохранить</button>
-      </div>
     </div>
-  </div>
 
-  <!-- Модальное окно: VIP ключ -->
-  <div id="vipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-milkCard border border-milkBorder rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-milkBorder">
-        <h3 class="font-serif text-2xl text-emeraldDeep">VIP КЛЮЧ</h3>
-        <button data-close="vipModal" type="button" class="close-modal px-2.5 py-1 rounded-full border border-milkBorder text-xs cursor-pointer">✕</button>
-      </div>
-      <p class="text-sm text-inkMuted mt-3">Введите персональный код доступа для активации приоритетного байерского сопровождения (подходит код <span class="font-mono text-emeraldDeep">ARVIP01</span>).</p>
-      <input id="vipCodeInput" type="text" class="mt-4 w-full px-3.5 py-2.5 rounded-xl bg-milkBg border border-milkBorder uppercase tracking-[0.16em] outline-none focus:border-goldMatte" placeholder="ARVIP01" />
-      <p id="vipStatusMsg" class="mt-2 text-xs text-emeraldDeep min-h-[1rem]"></p>
-      <div class="mt-4 flex justify-end">
-        <button id="activateVipBtn" type="button" class="px-5 py-2.5 rounded-full bg-goldMatte text-emeraldDeep font-semibold text-xs uppercase tracking-[0.14em] cursor-pointer">Активировать</button>
-      </div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div>
+            <div class="drawer-header">
+                <div class="drawer-title" data-i18n="cartHeader">Ваша Корзина</div>
+                <div class="drawer-close" onclick="closeAllDrawers()">✕</div>
+            </div>
+            <div class="cart-items-list" id="cartItemsList">
+                <p style="font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 30px;" data-i18n="emptyCartText">Корзина пуста</p>
+            </div>
+        </div>
+        <div>
+            <div class="promo-box">
+                <div class="promo-input-group">
+                    <input type="text" id="promoInput" placeholder="ПРОМОКОД (напр. VIP10)">
+                    <button class="btn-luxury" style="padding: 8px 12px; font-size: 10px;" data-i18n="btnApplyPromo" onclick="applyPromoCode()">ПРИМЕНИТЬ</button>
+                </div>
+                <div id="promoDiscountStatus" style="font-size: 11px; color: var(--accent-gold); text-align: center; font-weight: 600;"></div>
+            </div>
+            <div class="cart-total-box">
+                <span data-i18n="labelTotalSum">ИТОГО:</span>
+                <span id="cartTotalSum">0 KGS</span>
+            </div>
+            <button class="btn-luxury btn-gold" style="width: 100%;" onclick="checkoutCart()" data-i18n="btnCheckout">Связаться с байером</button>
+        </div>
     </div>
-  </div>
 
-  <!-- Модальное окно: Индивидуальный запрос -->
-  <div id="requestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-milkCard border border-milkBorder rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-milkBorder">
-        <h3 class="font-serif text-2xl text-emeraldDeep">Оформить запрос</h3>
-        <button data-close="requestModal" type="button" class="close-modal px-2.5 py-1 rounded-full border border-milkBorder text-xs cursor-pointer">✕</button>
-      </div>
-      <form id="customRequestForm" class="mt-4 space-y-3 text-sm">
-        <div>
-          <label class="block text-xs uppercase tracking-[0.12em] text-inkMuted mb-1">Бренд и модель</label>
-          <input id="reqItemInput" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-milkBg border border-milkBorder outline-none focus:border-goldMatte" placeholder="Например: Louis Vuitton / Loro Piana" />
+    <div class="auth-modal" id="vipModal">
+        <div class="auth-box">
+            <div style="position: absolute; top: 15px; right: 20px; cursor: pointer;" onclick="closeVipModal()">✕</div>
+            <h3 data-i18n="vipModalTitle">VIP PRIVATE ACCESS</h3>
+            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 20px;" data-i18n="vipModalDesc">Введите ваш персональный VIP-код для входа в закрытую зону релиза.</p>
+            <div class="form-group">
+                <label data-i18n="labelVipCode">Ваш VIP-Код</label>
+                <input type="text" id="vipCodeInput" placeholder="7777" style="text-align: center; letter-spacing: 2px; text-transform: uppercase;">
+            </div>
+            <button class="btn-luxury btn-gold" style="width: 100%;" onclick="submitVipCode()" data-i18n="btnActivateVip">АКТИВИРОВАТЬ КОД</button>
         </div>
-        <div>
-          <label class="block text-xs uppercase tracking-[0.12em] text-inkMuted mb-1">Размер / цвет / детали</label>
-          <textarea id="reqNotesInput" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-milkBg border border-milkBorder outline-none focus:border-goldMatte" placeholder="Укажите пожелания по выкупу и срокам"></textarea>
-        </div>
-        <div class="pt-2 flex justify-end">
-          <button type="submit" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-goldSoft text-xs uppercase tracking-[0.14em] cursor-pointer">Отправить запрос</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Модальное окно: ADMIN — добавление товара в сомах (KGS) + загрузка логотипа и курсов -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-milkCard border border-milkBorder rounded-2xl max-w-xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-milkBorder">
-        <div>
-          <h3 class="font-serif text-2xl text-emeraldDeep">ADMIN — Каталог и настройки</h3>
-          <p class="text-xs text-inkMuted">Цена товара всегда сохраняется в KGS (сом)</p>
-        </div>
-        <button data-close="adminModal" type="button" class="close-modal px-2.5 py-1 rounded-full border border-milkBorder text-xs cursor-pointer">✕</button>
-      </div>
+    <div class="auth-modal" id="profileModal">
+        <div class="auth-box">
+            <div style="position: absolute; top: 15px; right: 20px; cursor: pointer;" onclick="closeProfileModal()">✕</div>
+            
+            <div id="profileAuthSection">
+                <h3 style="font-family: var(--font-title); color: var(--brand-green); text-align: center; margin-bottom: 20px; letter-spacing: 2px;">ВХОД / РЕГИСТРАЦИЯ</h3>
+                <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 20px;">Введите ваш Email для доступа к профилю и истории покупок.</p>
+                <div class="form-group">
+                    <label>Ваш Email</label>
+                    <input type="email" id="userEmailInput" placeholder="client@example.com" style="text-align: center;">
+                </div>
+                <button class="btn-luxury btn-gold" style="width: 100%;" onclick="loginWithEmail()">ПРОДОЛЖИТЬ</button>
+            </div>
 
-      <!-- Добавление новой позиции в каталог (строго в KGS) -->
-      <form id="addProductForm" class="mt-4 space-y-3 text-sm border-b border-milkBorder pb-5">
-        <p class="text-xs uppercase tracking-[0.16em] text-goldMatte font-semibold">Новая позиция в каталог</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-inkMuted mb-1">Название</label>
-            <input id="newProdTitle" type="text" required class="w-full px-3 py-2 rounded-xl bg-milkBg border border-milkBorder" placeholder="Название позиции" />
-          </div>
-          <div>
-            <label class="block text-xs text-inkMuted mb-1">Категория</label>
-            <select id="newProdCat" class="w-full px-3 py-2 rounded-xl bg-milkBg border border-milkBorder">
-              <option value="Bags">Bags</option>
-              <option value="Fragrance">Fragrance</option>
-              <option value="Apparel">Apparel</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs text-inkMuted mb-1">Цена в KGS (сом) — базовая цена</label>
-          <input id="newProdKgs" type="number" min="1" step="1" required class="w-full px-3 py-2 rounded-xl bg-milkBg border border-milkBorder" placeholder="Например: 85000" />
-        </div>
-        <div>
-          <label class="block text-xs text-inkMuted mb-1">Ссылка на фото (или оставьте стандартное)</label>
-          <input id="newProdImg" type="url" class="w-full px-3 py-2 rounded-xl bg-milkBg border border-milkBorder" placeholder="https://..." />
-        </div>
-        <button type="submit" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-goldSoft text-xs uppercase tracking-[0.14em] cursor-pointer">
-          Добавить в каталог (в KGS)
-        </button>
-      </form>
+            <div id="profileInfoSection" style="display: none;">
+                <h3 style="font-family: var(--font-title); color: var(--brand-green); text-align: center; margin-bottom: 5px; letter-spacing: 2px;">МОЙ ПРОФИЛЬ</h3>
+                <p id="currentUserEmailDisplay" style="font-size: 12px; color: var(--accent-gold); text-align: center; font-weight: 600; margin-bottom: 25px;"></p>
+                
+                <h4 style="font-family: var(--font-title); font-size: 14px; color: var(--brand-green); margin-bottom: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">История ваших покупок</h4>
+                <div class="order-history-list" id="clientProfileHistoryList">
+                    <p style="text-align: center; font-size: 12px; color: var(--text-muted);">У вас пока нет оформленных заказов.</p>
+                </div>
 
-      <!-- Курсы валют (1 единица валюты = X сом, либо автообновление) -->
-      <div class="mt-4 space-y-3 text-sm border-b border-milkBorder pb-5">
-        <div class="flex items-center justify-between">
-          <p class="text-xs uppercase tracking-[0.16em] text-goldMatte font-semibold">Курсы валют (за 1 ед. в KGS)</p>
-          <button id="adminSyncRatesBtn" type="button" class="text-xs underline text-emeraldDeep cursor-pointer">Обновить онлайн</button>
+                <button class="btn-luxury" style="width: 100%; margin-top: 30px; border-color: #b30000; color: #b30000;" onclick="logoutUser()">ВЫЙТИ ИЗ АККАУНТА</button>
+            </div>
         </div>
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block text-[11px] text-inkMuted mb-1">1 USD = KGS</label>
-            <input id="rateUsdInput" type="number" step="0.01" class="w-full px-2.5 py-2 rounded-xl bg-milkBg border border-milkBorder" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-inkMuted mb-1">1 EUR = KGS</label>
-            <input id="rateEurInput" type="number" step="0.01" class="w-full px-2.5 py-2 rounded-xl bg-milkBg border border-milkBorder" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-inkMuted mb-1">1 CNY = KGS</label>
-            <input id="rateCnyInput" type="number" step="0.01" class="w-full px-2.5 py-2 rounded-xl bg-milkBg border border-milkBorder" />
-          </div>
-        </div>
-        <button id="saveRatesBtn" type="button" class="px-4 py-2 rounded-full border border-milkBorder bg-milkBg hover:border-goldMatte text-xs uppercase tracking-[0.12em] cursor-pointer">
-          Сохранить курсы
-        </button>
-      </div>
-
-      <!-- Загрузка локального логотипа для шапки и филиграни -->
-      <div class="mt-4 space-y-2 text-sm">
-        <p class="text-xs uppercase tracking-[0.16em] text-goldMatte font-semibold">Логотип и филигрань</p>
-        <input id="logoUploadInput" type="file" accept="image/*" class="block w-full text-xs text-inkMuted file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:bg-emeraldDeep file:text-goldSoft cursor-pointer" />
-      </div>
     </div>
-  </div>
 
-  <!-- Тост-уведомление -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-[60] hidden max-w-xs px-4 py-3 rounded-2xl bg-emeraldDeep text-goldSoft border border-goldMatte/40 text-xs shadow-xl"></div>
+    <script>
+        let cart = [];
+        let currentLang = 'ru';
+        let currentCurrency = 'KGS';
+        let isAdmin = false;
+        let activeVipTier = null;
+        let userOrders = [];
+        let appliedDiscountPercent = 0;
+        let activePromoName = "";
+        let currentUserEmail = localStorage.getItem('ar_buyer_current_user') || null;
+        let draftSizes = [];
 
-  <script>
-    const STORAGE_KEYS = {
-      products: 'arbuyer01_products_v1',
-      cart: 'arbuyer01_cart_v1',
-      currency: 'arbuyer01_currency_v1',
-      lang: 'arbuyer01_lang_v1',
-      rates: 'arbuyer01_rates_v1',
-      profile: 'arbuyer01_profile_v1',
-      logo: 'arbuyer01_logo_v1'
-    };
+        let activeViewerCard = null;
+        let viewerMediaList = [];
+        let viewerCurrentIndex = 0;
+        let viewerIsZoomed = false;
 
-    // Базовая цена каждого товара хранится ИСКЛЮЧИТЕЛЬНО в KGS (сомах)
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 'p1',
-        title: 'Loro Piana Summer Walk Suede',
-        category: 'Apparel',
-        priceKgs: 112000,
-        img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'p2',
-        title: 'Louis Vuitton Capucines Mini',
-        category: 'Bags',
-        priceKgs: 540000,
-        img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'p3',
-        title: 'Maison Francis Kurkdjian Baccarat Rouge 540',
-        category: 'Fragrance',
-        priceKgs: 34500,
-        img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'p4',
-        title: 'Bottega Veneta Andiamo Medium',
-        category: 'Bags',
-        priceKgs: 435000,
-        img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'p5',
-        title: 'Tom Ford Oud Wood Eau de Parfum',
-        category: 'Fragrance',
-        priceKgs: 28900,
-        img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'p6',
-        title: 'Brunello Cucinelli Cashmere Knit',
-        category: 'Apparel',
-        priceKgs: 148000,
-        img: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80'
-      }
-    ];
+        const ADMIN_PASSWORD = "12332112_01.02.2007_15.08.2006";
 
-    // Курсы: сколько KGS стоит 1 единица валюты
-    const DEFAULT_RATES = {
-      KGS: 1,
-      USD: 87.5,
-      EUR: 95.0,
-      CNY: 12.1
-    };
+        const exchangeRates = {
+            KGS: 1,
+            USD: 0.0115,
+            EUR: 0.0105,
+            CNY: 0.082
+        };
 
-    const I18N = {
-      ru: {
-        banner: 'AR.BUYER_01 — ЭКСКЛЮЗИВНЫЙ СЕРВИС ЛИЧНОГО БАЙЕРА',
-        profile: 'ПРОФИЛЬ',
-        vip: 'VIP КЛЮЧ',
-        cart: 'КОРЗИНА',
-        heroTitle: 'ВАШ ЛИЧНЫЙ БАЙЕР',
-        heroSub: 'Выкуп эксклюзивных коллекций, редких релизов и подиумных позиций из официальных бутиков Европы, США и Азии. Базовая цена фиксируется в KGS и точно пересчитывается при смене валюты.',
-        cta: 'ОФОРМИТЬ ЗАПРОС',
-        catalogLink: 'КАТАЛОГ',
-        catalogHeading: 'Избранные позиции',
-        addToCart: 'В корзину',
-        baseLabel: (kgs) => `База: ${Math.round(kgs).toLocaleString('ru-RU')} сом`
-      },
-      en: {
-        banner: 'AR.BUYER_01 — PRIVATE PERSONAL SHOPPING CONCIERGE',
-        profile: 'PROFILE',
-        vip: 'VIP KEY',
-        cart: 'BAG',
-        heroTitle: 'YOUR PRIVATE BUYER',
-        heroSub: 'Direct sourcing of rare releases, runway pieces, and limited editions from official boutiques across Europe, the US, and Asia. Priced in KGS with exact currency conversion.',
-        cta: 'SUBMIT REQUEST',
-        catalogLink: 'CATALOG',
-        catalogHeading: 'Curated Selection',
-        addToCart: 'Add to Bag',
-        baseLabel: (kgs) => `Base: ${Math.round(kgs).toLocaleString('en-US')} KGS`
-      },
-      tr: {
-        banner: 'AR.BUYER_01 — ÖZEL KİŞİSEL SATIN ALMA HİZMETİ',
-        profile: 'PROFİL',
-        vip: 'VIP ANAHTAR',
-        cart: 'SEPET',
-        heroTitle: 'KİŞİSEL BUYER HİZMETİNİZ',
-        heroSub: 'Avrupa, ABD ve Asya’daki resmi butiklerden özel koleksiyon ve seçkin ürün tedariki. Temel fiyat KGS olarak tutulur ve seçilen para birimine doğru çevrilir.',
-        cta: 'TALEP OLUŞTUR',
-        catalogLink: 'KATALOG',
-        catalogHeading: 'Seçkin Koleksiyon',
-        addToCart: 'Sepete Ekle',
-        baseLabel: (kgs) => `Baz: ${Math.round(kgs).toLocaleString('tr-TR')} KGS`
-      }
-    };
+        const currencySymbols = {
+            KGS: ' KGS',
+            USD: '$',
+            EUR: '€',
+            CNY: '¥'
+        };
 
-    let state = {
-      products: loadJson(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
-      cart: loadJson(STORAGE_KEYS.cart, []),
-      currency: localStorage.getItem(STORAGE_KEYS.currency) || 'KGS',
-      lang: localStorage.getItem(STORAGE_KEYS.lang) || 'ru',
-      rates: loadJson(STORAGE_KEYS.rates, DEFAULT_RATES),
-      profile: loadJson(STORAGE_KEYS.profile, { name: '', city: '', vip: false }),
-      logo: localStorage.getItem(STORAGE_KEYS.logo) || '',
-      category: 'ALL'
-    };
+        const i18n = {
+            ru: {
+                topBar: "Best Buyer of the Year — Эксклюзивный сервис личного байера",
+                drawerTitle: "МЕНЮ",
+                catAll: "Все категории",
+                catClothes: "Одежда",
+                catBags: "Сумки",
+                catShoes: "Обувь",
+                catPerfumes: "Парфюмы",
+                catJewelry: "Ювелирные изделия",
+                catWatches: "Часы",
+                supportTitle: "Служба поддержки",
+                labelSupportText: "Служба поддержки",
+                labelContactUs: "Связаться с нами",
+                labelSocials: "Социальные сети",
+                cartHeader: "Ваша Корзина",
+                emptyCartText: "Корзина пуста",
+                btnApplyPromo: "ПРИМЕНИТЬ",
+                labelTotalSum: "ИТОГО:",
+                btnCheckout: "Связаться с байером",
+                heroSubtitle: "High Luxury & Personal Shopping",
+                heroTitle: "Ваш Личный Байер",
+                heroDesc: "Выкуп эксклюзивных коллекций, редких релизов и подиумных позиций из официальных бутиков Европы, США и Азии. Высочайшие стандарты обслуживания и безупречный сервис.",
+                btnHeroAction: "ОФОРМИТЬ ЗАПРОС",
+                catalogHeader: "Каталог Направлений",
+                filterLabelText: "Показаны категории:",
+                allFilterName: "Все",
+                resetFilterText: "Сбросить фильтр",
+                brandsTitle: "Официальные Дома Моды",
+                orderHeader: "Персональный Запрос",
+                labelName: "Ваше имя / Пожелания по связи",
+                labelDetails: "Детали Изделия (Бренд, Название, Размер)",
+                btnSubmitOrder: "ОТПРАВИТЬ ЛИЧНОМУ БАЙЕРУ",
+                vipModalTitle: "VIP PRIVATE ACCESS",
+                vipModalDesc: "Введите ваш персональный VIP-код для входа в закрытую зону релиза.",
+                labelVipCode: "Ваш VIP-Код",
+                btnActivateVip: "АКТИВИРОВАТЬ КОД",
+                btnVipKey: "VIP КЛЮЧ",
+                adminBtnText: "ADMIN",
+                adminSaveText: "СОХРАНИТЬ",
+                adminPanelTitle: "Панель Управления Сайтом, Каталогом и Кодами",
+                btnAddProduct: "+ Добавить новый товар в каталог",
+                adminVipTitle: "1. Создание VIP-кодов доступа (включая цифры):",
+                btnCreateVip: "Создать VIP-код",
+                adminPromoTitle: "2. Управление Промокодами на скидку:",
+                btnCreatePromo: "Создать промокод",
+                adminOrdersTitle: "3. Все Заказы Клиентов (Управление Статусом):",
+                adminNoOrdersText: "Заказов пока нет.",
+                vipTitleText: "ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ",
+                vipHistoryTitle: "ИСТОРИЯ ВАШИХ VIP-ЗАКАЗОВ",
+                emptyHistoryText: "У вас пока нет оформленных заказов.",
+                btnCardAction: "ПЕРЕЙТИ",
+                footerRights: "© 2026 AR.BUYER_01. ALL RIGHTS RESERVED. EXCLUSIVE PERSONAL SHOPPING SERVICE.",
+                c1Cat: "Сумки",
+                c1Title: "Сумки & Аксессуары",
+                c1Desc: "Культовые модели и редкие цвета Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior.",
+                c2Cat: "Обувь",
+                c2Title: "Гардероб & Обувь",
+                c2Desc: "Изысканные ткани и силуэты Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata.",
+                c3Cat: "Парфюмы",
+                c3Title: "Селективная Парфюмерия",
+                c3Desc: "Эксклюзивная линейка Louis Vuitton Les Extraits (Symphony) и закрытые ароматические коллекции.",
+                c4Cat: "Часы",
+                c4Title: "Часы & Ювелирные Изделия",
+                c4Desc: "Официальный выкуп драгоценностей и часовых шедевров Cartier, Van Cleef, Rolex, Audemars Piguet, BVLGARI.",
+                sizeFormatTitle: "Размер / Формат:",
+                sizeTitle: "Доступные размеры:",
+                volumeTitle: "Объем флакона:",
+                optionTitle: "Опции выкупа:"
+            },
+            en: {
+                topBar: "Best Buyer of the Year — Exclusive Personal Shopping Service",
+                drawerTitle: "MENU",
+                catAll: "All Categories",
+                catClothes: "Apparel",
+                catBags: "Bags",
+                catShoes: "Footwear",
+                catPerfumes: "Fragrances",
+                catJewelry: "Fine Jewelry",
+                catWatches: "Watches",
+                supportTitle: "Customer Support",
+                labelSupportText: "Support Service",
+                labelContactUs: "Contact Us",
+                labelSocials: "Social Media",
+                cartHeader: "Your Cart",
+                emptyCartText: "Cart is empty",
+                btnApplyPromo: "APPLY",
+                labelTotalSum: "TOTAL:",
+                btnCheckout: "Contact Personal Shopper",
+                heroSubtitle: "High Luxury & Personal Shopping",
+                heroTitle: "Your Personal Shopper",
+                heroDesc: "Sourcing exclusive collections, rare releases, and runway pieces directly from official boutiques in Europe, US, and Asia. Flawless execution and boutique standards.",
+                btnHeroAction: "SEND INQUIRY",
+                catalogHeader: "Curated Categories",
+                filterLabelText: "Active filter:",
+                allFilterName: "All",
+                resetFilterText: "Reset filter",
+                brandsTitle: "Official Fashion Houses",
+                orderHeader: "Personal Inquiry",
+                labelName: "Your Name / Contact Preference",
+                labelDetails: "Item Details (Brand, Item Name, Size)",
+                btnSubmitOrder: "SUBMIT TO PERSONAL SHOPPER",
+                vipModalTitle: "VIP PRIVATE ACCESS",
+                vipModalDesc: "Enter your personal VIP key to access private boutique releases.",
+                labelVipCode: "Your VIP Key",
+                btnActivateVip: "ACTIVATE KEY",
+                btnVipKey: "VIP KEY",
+                adminBtnText: "ADMIN",
+                adminSaveText: "SAVE",
+                adminPanelTitle: "Site, Catalog & Codes Management Panel",
+                btnAddProduct: "+ Add New Catalog Item",
+                adminVipTitle: "1. Create VIP Access Codes (including digits):",
+                btnCreateVip: "Create VIP Code",
+                adminPromoTitle: "2. Manage Discount Promos:",
+                btnCreatePromo: "Create Promo",
+                adminOrdersTitle: "3. All Client Orders (Status Management):",
+                adminNoOrdersText: "No orders yet.",
+                vipTitleText: "PRIVATE RUNWAY RELEASE",
+                vipHistoryTitle: "YOUR VIP ORDER HISTORY",
+                emptyHistoryText: "You have no active orders.",
+                btnCardAction: "PROCEED",
+                footerRights: "© 2026 AR.BUYER_01. ALL RIGHTS RESERVED. EXCLUSIVE PERSONAL SHOPPING SERVICE.",
+                c1Cat: "Bags",
+                c1Title: "Bags & Accessories",
+                c1Desc: "Iconic silhouettes and rare colorways from Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior.",
+                c2Cat: "Footwear",
+                c2Title: "Apparel & Footwear",
+                c2Desc: "Exquisite fabrics and tailoring from Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata.",
+                c3Cat: "Fragrances",
+                c3Title: "Niche Fragrances",
+                c3Desc: "Exclusive Louis Vuitton Les Extraits range (Symphony) and private perfume creations.",
+                c4Cat: "Watches",
+                c4Title: "Fine Jewelry & Watches",
+                c4Desc: "Official sourcing of high jewelry and timepieces from Cartier, Van Cleef, Rolex, Audemars Piguet, BVLGARI.",
+                sizeFormatTitle: "Size / Format:",
+                sizeTitle: "Available sizes:",
+                volumeTitle: "Bottle volume:",
+                optionTitle: "Sourcing options:"
+            },
+            fr: {
+                topBar: "Best Buyer of the Year — Service de Personal Shopper de Luxe",
+                drawerTitle: "MENU",
+                catAll: "Toutes les catégories",
+                catClothes: "Vêtements",
+                catBags: "Sacs",
+                catShoes: "Chaussures",
+                catPerfumes: "Parfums",
+                catJewelry: "Joaillerie",
+                catWatches: "Horlogerie",
+                supportTitle: "Service Client",
+                labelSupportText: "Service Client",
+                labelContactUs: "Nous Contacter",
+                labelSocials: "Réseaux Sociaux",
+                cartHeader: "Votre Panier",
+                emptyCartText: "Le panier est vide",
+                btnApplyPromo: "APPLIQUER",
+                labelTotalSum: "TOTAL:",
+                btnCheckout: "Contacter le Personal Shopper",
+                heroSubtitle: "Haute Luxe & Personal Shopping",
+                heroTitle: "Votre Personal Shopper",
+                heroDesc: "Aquisition de collections exclusives, pièces de défilés et éditions rares auprès des boutiques officielles en Europe, USA et Asie.",
+                btnHeroAction: "FAIRE UNE DEMANDE",
+                catalogHeader: "Catalogue Exclusif",
+                filterLabelText: "Filtre actif:",
+                allFilterName: "Tout",
+                resetFilterText: "Réinitialiser le filtre",
+                brandsTitle: "Maisons de Couture",
+                orderHeader: "Demande Personnalisée",
+                labelName: "Votre Nom / Contact",
+                labelDetails: "Détails de la pièce (Marque, Modèle, Taille)",
+                btnSubmitOrder: "ENVOYER AU SHOPPER",
+                vipModalTitle: "VIP PRIVATE ACCESS",
+                vipModalDesc: "Entrez votre code VIP privé pour accéder aux ventes exclusives.",
+                labelVipCode: "Votre Code VIP",
+                btnActivateVip: "ACTIVER LE CODE",
+                btnVipKey: "CLÉ VIP",
+                adminBtnText: "ADMIN",
+                adminSaveText: "ENREGISTRER",
+                adminPanelTitle: "Panneau de Gestion des Codes et Promos",
+                btnAddProduct: "+ Ajouter un nouvel article",
+                adminVipTitle: "1. Créer des codes VIP (chiffres acceptés):",
+                btnCreateVip: "Créer Code VIP",
+                adminPromoTitle: "2. Gérer les codes promo:",
+                btnCreatePromo: "Créer Promo",
+                adminOrdersTitle: "3. Commandes Clients (Gestion du Statut):",
+                adminNoOrdersText: "Aucune commande pour le moment.",
+                vipTitleText: "VENTE PRIVÉE DE DÉFILÉ",
+                vipHistoryTitle: "HISTORIQUE DE VOS COMMANDES VIP",
+                emptyHistoryText: "Vous n'avez pas de commandes.",
+                btnCardAction: "DÉCOUVRIR",
+                footerRights: "© 2026 AR.BUYER_01. TOUS DROITS RÉSERVÉS.",
+                c1Cat: "Sacs",
+                c1Title: "Sacs & Accessoires",
+                c1Desc: "Modèles iconiques Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior.",
+                c2Cat: "Chaussures",
+                c2Title: "Prêt-à-porter & Chaussures",
+                c2Desc: "Matières nobles Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata.",
+                c3Cat: "Parfums",
+                c3Title: "Haute Parfumerie",
+                c3Desc: "Gamme exclusive Louis Vuitton Les Extraits (Symphony) et flacons rares.",
+                c4Cat: "Horlogerie",
+                c4Title: "Joaillerie & Horlogerie",
+                c4Desc: "Achat officiel Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI.",
+                sizeFormatTitle: "Taille / Format:",
+                sizeTitle: "Tailles disponibles:",
+                volumeTitle: "Volume flacon:",
+                optionTitle: "Options d'achat:"
+            },
+            es: {
+                topBar: "Best Buyer of the Year — Servicio de Personal Shopper de Lujo",
+                drawerTitle: "MENÚ",
+                catAll: "Todas las categorías",
+                catClothes: "Ropa",
+                catBags: "Bolsos",
+                catShoes: "Calzado",
+                catPerfumes: "Perfumes",
+                catJewelry: "Joyería",
+                catWatches: "Relojes",
+                supportTitle: "Atención al Cliente",
+                labelSupportText: "Soporte Técnico",
+                labelContactUs: "Contáctenos",
+                labelSocials: "Redes Sociales",
+                cartHeader: "Su Cesta",
+                emptyCartText: "La cesta está vacía",
+                btnApplyPromo: "APLICAR",
+                labelTotalSum: "TOTAL:",
+                btnCheckout: "Contactar Personal Shopper",
+                heroSubtitle: "Alta Costura & Personal Shopping",
+                heroTitle: "Su Personal Shopper",
+                heroDesc: "Adquisición de colecciones exclusivas, piezas de pasarela y ediciones limitadas directamente de boutique oficiales.",
+                btnHeroAction: "ENVIAR SOLICITUD",
+                catalogHeader: "Catálogo Exclusivo",
+                filterLabelText: "Filtro activo:",
+                allFilterName: "Todo",
+                resetFilterText: "Restablecer filtro",
+                brandsTitle: "Casas de Moda",
+                orderHeader: "Solicitud Personalizada",
+                labelName: "Su Nombre / Contacto",
+                labelDetails: "Detalles del artículo (Marca, Modelo, Talla)",
+                btnSubmitOrder: "ENVIAR AL SHOPPER",
+                vipModalTitle: "VIP PRIVATE ACCESS",
+                vipModalDesc: "Ingrese su código VIP privado para acceder al lanzamiento privado.",
+                labelVipCode: "Su Código VIP",
+                btnActivateVip: "ACTIVAR CÓDIGO",
+                btnVipKey: "CLAVE VIP",
+                adminBtnText: "ADMIN",
+                adminSaveText: "GUARDAR",
+                adminPanelTitle: "Panel de Gestión de Códigos y Promos",
+                btnAddProduct: "+ Agregar nuevo producto",
+                adminVipTitle: "1. Crear códigos VIP (números permitidos):",
+                btnCreateVip: "Crear Código VIP",
+                adminPromoTitle: "2. Gestionar códigos promocionales:",
+                btnCreatePromo: "Crear Promo",
+                adminOrdersTitle: "3. Pedidos de Clientes (Gestión de Estado):",
+                adminNoOrdersText: "No hay pedidos todavía.",
+                vipTitleText: "LANCE EXCLUSIVO DE PASARELA",
+                vipHistoryTitle: "HISTORIAL DE SUS PEDIDOS VIP",
+                emptyHistoryText: "Aún no tiene pedidos registrados.",
+                btnCardAction: "VER MÁS",
+                footerRights: "© 2026 AR.BUYER_01. TODOS LOS DERECHOS RESERVADOS.",
+                c1Cat: "Bolsos",
+                c1Title: "Bolsos & Accesorios",
+                c1Desc: "Modelos icónicos de Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior.",
+                c2Cat: "Calzado",
+                c2Title: "Vestuario & Calzado",
+                c2Desc: "Tejidos finos Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata.",
+                c3Cat: "Perfumes",
+                c3Title: "Perfumería de Nicho",
+                c3Desc: "Colección exclusiva Louis Vuitton Les Extraits (Symphony) y perfumes raros.",
+                c4Cat: "Relojes",
+                c4Title: "Alta Joyería & Relojes",
+                c4Desc: "Adquisición oficial Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI.",
+                sizeFormatTitle: "Tamaño / Formato:",
+                sizeTitle: "Tallas disponibles:",
+                volumeTitle: "Volumen del frasco:",
+                optionTitle: "Opciones de compra:"
+            },
+            zh: {
+                topBar: "Best Buyer of the Year — 尊享买手服务",
+                drawerTitle: "菜单",
+                catAll: "所有分类",
+                catClothes: "服装",
+                catBags: "手袋",
+                catShoes: "鞋履",
+                catPerfumes: "香水",
+                catJewelry: "珠宝",
+                catWatches: "腕表",
+                supportTitle: "客户服务",
+                labelSupportText: "技术支持",
+                labelContactUs: "联系我们",
+                labelSocials: "社交媒体",
+                cartHeader: "购物袋",
+                emptyCartText: "购物袋为空",
+                btnApplyPromo: "应用",
+                labelTotalSum: "总计:",
+                btnCheckout: "联系私人买手",
+                heroSubtitle: "High Luxury & Personal Shopping",
+                heroTitle: "您的私人代购买手",
+                heroDesc: "直接代购欧洲、美国和亚洲官方专柜的独家限量系列、秀场同款和稀有单品。提供极致尊贵的服务标准。",
+                btnHeroAction: "提交定制需求",
+                catalogHeader: "尊享目录",
+                filterLabelText: "当前筛选:",
+                allFilterName: "全部",
+                resetFilterText: "重置筛选",
+                brandsTitle: "官方合作奢品大牌",
+                orderHeader: "私人定制需求",
+                labelName: "您的姓名 / 联系方式",
+                labelDetails: "单品详情 (品牌, 款式, 尺码)",
+                btnSubmitOrder: "发送给私人买手",
+                vipModalTitle: "VIP PRIVATE ACCESS",
+                vipModalDesc: "请输入您的专属VIP密钥以开启私享发布会。",
+                labelVipCode: "您的VIP密钥",
+                btnActivateVip: "激活密钥",
+                btnVipKey: "VIP 密钥",
+                adminBtnText: "ADMIN",
+                adminSaveText: "保存",
+                adminPanelTitle: "兑换码与优惠券管理后台",
+                btnAddProduct: "+ 添加新目录商品",
+                adminVipTitle: "1. 创建 VIP 访问密钥（支持纯数字）：",
+                btnCreateVip: "创建VIP密钥",
+                adminPromoTitle: "2. 管理折扣优惠码：",
+                btnCreatePromo: "创建优惠码",
+                adminOrdersTitle: "3. 所有客户订单（状态管理）：",
+                adminNoOrdersText: "暂无订单。",
+                vipTitleText: "私享秀场限定发布",
+                vipHistoryTitle: "您的VIP历史订单",
+                emptyHistoryText: "您暂无历史订单记录。",
+                btnCardAction: "查看详情",
+                footerRights: "© 2026 AR.BUYER_01. 保留所有权利。",
+                c1Cat: "手袋",
+                c1Title: "手袋与配饰",
+                c1Desc: "Hermès, Chanel, Louis Vuitton, Bottega Veneta, Dior 等品牌标志性与稀有配色手袋。",
+                c2Cat: "鞋履",
+                c2Title: "成衣与鞋履",
+                c2Desc: "Loro Piana, Miu Miu, Brunello Cucinelli, Zimmermann, Premiata 等品牌奢华面料服装。",
+                c3Cat: "香水",
+                c3Title: "沙龙香水",
+                c3Desc: "Louis Vuitton Les Extraits (Symphony) 独家精油香水系列及私人收藏香氛。",
+                c4Cat: "腕表",
+                c4Title: "高级珠宝与腕表",
+                c4Desc: "Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI 等品牌官方专柜正品代购。",
+                sizeFormatTitle: "尺寸 / 规格:",
+                sizeTitle: "可选尺码:",
+                volumeTitle: "净含量:",
+                optionTitle: "代购选项:"
+            }
+        };
 
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : structuredClone(fallback);
-      } catch {
-        return structuredClone(fallback);
-      }
-    }
+        let vipDatabase = {
+            "7777": "BLACK",
+            "0000": "BLACK",
+            "SILVER-100": "SILVER",
+            "GOLD-200": "GOLD",
+            "PLATINUM-300": "PLATINUM",
+            "BLACK-9900": "BLACK"
+        };
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
-      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
-      localStorage.setItem(STORAGE_KEYS.currency, state.currency);
-      localStorage.setItem(STORAGE_KEYS.lang, state.lang);
-      localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
-      localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.profile));
-      if (state.logo) {
-        localStorage.setItem(STORAGE_KEYS.logo, state.logo);
-      }
-    }
+        let promoDatabase = {
+            "VIP10": 10,
+            "SALE15": 15,
+            "LUXURY20": 20
+        };
 
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
-    }
+        const vipTierContent = {
+            SILVER: `
+                <div class="catalog-card">
+                    <div class="catalog-category">SILVER VIP EXCLUSIVE</div>
+                    <h3 class="catalog-title">Chanel Classic Flap Medium</h3>
+                    <div class="catalog-price" data-base-kgs="850000">850 000 KGS</div>
+                    <p class="catalog-desc">Парижский бутик. Доступ по ключу Silver.</p>
+                    <button class="btn-luxury btn-gold" onclick="addVipOrder('Chanel Classic Flap Medium', '850 000 KGS')">ЗАБРОНИРОВАТЬ</button>
+                </div>
+            `,
+            GOLD: `
+                <div class="catalog-card">
+                    <div class="catalog-category">GOLD VIP EXCLUSIVE</div>
+                    <h3 class="catalog-title">Louis Vuitton Symphony 100ml (Les Extraits)</h3>
+                    <div class="catalog-price" data-base-kgs="380000">380 000 KGS</div>
+                    <p class="catalog-desc">Запечатанный флакон с сертификатом бутика.</p>
+                    <button class="btn-luxury btn-gold" onclick="addVipOrder('Louis Vuitton Symphony 100ml', '380 000 KGS')">ЗАБРОНИРОВАТЬ</button>
+                </div>
+            `,
+            PLATINUM: `
+                <div class="catalog-card">
+                    <div class="catalog-category">PLATINUM VIP EXCLUSIVE</div>
+                    <h3 class="catalog-title">Hermès Birkin 25 Gold Hardware</h3>
+                    <div class="catalog-price" data-base-kgs="1850000">1 850 000 KGS</div>
+                    <p class="catalog-desc">Официальный выкуп во Франции. Полный комплект.</p>
+                    <button class="btn-luxury btn-gold" onclick="addVipOrder('Hermès Birkin 25 Gold Hardware', '1 850 000 KGS')">ЗАБРОНИРОВАТЬ</button>
+                </div>
+            `,
+            BLACK: `
+                <div class="catalog-card" style="border-color: var(--accent-gold);">
+                    <div class="catalog-category">BLACK VIP PRIVATE COLLECTION</div>
+                    <h3 class="catalog-title">Rolex Daytona Cosmograph Oystersteel</h3>
+                    <div class="catalog-price" data-base-kgs="2900000">2 900 000 KGS</div>
+                    <p class="catalog-desc">Эксклюзивный доступ уровня Black. Заводская комплектация.</p>
+                    <button class="btn-luxury btn-gold" onclick="addVipOrder('Rolex Daytona Cosmograph', '2 900 000 KGS')">ЗАБРОНИРОВАТЬ</button>
+                </div>
+            `
+        };
 
-    // Конвертация строго из базовой цены в KGS в выбранную валюту
-    function convertFromKgs(priceKgs, targetCurrency = state.currency) {
-      const kgsNum = Number(priceKgs) || 0;
-      if (targetCurrency === 'KGS') return kgsNum;
-      const unitInKgs = Number(state.rates[targetCurrency]) || 1;
-      return kgsNum / unitInKgs;
-    }
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = JSON.parse(localStorage.getItem('ar_buyer_theme_v1') || 'null');
+            if (savedTheme) {
+                applyThemeColors(savedTheme);
+                document.getElementById('themeBgColor').value = savedTheme.bg;
+                document.getElementById('themeCardColor').value = savedTheme.card;
+                document.getElementById('themeBrandColor').value = savedTheme.brand;
+                document.getElementById('themeAccentColor').value = savedTheme.accent;
+            }
+            const savedCatalog = localStorage.getItem('ar_buyer_catalog_v4');
+            if (savedCatalog) {
+                document.getElementById('catalogGrid').innerHTML = savedCatalog;
+            }
+            const savedCodes = localStorage.getItem('ar_buyer_vip_codes');
+            if (savedCodes) {
+                vipDatabase = JSON.parse(savedCodes);
+            }
+            const savedPromos = localStorage.getItem('ar_buyer_promos');
+            if (savedPromos) {
+                promoDatabase = JSON.parse(savedPromos);
+            }
+            const savedOrders = localStorage.getItem('ar_buyer_orders');
+            if (savedOrders) {
+                userOrders = JSON.parse(savedOrders);
+            }
+            updateProfileButtonUI();
+            switchLang('ru');
+            renderHistoryUI();
+            renderDraftSizes();
+        });
 
-    function formatConvertedPrice(priceKgs, targetCurrency = state.currency) {
-      const converted = convertFromKgs(priceKgs, targetCurrency);
-      if (targetCurrency === 'KGS') {
-        return `${Math.round(converted).toLocaleString('ru-RU')} сом`;
-      }
-      if (targetCurrency === 'USD') {
-        return `$${converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-      if (targetCurrency === 'EUR') {
-        return `€${converted.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-      if (targetCurrency === 'CNY') {
-        return `¥${converted.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      }
-      return `${converted.toFixed(2)} ${targetCurrency}`;
-    }
+        function setCardSlide(card, index, event) {
+            if (event) event.stopPropagation();
+            const slides = Array.from(card.querySelectorAll('.carousel-slide'));
+            const dots = Array.from(card.querySelectorAll('.carousel-dot'));
+            if (slides.length === 0) return;
 
-    // Попытка получить актуальные курсы валют к KGS (с плавным фолбэком на сохранённые/базовые)
-    async function syncLiveRates(silent = false) {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/KGS');
-        if (!res.ok) throw new Error('Network error');
-        const data = await res.json();
-        if (data && data.result === 'success' && data.rates) {
-          const usdPerKgs = Number(data.rates.USD);
-          const eurPerKgs = Number(data.rates.EUR);
-          const cnyPerKgs = Number(data.rates.CNY);
-          if (usdPerKgs > 0 && eurPerKgs > 0 && cnyPerKgs > 0) {
-            state.rates = {
-              KGS: 1,
-              USD: Number((1 / usdPerKgs).toFixed(4)),
-              EUR: Number((1 / eurPerKgs).toFixed(4)),
-              CNY: Number((1 / cnyPerKgs).toFixed(4))
+            const safeIndex = ((index % slides.length) + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === safeIndex));
+            dots.forEach((d, i) => d.classList.toggle('active', i === safeIndex));
+        }
+
+        function handleCardImageClick(container, event) {
+            if (event.target.closest('.upload-img-btn') || event.target.closest('.carousel-dot')) return;
+            const card = container.closest('.catalog-card');
+            const slides = Array.from(card.querySelectorAll('.carousel-slide'));
+            if (slides.length > 1) {
+                const currentIdx = slides.findIndex(s => s.classList.contains('active'));
+                setCardSlide(card, (currentIdx + 1) % slides.length);
+            } else {
+                openProductViewer(card);
+            }
+        }
+
+        function rebuildCardCarousel(card, images) {
+            const container = card.querySelector('.card-img-container');
+            const uploadBtn = container.querySelector('.upload-img-btn');
+            const fileInput = container.querySelector('input[type="file"]');
+
+            container.querySelectorAll('.carousel-slide, .carousel-dots').forEach(el => el.remove());
+
+            images.forEach((src, i) => {
+                const img = document.createElement('img');
+                img.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+                img.src = src;
+                img.alt = 'Item ' + (i + 1);
+                container.insertBefore(img, uploadBtn);
+            });
+
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'carousel-dots';
+            images.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('onclick', `setCardSlide(this.closest('.catalog-card'), ${i}, event)`);
+                dotsWrap.appendChild(dot);
+            });
+            container.insertBefore(dotsWrap, uploadBtn);
+
+            if (uploadBtn && isAdmin) uploadBtn.style.display = 'block';
+            if (fileInput) container.appendChild(fileInput);
+
+            card.setAttribute('data-gallery', JSON.stringify(images));
+        }
+
+        function parseVideoEmbed(url) {
+            if (!url) return null;
+            const trimmed = url.trim();
+            const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch) {
+                return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+            }
+            const vimeoMatch = trimmed.match(/vimeo\.com\/(\d+)/);
+            if (vimeoMatch) {
+                return { type: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+            }
+            return { type: 'video', src: trimmed };
+        }
+
+        function openProductViewer(card) {
+            activeViewerCard = card;
+            viewerIsZoomed = false;
+            document.getElementById('viewerZoomBtn').innerText = 'Приблизить (Zoom)';
+
+            const cat = card.querySelector('.catalog-category')?.innerText || '';
+            const title = card.querySelector('.catalog-title')?.innerText || '';
+            const price = card.querySelector('.catalog-price')?.innerText || '';
+            const desc = card.querySelector('.catalog-desc')?.innerText || '';
+
+            let gallery = [];
+            try {
+                gallery = JSON.parse(card.getAttribute('data-gallery') || '[]');
+            } catch (_) {
+                gallery = [];
+            }
+            if (gallery.length === 0) {
+                const imgSrc = card.querySelector('img')?.src;
+                if (imgSrc) gallery = [imgSrc];
+            }
+
+            viewerMediaList = gallery.map((src, i) => ({
+                kind: 'image',
+                src,
+                label: `Ракурс ${i + 1}`
+            }));
+
+            const videoSrc = card.getAttribute('data-video') || '';
+            if (videoSrc) {
+                const parsed = parseVideoEmbed(videoSrc);
+                if (parsed) {
+                    viewerMediaList.push({
+                        kind: parsed.type,
+                        src: parsed.src,
+                        label: 'Видео'
+                    });
+                }
+            }
+
+            document.getElementById('viewerCategory').innerText = cat;
+            document.getElementById('viewerTitle').innerText = title;
+            document.getElementById('viewerPrice').innerText = price;
+            document.getElementById('viewerDesc').innerText = desc;
+
+            const stage = document.getElementById('viewerStage');
+            const thumbs = document.getElementById('viewerThumbs');
+            stage.innerHTML = '';
+            thumbs.innerHTML = '';
+
+            viewerMediaList.forEach((item, idx) => {
+                let mediaEl;
+                if (item.kind === 'iframe') {
+                    mediaEl = document.createElement('iframe');
+                    mediaEl.src = item.src;
+                    mediaEl.style.border = 'none';
+                    mediaEl.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                    mediaEl.allowFullscreen = true;
+                } else if (item.kind === 'video') {
+                    mediaEl = document.createElement('video');
+                    mediaEl.src = item.src;
+                    mediaEl.controls = true;
+                    mediaEl.playsInline = true;
+                } else {
+                    mediaEl = document.createElement('img');
+                    mediaEl.src = item.src;
+                    mediaEl.alt = title;
+                    mediaEl.addEventListener('click', toggleViewerZoom);
+                }
+                mediaEl.className = 'gallery-media-item' + (idx === 0 ? ' active' : '');
+                stage.appendChild(mediaEl);
+
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.className = 'gallery-thumb' + (idx === 0 ? ' active' : '');
+                thumbBtn.innerText = item.label;
+                thumbBtn.onclick = () => setViewerSlide(idx);
+                thumbs.appendChild(thumbBtn);
+            });
+
+            viewerCurrentIndex = 0;
+            document.getElementById('productViewModal').classList.add('active');
+        }
+
+        function setViewerSlide(idx) {
+            if (viewerMediaList.length === 0) return;
+            viewerIsZoomed = false;
+            document.getElementById('viewerZoomBtn').innerText = 'Приблизить (Zoom)';
+            viewerCurrentIndex = ((idx % viewerMediaList.length) + viewerMediaList.length) % viewerMediaList.length;
+
+            const items = Array.from(document.querySelectorAll('#viewerStage .gallery-media-item'));
+            const thumbs = Array.from(document.querySelectorAll('#viewerThumbs .gallery-thumb'));
+
+            items.forEach((el, i) => {
+                el.classList.remove('zoomed');
+                el.classList.toggle('active', i === viewerCurrentIndex);
+                if (el.tagName === 'VIDEO' && i !== viewerCurrentIndex) {
+                    el.pause();
+                }
+            });
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === viewerCurrentIndex));
+        }
+
+        function stepViewerSlide(delta) {
+            setViewerSlide(viewerCurrentIndex + delta);
+        }
+
+        function toggleViewerZoom() {
+            const activeEl = document.querySelector('#viewerStage .gallery-media-item.active');
+            if (!activeEl || activeEl.tagName !== 'IMG') return;
+            viewerIsZoomed = !viewerIsZoomed;
+            activeEl.classList.toggle('zoomed', viewerIsZoomed);
+            document.getElementById('viewerZoomBtn').innerText = viewerIsZoomed ? 'Сбросить зум' : 'Приблизить (Zoom)';
+        }
+
+        function closeProductViewer() {
+            document.querySelectorAll('#viewerStage video').forEach(v => v.pause());
+            document.getElementById('productViewModal').classList.remove('active');
+        }
+
+        function addViewedProductToCart() {
+            if (!activeViewerCard) return;
+            const actionBtn = activeViewerCard.querySelector('.btn-card-action');
+            closeProductViewer();
+            if (actionBtn) addToCartFromElement(actionBtn);
+        }
+
+        function applyThemeColors(theme) {
+            const root = document.documentElement;
+            root.style.setProperty('--bg-cream', theme.bg);
+            root.style.setProperty('--bg-card', theme.card);
+            root.style.setProperty('--brand-green', theme.brand);
+            root.style.setProperty('--accent-gold', theme.accent);
+            root.style.setProperty('--gold-light', theme.accent);
+        }
+
+        function updateThemeColors() {
+            const theme = {
+                bg: document.getElementById('themeBgColor').value,
+                card: document.getElementById('themeCardColor').value,
+                brand: document.getElementById('themeBrandColor').value,
+                accent: document.getElementById('themeAccentColor').value
             };
-            saveState();
-            renderAll();
-            if (!silent) showToast('Курсы валют обновлены по текущему курсу');
-            return;
-          }
+            applyThemeColors(theme);
+            localStorage.setItem('ar_buyer_theme_v1', JSON.stringify(theme));
         }
-        throw new Error('Invalid rate payload');
-      } catch {
-        if (!silent) {
-          showToast('Используются текущие сохранённые курсы валют');
+
+        function resetThemeColors() {
+            const defaults = { bg: '#FBF9F5', card: '#F4F0E8', brand: '#0B2B20', accent: '#D4AF37' };
+            document.getElementById('themeBgColor').value = defaults.bg;
+            document.getElementById('themeCardColor').value = defaults.card;
+            document.getElementById('themeBrandColor').value = defaults.brand;
+            document.getElementById('themeAccentColor').value = defaults.accent;
+            applyThemeColors(defaults);
+            localStorage.removeItem('ar_buyer_theme_v1');
         }
-      }
-    }
 
-    function applyLogoVisuals() {
-      const circle = document.getElementById('headerLogoCircle');
-      const filigree = document.getElementById('filigreeLayer');
-      if (state.logo) {
-        circle.innerHTML = `<img src="${state.logo}" alt="AR.BUYER_01 Logo" class="w-full h-full object-cover" />`;
-        filigree.style.backgroundImage = `url("${state.logo}")`;
-      } else {
-        circle.innerHTML = `<span class="font-serif text-xl sm:text-2xl tracking-[0.08em] font-medium">AA</span>`;
-        const svgData = encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><circle cx="150" cy="150" r="132" fill="none" stroke="#C8A45D" stroke-width="4"/><circle cx="150" cy="150" r="120" fill="none" stroke="#C8A45D" stroke-width="1.5"/><text x="150" y="176" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#C8A45D" letter-spacing="8">AA</text></svg>`
-        );
-        filigree.style.backgroundImage = `url("data:image/svg+xml,${svgData}")`;
-      }
-    }
+        function downloadUpdatedHtml() {
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelectorAll('.admin-panel-box, .delete-card-btn, .upload-img-btn, .card-size-editor').forEach(el => {
+                el.style.display = 'none';
+            });
+            clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
 
-    function applyLanguage() {
-      const t = I18N[state.lang] || I18N.ru;
-      document.getElementById('topBannerText').textContent = t.banner;
-      document.getElementById('profileBtnLabel').textContent = t.profile;
-      document.getElementById('vipBtnLabel').textContent = t.vip;
-      document.getElementById('cartBtnLabel').textContent = t.cart;
-      document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroSubtitle').textContent = t.heroSub;
-      document.getElementById('heroCtaLabel').textContent = t.cta;
-      document.getElementById('heroCatalogLinkLabel').textContent = t.catalogLink;
-      document.getElementById('catalogHeading').textContent = t.catalogHeading;
-    }
+        function switchLang(lang) {
+            currentLang = lang;
+            document.getElementById('langSelect').value = lang;
+            const t = i18n[lang] || i18n.ru;
 
-    function renderCatalog() {
-      const grid = document.getElementById('catalogGrid');
-      const t = I18N[state.lang] || I18N.ru;
-      const items = state.category === 'ALL'
-        ? state.products
-        : state.products.filter(item => item.category === state.category);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.innerText = t[key];
+                }
+            });
 
-      grid.innerHTML = items.map(item => `
-        <article class="luxury-card rounded-2xl overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="aspect-[4/3] w-full overflow-hidden bg-milkBg">
-              <img src="${item.img}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover transition duration-500 hover:scale-105" />
-            </div>
-            <div class="p-5">
-              <span class="text-[10px] tracking-[0.2em] uppercase text-goldMatte font-semibold">${escapeHtml(item.category)}</span>
-              <h3 class="font-serif text-2xl text-emeraldDeep mt-1 leading-snug">${escapeHtml(item.title)}</h3>
-              <p class="text-xs text-inkMuted mt-1">${t.baseLabel(item.priceKgs)}</p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-            <span class="text-lg font-semibold text-emeraldDeep">${formatConvertedPrice(item.priceKgs)}</span>
-            <button
-              type="button"
-              data-add-id="${item.id}"
-              class="add-cart-btn px-4 py-2 rounded-full bg-emeraldDeep hover:bg-emeraldMid text-goldSoft text-xs tracking-[0.14em] uppercase transition cursor-pointer"
-            >
-              ${t.addToCart}
-            </button>
-          </div>
-        </article>
-      `).join('');
+            const adminBtn = document.getElementById('adminBtn');
+            if (adminBtn) {
+                adminBtn.innerText = isAdmin ? (t.adminSaveText || "СОХРАНИТЬ") : (t.adminBtnText || "ADMIN");
+            }
 
-      document.querySelectorAll('.add-cart-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-add-id');
-          addToCart(id);
+            updateCartUI();
+        }
+
+        function switchCurrency(currency) {
+            currentCurrency = currency;
+            document.getElementById('currencySelect').value = currency;
+
+            const rate = exchangeRates[currency] || 1;
+            const symbol = currencySymbols[currency] || ' KGS';
+
+            document.querySelectorAll('.catalog-price').forEach(priceEl => {
+                let baseKgs = priceEl.getAttribute('data-base-kgs');
+                
+                if (!baseKgs) {
+                    const digitsOnly = priceEl.innerText.replace(/[^0-9]/g, '');
+                    if (digitsOnly) {
+                        baseKgs = digitsOnly;
+                        priceEl.setAttribute('data-base-kgs', baseKgs);
+                    }
+                }
+
+                if (baseKgs) {
+                    const num = parseFloat(baseKgs) * rate;
+                    if (currency === 'KGS') {
+                        priceEl.innerText = Math.round(num).toLocaleString('ru-RU') + symbol;
+                    } else {
+                        priceEl.innerText = symbol + ' ' + Math.round(num).toLocaleString('en-US');
+                    }
+                }
+            });
+
+            updateCartUI();
+        }
+
+        function filterCatalog(category, el) {
+            if (el) {
+                document.querySelectorAll('.drawer-menu-list a').forEach(a => a.classList.remove('active-cat'));
+                el.classList.add('active-cat');
+            }
+
+            const cards = document.querySelectorAll('#catalogGrid .catalog-card');
+            const statusText = document.getElementById('currentFilterName');
+            const resetBtn = document.getElementById('resetFilterBtn');
+
+            if (category === 'ALL') {
+                cards.forEach(card => card.style.display = 'flex');
+                statusText.innerText = i18n[currentLang]?.allFilterName || 'Все';
+                resetBtn.style.display = 'none';
+            } else {
+                cards.forEach(card => {
+                    const cardCat = card.getAttribute('data-category') || card.querySelector('.catalog-category').innerText;
+                    if (cardCat.toLowerCase().includes(category.toLowerCase())) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                statusText.innerText = category;
+                resetBtn.style.display = 'inline';
+            }
+            closeAllDrawers();
+        }
+
+        function openVipModal() {
+            document.getElementById('vipModal').classList.add('active');
+        }
+
+        function closeVipModal() {
+            document.getElementById('vipModal').classList.remove('active');
+        }
+
+        function openAuthModal() {
+            document.getElementById('profileModal').classList.add('active');
+            if (currentUserEmail) {
+                document.getElementById('profileAuthSection').style.display = 'none';
+                document.getElementById('profileInfoSection').style.display = 'block';
+                document.getElementById('currentUserEmailDisplay').innerText = currentUserEmail;
+                renderClientHistory();
+            } else {
+                document.getElementById('profileAuthSection').style.display = 'block';
+                document.getElementById('profileInfoSection').style.display = 'none';
+            }
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').classList.remove('active');
+        }
+
+        function loginWithEmail() {
+            const emailInput = document.getElementById('userEmailInput').value.trim();
+            if (!emailInput || !emailInput.includes('@')) {
+                alert('Пожалуйста, введите корректный Email адрес.');
+                return;
+            }
+            currentUserEmail = emailInput;
+            localStorage.setItem('ar_buyer_current_user', currentUserEmail);
+            updateProfileButtonUI();
+            openAuthModal();
+        }
+
+        function logoutUser() {
+            currentUserEmail = null;
+            localStorage.removeItem('ar_buyer_current_user');
+            updateProfileButtonUI();
+            closeProfileModal();
+        }
+
+        function updateProfileButtonUI() {
+            const btn = document.getElementById('profileBtnText');
+            if (currentUserEmail) {
+                btn.innerText = "ПРОФИЛЬ";
+                btn.style.background = "var(--accent-gold)";
+                btn.style.color = "var(--brand-green)";
+            } else {
+                btn.innerText = "ВХОД";
+                btn.style.background = "var(--brand-green)";
+                btn.style.color = "var(--accent-gold)";
+            }
+        }
+
+        function renderClientHistory() {
+            const historyListEl = document.getElementById('clientProfileHistoryList');
+            if (!currentUserEmail) return;
+
+            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+            let userClientOrders = allOrdersDb[currentUserEmail] || [];
+
+            if (userClientOrders.length === 0) {
+                historyListEl.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--text-muted);">У вас пока нет оформленных заказов.</p>`;
+                return;
+            }
+
+            historyListEl.innerHTML = userClientOrders.map(o => `
+                <div class="history-item">
+                    <div>
+                        <strong style="color: var(--brand-green);">${o.id}</strong> • ${o.item}
+                        <div style="font-size: 10px; color: var(--text-muted);">${o.date} • ${o.price}</div>
+                    </div>
+                    <span class="order-status status-processing">В обработке</span>
+                </div>
+            `).join('');
+        }
+
+        function submitVipCode() {
+            const input = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+            if (!input) {
+                alert('Пожалуйста, введите код.');
+                return;
+            }
+
+            if (vipDatabase[input]) {
+                const tier = vipDatabase[input];
+                activeVipTier = tier;
+
+                const section = document.getElementById('vipSectionTier');
+                const badge = document.getElementById('vipTierBadge');
+                const grid = document.getElementById('vipTierGrid');
+
+                badge.innerText = tier + ' VIP ACCESS';
+                badge.className = 'vip-tier-badge tier-' + tier.toLowerCase();
+                grid.innerHTML = vipTierContent[tier] || vipTierContent.SILVER;
+                
+                section.style.display = 'block';
+                closeVipModal();
+                switchCurrency(currentCurrency);
+                renderHistoryUI();
+                section.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Неверный VIP-код.');
+            }
+        }
+
+        function addVipOrder(itemName, price) {
+            const newOrder = {
+                id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                item: itemName,
+                price: price,
+                date: new Date().toLocaleDateString('ru-RU'),
+                tier: activeVipTier || 'SILVER',
+                status: 'processing'
+            };
+
+            userOrders.unshift(newOrder);
+            localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
+            renderHistoryUI();
+
+            const whatsappNumber = '996709972571';
+            const message = encodeURIComponent(
+                `Здравствуйте, личный байер!\n\n` +
+                `Запрос на бронирование VIP-релиза:\n` +
+                `• Товар: ${itemName}\n` +
+                `• Цена: ${price}\n` +
+                `• Код заказа: ${newOrder.id}\n\n` +
+                `Уточните, пожалуйста, наличие и реквизиты.`
+            );
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+
+        function renderHistoryUI() {
+            const list = document.getElementById('vipHistoryList');
+            const adminList = document.getElementById('adminOrdersList');
+            const t = i18n[currentLang] || i18n.ru;
+
+            if (userOrders.length === 0) {
+                list.innerHTML = `<p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);">${t.emptyHistoryText}</p>`;
+                adminList.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">${t.adminNoOrdersText}</p>`;
+                return;
+            }
+
+            const statusLabels = {
+                processing: { text: 'В обработке', class: 'status-processing' },
+                purchased: { text: 'Выкуплено', class: 'status-purchased' },
+                shipping: { text: 'В доставке', class: 'status-shipping' },
+                delivered: { text: 'Доставлено', class: 'status-delivered' }
+            };
+
+            list.innerHTML = userOrders.map(o => `
+                <div class="history-item">
+                    <div>
+                        <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
+                        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
+                    </div>
+                    <span class="order-status ${statusLabels[o.status].class}">${statusLabels[o.status].text}</span>
+                </div>
+            `).join('');
+
+            adminList.innerHTML = userOrders.map((o, idx) => `
+                <div style="background: #fff; padding: 10px; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                    <div>
+                        <strong>${o.id}</strong> (${o.tier}) — ${o.item} [${o.price}]
+                    </div>
+                    <div>
+                        <select onchange="updateOrderStatus(${idx}, this.value)" style="padding: 3px; font-size: 11px;">
+                            <option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option>
+                            <option value="purchased" ${o.status==='purchased'?'selected':''}>Выкуплено</option>
+                            <option value="shipping" ${o.status==='shipping'?'selected':''}>В доставке</option>
+                            <option value="delivered" ${o.status==='delivered'?'selected':''}>Доставлено</option>
+                        </select>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            userOrders[index].status = newStatus;
+            localStorage.setItem('ar_buyer_orders', JSON.stringify(userOrders));
+            renderHistoryUI();
+            alert('Статус заказа успешно обновлен!');
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promoInput').value.trim().toUpperCase();
+            const statusEl = document.getElementById('promoDiscountStatus');
+
+            if (!input) {
+                alert('Введите промокод!');
+                return;
+            }
+
+            if (promoDatabase[input]) {
+                appliedDiscountPercent = promoDatabase[input];
+                activePromoName = input;
+                statusEl.innerText = `ПРОМОКОД ${input} ПРИМЕНЕН: -${appliedDiscountPercent}%`;
+                updateCartUI();
+            } else {
+                alert('Промокод не найден или недействителен.');
+            }
+        }
+
+        function triggerImgUpload(btn, event) {
+            if (event) event.stopPropagation();
+            btn.nextElementSibling.click();
+        }
+
+        function handleMediaUpload(event, input) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const card = input.closest('.catalog-card');
+            let gallery = [];
+            try {
+                gallery = JSON.parse(card.getAttribute('data-gallery') || '[]');
+            } catch (_) {
+                gallery = [];
+            }
+
+            let pending = files.length;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const dataUrl = e.target.result;
+                    if (file.type.startsWith('video/')) {
+                        card.setAttribute('data-video', dataUrl);
+                    } else {
+                        gallery.push(dataUrl);
+                    }
+                    pending--;
+                    if (pending === 0) {
+                        if (gallery.length > 0) rebuildCardCarousel(card, gallery);
+                        localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function setVideoUrlForCard(btn) {
+            const editor = btn.closest('.card-size-editor');
+            const inputs = editor.querySelectorAll('input');
+            const videoInput = inputs[1];
+            const url = videoInput ? videoInput.value.trim() : '';
+            const card = btn.closest('.catalog-card');
+            card.setAttribute('data-video', url);
+            if (videoInput) videoInput.value = '';
+            localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+            alert(url ? 'Видео привязано к карточке!' : 'Видео удалено из карточки.');
+        }
+
+        function toggleAdminMode() {
+            const t = i18n[currentLang] || i18n.ru;
+            if (!isAdmin) {
+                const pass = prompt("Введите пароль администратора:");
+                if (pass !== ADMIN_PASSWORD) {
+                    alert("Неверный пароль!");
+                    return;
+                }
+            }
+
+            isAdmin = !isAdmin;
+            const adminBtn = document.getElementById('adminBtn');
+            const adminPanel = document.getElementById('adminPanelBox');
+            const deleteBtns = document.querySelectorAll('.delete-card-btn');
+            const uploadBtns = document.querySelectorAll('.upload-img-btn');
+            const sizeEditors = document.querySelectorAll('.card-size-editor');
+            const editables = document.querySelectorAll('.catalog-title, .catalog-desc, .catalog-price, .catalog-category');
+
+            if (isAdmin) {
+                adminBtn.innerText = t.adminSaveText || "СОХРАНИТЬ";
+                adminBtn.style.background = '#28a745';
+                adminBtn.style.color = '#fff';
+                adminPanel.style.display = 'block';
+                deleteBtns.forEach(b => b.style.display = 'block');
+                uploadBtns.forEach(b => b.style.display = 'block');
+                sizeEditors.forEach(ed => ed.style.display = 'flex');
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+            } else {
+                document.querySelectorAll('.catalog-price').forEach(priceEl => {
+                    const cleanDigits = priceEl.innerText.replace(/[^0-9]/g, '');
+                    if (cleanDigits) {
+                        priceEl.setAttribute('data-base-kgs', cleanDigits);
+                    }
+                });
+
+                adminBtn.innerText = t.adminBtnText || "ADMIN";
+                adminBtn.style.background = 'var(--accent-gold)';
+                adminBtn.style.color = 'var(--brand-green)';
+                adminPanel.style.display = 'none';
+                deleteBtns.forEach(b => b.style.display = 'none');
+                uploadBtns.forEach(b => b.style.display = 'none');
+                sizeEditors.forEach(ed => ed.style.display = 'none');
+                editables.forEach(el => el.removeAttribute('contenteditable'));
+                
+                localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+                alert('Все изменения сохранены!');
+            }
+        }
+
+        function addDraftSize() {
+            const input = document.getElementById('newItemSizeInput');
+            const val = input.value.trim();
+            if (!val) return;
+            val.split(',').forEach(part => {
+                const clean = part.trim();
+                if (clean && !draftSizes.includes(clean)) {
+                    draftSizes.push(clean);
+                }
+            });
+            input.value = '';
+            renderDraftSizes();
+        }
+
+        function removeDraftSize(idx) {
+            draftSizes.splice(idx, 1);
+            renderDraftSizes();
+        }
+
+        function renderDraftSizes() {
+            const container = document.getElementById('draftSizesList');
+            if (!container) return;
+            if (draftSizes.length === 0) {
+                container.innerHTML = `<span style="font-size: 11px; color: var(--text-muted);">Ячейки размеров не добавлены (будет использован вариант Standard, если не добавить).</span>`;
+                return;
+            }
+            container.innerHTML = draftSizes.map((s, idx) => `
+                <span class="size-tag-item">${s}<button type="button" onclick="removeDraftSize(${idx})">✕</button></span>
+            `).join('');
+        }
+
+        function addNewCatalogCard() {
+            const category = document.getElementById('newItemCategory').value;
+            const title = document.getElementById('newItemTitle').value.trim() || 'Новый Товар';
+            const rawPrice = parseInt(document.getElementById('newItemPriceKgs').value, 10);
+            const baseKgs = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 100000;
+            const desc = document.getElementById('newItemDesc').value.trim() || 'Описание эксклюзивного товара.';
+            const sizesToRender = draftSizes.length > 0 ? [...draftSizes] : ['Standard'];
+            const defaultImg = 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85';
+
+            const chipsHtml = sizesToRender.map((sz, i) => `
+                <span class="size-chip ${i === 0 ? 'active' : ''}" onclick="handleSizeChipClick(this, event)">${sz}</span>
+            `).join('');
+
+            const grid = document.getElementById('catalogGrid');
+            const newCard = document.createElement('div');
+            newCard.className = 'catalog-card';
+            newCard.setAttribute('data-category', category);
+            newCard.setAttribute('data-gallery', JSON.stringify([defaultImg]));
+            newCard.setAttribute('data-video', '');
+            newCard.innerHTML = `
+                <button class="delete-card-btn" style="display:block;" onclick="deleteCard(this)">Удалить</button>
+                <div>
+                    <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                        <img class="carousel-slide active" src="${defaultImg}" alt="New Item">
+                        <div class="carousel-dots">
+                            <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                        </div>
+                        <button type="button" class="upload-img-btn" style="display:block;" onclick="triggerImgUpload(this, event)">+ Фото / Видео</button>
+                        <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                    </div>
+                    <div class="catalog-category" contenteditable="true">${category}</div>
+                    <h3 class="catalog-title" contenteditable="true">${title}</h3>
+                    <div class="catalog-price" contenteditable="true" data-base-kgs="${baseKgs}">${baseKgs.toLocaleString('ru-RU')} KGS</div>
+                    <p class="catalog-desc" contenteditable="true">${desc}</p>
+                    
+                    <div class="size-box">
+                        <div class="size-title">В наличии:</div>
+                        <div class="size-chips">${chipsHtml}</div>
+                        <div class="card-size-editor" style="display:flex;">
+                            <input type="text" placeholder="Новый размер">
+                            <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
+                            <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                            <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)">Видео URL</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                    <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)">ПЕРЕЙТИ</button>
+                </div>
+            `;
+            grid.appendChild(newCard);
+
+            document.getElementById('newItemTitle').value = '';
+            document.getElementById('newItemPriceKgs').value = '';
+            document.getElementById('newItemDesc').value = '';
+            draftSizes = [];
+            renderDraftSizes();
+
+            switchCurrency(currentCurrency);
+            localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+        }
+
+        function addSizeToExistingCard(btn) {
+            const editor = btn.closest('.card-size-editor');
+            const input = editor.querySelector('input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const chipsContainer = btn.closest('.size-box').querySelector('.size-chips');
+            val.split(',').forEach(part => {
+                const clean = part.trim();
+                if (!clean) return;
+                const chip = document.createElement('span');
+                chip.className = 'size-chip';
+                chip.textContent = clean;
+                chip.setAttribute('onclick', 'handleSizeChipClick(this, event)');
+                chipsContainer.appendChild(chip);
+            });
+            input.value = '';
+            localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+        }
+
+        function handleSizeChipClick(chipElement, event) {
+            if (isAdmin && event && event.shiftKey) {
+                const container = chipElement.parentElement;
+                if (container.children.length > 1) {
+                    const wasActive = chipElement.classList.contains('active');
+                    chipElement.remove();
+                    if (wasActive && container.firstElementChild) {
+                        container.firstElementChild.classList.add('active');
+                    }
+                    localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+                } else {
+                    alert('Должен остаться хотя бы один размер/вариант.');
+                }
+                return;
+            }
+            selectSize(chipElement);
+        }
+
+        function createVipCode() {
+            const code = document.getElementById('newVipCode').value.trim().toUpperCase();
+            const tier = document.getElementById('newVipTier').value;
+
+            if (!code) {
+                alert('Введите название или цифры кода.');
+                return;
+            }
+
+            vipDatabase[code] = tier;
+            localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
+            alert(`Успешно создан VIP-код ${code} (${tier})!`);
+            document.getElementById('newVipCode').value = '';
+        }
+
+        function createPromoCode() {
+            const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
+            const discount = parseInt(document.getElementById('newPromoDiscount').value);
+
+            if (!code || isNaN(discount) || discount <= 0 || discount > 100) {
+                alert('Введите корректный промокод и процент скидки (от 1 до 100)!');
+                return;
+            }
+
+            promoDatabase[code] = discount;
+            localStorage.setItem('ar_buyer_promos', JSON.stringify(promoDatabase));
+            alert(`Успешно создан промокод ${code} со скидкой ${discount}%!`);
+            document.getElementById('newPromoCode').value = '';
+            document.getElementById('newPromoDiscount').value = '';
+        }
+
+        function deleteCard(btn) {
+            if (confirm('Удалить эту карточку из каталога?')) {
+                btn.closest('.catalog-card').remove();
+                localStorage.setItem('ar_buyer_catalog_v4', document.getElementById('catalogGrid').innerHTML);
+            }
+        }
+
+        function selectSize(chipElement) {
+            const parent = chipElement.parentElement;
+            parent.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+            chipElement.classList.add('active');
+        }
+
+        function openMenu() {
+            closeAllDrawers();
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.getElementById('sideDrawer').classList.add('active');
+        }
+
+        function openCart() {
+            closeAllDrawers();
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.getElementById('cartDrawer').classList.add('active');
+        }
+
+        function closeAllDrawers() {
+            document.getElementById('drawerOverlay').classList.remove('active');
+            document.getElementById('sideDrawer').classList.remove('active');
+            document.getElementById('cartDrawer').classList.remove('active');
+        }
+
+        function addToCartFromElement(btn) {
+            const card = btn.closest('.catalog-card');
+            const title = card.querySelector('.catalog-title').innerText;
+            const priceEl = card.querySelector('.catalog-price');
+            const baseKgs = parseFloat(priceEl.getAttribute('data-base-kgs')) || 100000;
+            const priceText = priceEl.innerText;
+            
+            let selectedSize = 'Standard';
+            const activeChip = card.querySelector('.size-chip.active');
+            if (activeChip) selectedSize = activeChip.innerText;
+
+            cart.push({ name: title, size: selectedSize, priceText: priceText, baseKgs: baseKgs });
+            updateCartUI();
+            openCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const list = document.getElementById('cartItemsList');
+            const totalSumEl = document.getElementById('cartTotalSum');
+            const t = i18n[currentLang] || i18n.ru;
+            
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 30px;" data-i18n="emptyCartText">${t.emptyCartText}</p>`;
+                totalSumEl.innerText = "0 " + currentCurrency;
+                return;
+            }
+
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Размер: ${item.size} • ${item.priceText}</p>
+                    </div>
+                    <div class="cart-remove-btn" onclick="removeFromCart(${idx})">✕</div>
+                </div>
+            `).join('');
+
+            let rawTotalKgs = cart.reduce((sum, i) => sum + i.baseKgs, 0);
+            if (appliedDiscountPercent > 0) {
+                rawTotalKgs = rawTotalKgs * (1 - appliedDiscountPercent / 100);
+            }
+
+            const rate = exchangeRates[currentCurrency] || 1;
+            const symbol = currencySymbols[currentCurrency] || ' KGS';
+            const finalNum = rawTotalKgs * rate;
+
+            if (currentCurrency === 'KGS') {
+                totalSumEl.innerText = Math.round(finalNum).toLocaleString('ru-RU') + symbol;
+            } else {
+                totalSumEl.innerText = symbol + ' ' + Math.round(finalNum).toLocaleString('en-US');
+            }
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                alert('Ваша корзина пуста.');
+                return;
+            }
+            if (!currentUserEmail) {
+                alert('Пожалуйста, войдите в профиль через Email перед оформлением заказа, чтобы сохранить историю покупок!');
+                openAuthModal();
+                return;
+            }
+
+            const totalSumText = document.getElementById('cartTotalSum').innerText;
+
+            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+            if (!allOrdersDb[currentUserEmail]) allOrdersDb[currentUserEmail] = [];
+
+            cart.forEach(item => {
+                const newRecord = {
+                    id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+                    item: item.name + ` (${item.size})`,
+                    price: item.priceText,
+                    date: new Date().toLocaleDateString('ru-RU')
+                };
+                allOrdersDb[currentUserEmail].unshift(newRecord);
+            });
+
+            localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
+
+            const whatsappNumber = '996709972571';
+            const itemsListText = cart.map(i => `• ${i.name} (Размер: ${i.size}) — ${i.priceText}`).join('\n');
+            let discountInfo = appliedDiscountPercent > 0 ? `\n\nПрименен промокод: ${activePromoName} (-${appliedDiscountPercent}%)` : '';
+
+            const message = encodeURIComponent(
+                `Здравствуйте, личный байер!\n\nEmail клиента: ${currentUserEmail}\n\n` +
+                `Хочу оформить заказ из корзины:\n${itemsListText}${discountInfo}\n\n` +
+                `ИТОГО СО СКИДКОЙ: ${totalSumText}\n` +
+                `Валюта: ${currentCurrency}\n\n` +
+                `Уточните, пожалуйста, наличие и реквизиты для оплаты.`
+            );
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const details = document.getElementById('orderDetails').value;
+            
+            if (currentUserEmail) {
+                let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+                if (!allOrdersDb[currentUserEmail]) allOrdersDb[currentUserEmail] = [];
+                allOrdersDb[currentUserEmail].unshift({
+                    id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
+                    item: details,
+                    price: 'По запросу',
+                    date: new Date().toLocaleDateString('ru-RU')
+                });
+                localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
+            }
+
+            const whatsappNumber = '996709972571';
+            const message = encodeURIComponent(
+                `Здравствуйте, личный байер!\n\n` +
+                `Имя: ${name}\nEmail: ${currentUserEmail || 'Не указан'}\n` +
+                `Детали запроса:\n${details}\n\n` +
+                `Валюта: ${currentCurrency}\n` +
+                `Уточните, пожалуйста, наличие, цену и возможные размеры.`
+            );
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
         });
-      });
-    }
-
-    function addToCart(productId) {
-      const product = state.products.find(p => p.id === productId);
-      if (!product) return;
-      const existing = state.cart.find(c => c.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        state.cart.push({ id: product.id, qty: 1 });
-      }
-      saveState();
-      renderCartBadge();
-      renderCartModal();
-      showToast(`Добавлено: ${product.title}`);
-    }
-
-    function renderCartBadge() {
-      const totalQty = state.cart.reduce((sum, entry) => sum + entry.qty, 0);
-      document.getElementById('cartCountBadge').textContent = totalQty;
-    }
-
-    function renderCartModal() {
-      const container = document.getElementById('cartItemsContainer');
-      const totalEl = document.getElementById('cartTotalDisplay');
-
-      if (!state.cart.length) {
-        container.innerHTML = `<p class="text-inkMuted text-center py-6">Корзина пуста</p>`;
-        totalEl.textContent = formatConvertedPrice(0);
-        return;
-      }
-
-      let totalKgs = 0;
-      container.innerHTML = state.cart.map(entry => {
-        const prod = state.products.find(p => p.id === entry.id);
-        if (!prod) return '';
-        const lineKgs = prod.priceKgs * entry.qty;
-        totalKgs += lineKgs;
-        return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-milkBg border border-milkBorder">
-            <div>
-              <p class="font-medium text-emeraldDeep">${escapeHtml(prod.title)}</p>
-              <p class="text-xs text-inkMuted">${entry.qty} × ${formatConvertedPrice(prod.priceKgs)} = <span class="font-semibold text-inkDark">${formatConvertedPrice(lineKgs)}</span></p>
-            </div>
-            <button type="button" data-remove-id="${prod.id}" class="remove-cart-item text-xs px-2.5 py-1 rounded-full border border-milkBorder hover:border-goldMatte cursor-pointer">✕</button>
-          </div>
-        `;
-      }).join('');
-
-      totalEl.textContent = formatConvertedPrice(totalKgs);
-
-      container.querySelectorAll('.remove-cart-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-remove-id');
-          state.cart = state.cart.filter(c => c.id !== id);
-          saveState();
-          renderCartBadge();
-          renderCartModal();
-        });
-      });
-    }
-
-    function renderRateInfo() {
-      const statusEl = document.getElementById('rateStatusText');
-      if (state.currency === 'KGS') {
-        statusEl.textContent = 'Базовая валюта: KGS (сом)';
-      } else {
-        const unitKgs = state.rates[state.currency];
-        statusEl.textContent = `1 ${state.currency} = ${unitKgs} KGS (база сохранена в KGS)`;
-      }
-      document.getElementById('rateUsdInput').value = state.rates.USD;
-      document.getElementById('rateEurInput').value = state.rates.EUR;
-      document.getElementById('rateCnyInput').value = state.rates.CNY;
-    }
-
-    function renderProfileInputs() {
-      document.getElementById('clientNameInput').value = state.profile.name || '';
-      document.getElementById('clientCityInput').value = state.profile.city || '';
-      document.getElementById('clientTierBadge').textContent = state.profile.vip ? 'VIP Client (Active)' : 'Standard Client';
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('menuDrawer');
-      drawer.classList.toggle('hidden', !open);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderAll() {
-      document.getElementById('langSelect').value = state.lang;
-      document.getElementById('currencySelect').value = state.currency;
-      applyLanguage();
-      applyLogoVisuals();
-      renderRateInfo();
-      renderCatalog();
-      renderCartBadge();
-      renderCartModal();
-      renderProfileInputs();
-    }
-
-    // Привязка обработчиков
-    document.getElementById('langSelect').addEventListener('change', (e) => {
-      state.lang = e.target.value;
-      saveState();
-      applyLanguage();
-      renderCatalog();
-    });
-
-    document.getElementById('currencySelect').addEventListener('change', (e) => {
-      state.currency = e.target.value;
-      saveState();
-      renderRateInfo();
-      renderCatalog();
-      renderCartModal();
-    });
-
-    document.getElementById('refreshRatesBtn').addEventListener('click', () => syncLiveRates(false));
-    document.getElementById('adminSyncRatesBtn').addEventListener('click', () => syncLiveRates(false));
-
-    document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.category = btn.getAttribute('data-cat');
-        document.querySelectorAll('.cat-filter-btn').forEach(b => {
-          b.className = 'cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-milkCard border border-milkBorder text-inkDark hover:border-goldMatte cursor-pointer';
-        });
-        btn.className = 'cat-filter-btn px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-emeraldDeep text-goldSoft cursor-pointer';
-        renderCatalog();
-      });
-    });
-
-    // Модалки и меню
-    document.getElementById('cartBtn').addEventListener('click', () => {
-      renderCartModal();
-      openModal('cartModal');
-    });
-    document.getElementById('profileBtn').addEventListener('click', () => {
-      renderProfileInputs();
-      openModal('profileModal');
-    });
-    document.getElementById('vipKeyBtn').addEventListener('click', () => openModal('vipModal'));
-    document.getElementById('openRequestBtn').addEventListener('click', () => openModal('requestModal'));
-
-    document.getElementById('menuOpenBtn').addEventListener('click', () => toggleDrawer(true));
-    document.getElementById('menuCloseBtn').addEventListener('click', () => toggleDrawer(false));
-    document.getElementById('menuBackdrop').addEventListener('click', () => toggleDrawer(false));
-
-    document.querySelectorAll('.menu-link').forEach(link => {
-      link.addEventListener('click', () => toggleDrawer(false));
-    });
-
-    document.getElementById('drawerProfileBtn').addEventListener('click', () => {
-      toggleDrawer(false);
-      openModal('profileModal');
-    });
-    document.getElementById('drawerVipBtn').addEventListener('click', () => {
-      toggleDrawer(false);
-      openModal('vipModal');
-    });
-    document.getElementById('drawerRequestBtn').addEventListener('click', () => {
-      toggleDrawer(false);
-      openModal('requestModal');
-    });
-    document.getElementById('drawerAdminBtn').addEventListener('click', () => {
-      toggleDrawer(false);
-      openModal('adminModal');
-    });
-    document.getElementById('footerAdminBtn').addEventListener('click', () => openModal('adminModal'));
-
-    document.querySelectorAll('.close-modal').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-close');
-        if (target) closeModal(target);
-      });
-    });
-
-    // Сохранение профиля
-    document.getElementById('saveProfileBtn').addEventListener('click', () => {
-      state.profile.name = document.getElementById('clientNameInput').value.trim();
-      state.profile.city = document.getElementById('clientCityInput').value.trim();
-      saveState();
-      renderProfileInputs();
-      closeModal('profileModal');
-      showToast('Профиль сохранён');
-    });
-
-    // Активация VIP ключа
-    document.getElementById('activateVipBtn').addEventListener('click', () => {
-      const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-      const msg = document.getElementById('vipStatusMsg');
-      if (code === 'ARVIP01' || code.length >= 5) {
-        state.profile.vip = true;
-        saveState();
-        renderProfileInputs();
-        msg.textContent = 'VIP доступ активирован.';
-        showToast('VIP ключ активирован');
-      } else {
-        msg.textContent = 'Введите корректный код VIP доступа.';
-      }
-    });
-
-    // Очистка и оформление корзины
-    document.getElementById('clearCartBtn').addEventListener('click', () => {
-      state.cart = [];
-      saveState();
-      renderCartBadge();
-      renderCartModal();
-    });
-
-    document.getElementById('checkoutCartBtn').addEventListener('click', () => {
-      if (!state.cart.length) {
-        showToast('Корзина пуста');
-        return;
-      }
-      state.cart = [];
-      saveState();
-      renderCartBadge();
-      renderCartModal();
-      closeModal('cartModal');
-      showToast('Заказ сформирован и передан байеру');
-    });
-
-    // Индивидуальный запрос
-    document.getElementById('customRequestForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('customRequestForm').reset();
-      closeModal('requestModal');
-      showToast('Запрос отправлен персональному байеру');
-    });
-
-    // Админ: добавление нового товара строго с базовой ценой в KGS
-    document.getElementById('addProductForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('newProdTitle').value.trim();
-      const category = document.getElementById('newProdCat').value;
-      const priceKgs = Number(document.getElementById('newProdKgs').value);
-      const customImg = document.getElementById('newProdImg').value.trim();
-
-      if (!title || !priceKgs || priceKgs <= 0) return;
-
-      const newItem = {
-        id: 'p_' + Date.now(),
-        title,
-        category,
-        priceKgs: Math.round(priceKgs),
-        img: customImg || 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80'
-      };
-
-      state.products.unshift(newItem);
-      saveState();
-      renderCatalog();
-      document.getElementById('addProductForm').reset();
-      showToast('Позиция добавлена в каталог (база в KGS)');
-    });
-
-    // Админ: сохранение курсов валют
-    document.getElementById('saveRatesBtn').addEventListener('click', () => {
-      const usd = parseFloat(document.getElementById('rateUsdInput').value);
-      const eur = parseFloat(document.getElementById('rateEurInput').value);
-      const cny = parseFloat(document.getElementById('rateCnyInput').value);
-
-      if (usd > 0) state.rates.USD = usd;
-      if (eur > 0) state.rates.EUR = eur;
-      if (cny > 0) state.rates.CNY = cny;
-
-      saveState();
-      renderRateInfo();
-      renderCatalog();
-      renderCartModal();
-      showToast('Курсы валют обновлены');
-    });
-
-    // Загрузка логотипа в круглую эмблему и фоновую филигрань
-    document.getElementById('logoUploadInput').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.logo = String(reader.result || '');
-        saveState();
-        applyLogoVisuals();
-        showToast('Логотип обновлён в шапке и на фоне');
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Инициализация
-    renderAll();
-    syncLiveRates(true);
-  </script>
+    </script>
 </body>
 </html>
