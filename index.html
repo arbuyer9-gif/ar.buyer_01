@@ -1385,13 +1385,6 @@
                     <option value="zh">ZH</option>
                 </select>
 
-                <select class="selector-select" id="currencySelect" onchange="switchCurrency(this.value)">
-                    <option value="KGS">KGS (сом)</option>
-                    <option value="USD">$ USD</option>
-                    <option value="EUR">€ EUR</option>
-                    <option value="CNY">¥ CNY</option>
-                </select>
-
                 <button class="vip-access-btn" onclick="openAuthModal()" id="profileBtnText">ПРОФИЛЬ</button>
                 <button class="vip-access-btn" onclick="openVipModal()" data-i18n="btnVipKey">VIP КЛЮЧ</button>
 
@@ -1403,6 +1396,13 @@
                         <span class="cart-badge" id="cartCount">0</span>
                     </div>
                 </div>
+
+                <select class="selector-select" id="currencySelect" onchange="switchCurrency(this.value)">
+                    <option value="KGS">KGS (сом)</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                    <option value="CNY">¥ CNY</option>
+                </select>
             </div>
         </div>
     </header>
