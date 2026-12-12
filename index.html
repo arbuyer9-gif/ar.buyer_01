@@ -1496,6 +1496,7 @@
                             <option value="Сумки" data-i18n="catBags">Сумки</option>
                             <option value="Обувь" data-i18n="catShoes">Обувь</option>
                             <option value="Парфюмы" data-i18n="catPerfumes">Парфюмы</option>
+                            <option value="Косметика" data-i18n="catCosmetics">Косметика</option>
                             <option value="Ювелирные изделия" data-i18n="catJewelry">Ювелирные изделия</option>
                             <option value="Часы" data-i18n="catWatches">Часы</option>
                         </select>
@@ -1673,6 +1674,43 @@
                     </div>
                 </div>
 
+                <div class="catalog-card" data-category="Косметика" data-gallery='["https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=85"]' data-video="">
+                    <button class="delete-card-btn" onclick="deleteCard(this)" data-i18n="btnDeleteCard">Удалить</button>
+                    <div>
+                        <div class="card-img-container" onclick="handleCardImageClick(this, event)">
+                            <img class="carousel-slide active" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80" alt="Cosmetics">
+                            <div class="carousel-dots">
+                                <button type="button" class="carousel-dot active" onclick="setCardSlide(this.closest('.catalog-card'), 0, event)"></button>
+                            </div>
+                            <button type="button" class="upload-img-btn" onclick="triggerImgUpload(this, event)" data-i18n="btnUploadMedia">+ Фото / Видео</button>
+                            <input type="file" accept="image/*,video/*" multiple style="display:none;" onchange="handleMediaUpload(event, this)">
+                        </div>
+                        <div class="catalog-category" data-i18n="c5Cat">Косметика</div>
+                        <h3 class="catalog-title" data-i18n="c5Title">Косметика & Уход</h3>
+                        <div class="catalog-price" data-base-kgs="45000">45 000 KGS</div>
+                        <p class="catalog-desc" data-i18n="c5Desc">Люксовый уход за кожей, декоративная косметика и бьюти-новинки La Mer, Chanel, Dior, Charlotte Tilbury.</p>
+                        
+                        <div class="size-box">
+                            <div class="size-title" data-i18n="volumeTitle">Объем флакона:</div>
+                            <div class="size-chips">
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">30 ml</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">50 ml</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">100 ml</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)" data-i18n="btnAddSizeShort">+ Размер</button>
+                                <input type="text" placeholder="Ссылка на видео" style="width: 120px;">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="setVideoUrlForCard(this)" data-i18n="btnVideoUrl">Видео URL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button type="button" class="btn-luxury" style="padding: 8px 14px; font-size: 10px;" onclick="openProductViewer(this.closest('.catalog-card'))" data-i18n="btnViewZoomVideo">ПОСМОТРЕТЬ / ЗУМ / ВИДЕО</button>
+                        <button type="button" class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)" data-i18n="btnCardAction">ПЕРЕЙТИ</button>
+                    </div>
+                </div>
+
                 <div class="catalog-card" data-category="Часы" data-gallery='["https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=85"]' data-video="">
                     <button class="delete-card-btn" onclick="deleteCard(this)" data-i18n="btnDeleteCard">Удалить</button>
                     <div>
@@ -1812,6 +1850,7 @@
                 <li><a onclick="filterCatalog('Сумки', this)" data-i18n="catBags">Сумки</a></li>
                 <li><a onclick="filterCatalog('Обувь', this)" data-i18n="catShoes">Обувь</a></li>
                 <li><a onclick="filterCatalog('Парфюмы', this)" data-i18n="catPerfumes">Парфюмы</a></li>
+                <li><a onclick="filterCatalog('Косметика', this)" data-i18n="catCosmetics">Косметика</a></li>
                 <li><a onclick="filterCatalog('Ювелирные изделия', this)" data-i18n="catJewelry">Ювелирные изделия</a></li>
                 <li><a onclick="filterCatalog('Часы', this)" data-i18n="catWatches">Часы</a></li>
             </ul>
@@ -1971,6 +2010,7 @@
                 catBags: "Сумки",
                 catShoes: "Обувь",
                 catPerfumes: "Парфюмы",
+                catCosmetics: "Косметика",
                 catJewelry: "Ювелирные изделия",
                 catWatches: "Часы",
                 supportTitle: "Служба поддержки",
@@ -2059,6 +2099,9 @@
                 c3Cat: "Парфюмы",
                 c3Title: "Селективная Парфюмерия",
                 c3Desc: "Эксклюзивная линейка Louis Vuitton Les Extraits (Symphony) и закрытые ароматические коллекции.",
+                c5Cat: "Косметика",
+                c5Title: "Косметика & Уход",
+                c5Desc: "Люксовый уход за кожей, декоративная косметика и бьюти-новинки La Mer, Chanel, Dior, Charlotte Tilbury.",
                 c4Cat: "Часы",
                 c4Title: "Часы & Ювелирные Изделия",
                 c4Desc: "Официальный выкуп драгоценностей и часовых шедевров Cartier, Van Cleef, Rolex, Audemars Piguet, BVLGARI.",
@@ -2077,6 +2120,7 @@
                 catBags: "Bags",
                 catShoes: "Footwear",
                 catPerfumes: "Fragrances",
+                catCosmetics: "Cosmetics",
                 catJewelry: "Fine Jewelry",
                 catWatches: "Watches",
                 supportTitle: "Customer Support",
@@ -2165,6 +2209,9 @@
                 c3Cat: "Fragrances",
                 c3Title: "Niche Fragrances",
                 c3Desc: "Exclusive Louis Vuitton Les Extraits range (Symphony) and private perfume creations.",
+                c5Cat: "Cosmetics",
+                c5Title: "Cosmetics & Skincare",
+                c5Desc: "Luxury skincare, makeup, and beauty releases from La Mer, Chanel, Dior, Charlotte Tilbury.",
                 c4Cat: "Watches",
                 c4Title: "Fine Jewelry & Watches",
                 c4Desc: "Official sourcing of high jewelry and timepieces from Cartier, Van Cleef, Rolex, Audemars Piguet, BVLGARI.",
@@ -2183,6 +2230,7 @@
                 catBags: "Sacs",
                 catShoes: "Chaussures",
                 catPerfumes: "Parfums",
+                catCosmetics: "Cosmétiques",
                 catJewelry: "Joaillerie",
                 catWatches: "Horlogerie",
                 supportTitle: "Service Client",
@@ -2271,6 +2319,9 @@
                 c3Cat: "Parfums",
                 c3Title: "Haute Parfumerie",
                 c3Desc: "Gamme exclusive Louis Vuitton Les Extraits (Symphony) et flacons rares.",
+                c5Cat: "Cosmétiques",
+                c5Title: "Cosmétiques & Soins",
+                c5Desc: "Soins de luxe, maquillage et nouveautés beauté La Mer, Chanel, Dior, Charlotte Tilbury.",
                 c4Cat: "Horlogerie",
                 c4Title: "Joaillerie & Horlogerie",
                 c4Desc: "Achat officiel Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI.",
@@ -2289,6 +2340,7 @@
                 catBags: "Bolsos",
                 catShoes: "Calzado",
                 catPerfumes: "Perfumes",
+                catCosmetics: "Cosmética",
                 catJewelry: "Joyería",
                 catWatches: "Relojes",
                 supportTitle: "Atención al Cliente",
@@ -2377,6 +2429,9 @@
                 c3Cat: "Perfumes",
                 c3Title: "Perfumería de Nicho",
                 c3Desc: "Colección exclusiva Louis Vuitton Les Extraits (Symphony) y perfumes raros.",
+                c5Cat: "Cosmética",
+                c5Title: "Cosmética & Cuidado",
+                c5Desc: "Cuidado facial de lujo, maquillaje y novedades de La Mer, Chanel, Dior, Charlotte Tilbury.",
                 c4Cat: "Relojes",
                 c4Title: "Alta Joyería & Relojes",
                 c4Desc: "Adquisición oficial Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI.",
@@ -2395,6 +2450,7 @@
                 catBags: "手袋",
                 catShoes: "鞋履",
                 catPerfumes: "香水",
+                catCosmetics: "美妆护肤",
                 catJewelry: "珠宝",
                 catWatches: "腕表",
                 supportTitle: "客户服务",
@@ -2483,6 +2539,9 @@
                 c3Cat: "香水",
                 c3Title: "沙龙香水",
                 c3Desc: "Louis Vuitton Les Extraits (Symphony) 独家精油香水系列及私人收藏香氛。",
+                c5Cat: "美妆护肤",
+                c5Title: "美妆与护肤",
+                c5Desc: "La Mer, Chanel, Dior, Charlotte Tilbury 等奢华护肤、彩妆及美妆新品代购。",
                 c4Cat: "腕表",
                 c4Title: "高级珠宝与腕表",
                 c4Desc: "Cartier, Van Cleef & Arpels, Rolex, Audemars Piguet, BVLGARI 等品牌官方专柜正品代购。",
