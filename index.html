@@ -306,6 +306,7 @@
             justify-content: space-between;
             padding: 40px 30px;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .side-drawer.active {
@@ -400,6 +401,8 @@
             flex-direction: column;
             justify-content: space-between;
             padding: 40px 30px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .cart-drawer.active {
@@ -745,6 +748,8 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .product-view-modal.active {
@@ -758,8 +763,9 @@
             width: 100%;
             padding: 28px;
             position: relative;
-            max-height: 92vh;
+            max-height: 92dvh;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .gallery-stage {
@@ -891,6 +897,7 @@
             justify-content: space-between;
             align-items: center;
             font-size: 12px;
+            gap: 10px;
         }
 
         .order-status {
@@ -899,6 +906,7 @@
             font-weight: 700;
             text-transform: uppercase;
             border-radius: 2px;
+            white-space: nowrap;
         }
 
         .status-processing { background: #d97706; color: #fff; }
@@ -906,18 +914,23 @@
         .status-shipping { background: #9333ea; color: #fff; }
         .status-delivered { background: #16a34a; color: #fff; }
 
+        /* Исправленный скролл и позиционирование модальных окон */
         .auth-modal {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.7);
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(5px);
-            z-index: 1005;
+            z-index: 1050;
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
+            padding: 24px 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
         }
 
         .auth-modal.active {
@@ -926,11 +939,39 @@
 
         .auth-box {
             background: var(--bg-cream);
-            padding: 40px;
+            padding: 36px 28px;
             border: 1px solid var(--accent-gold);
-            max-width: 420px;
-            width: 90%;
+            max-width: 440px;
+            width: 100%;
+            margin: auto;
+            max-height: calc(100dvh - 48px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
             position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close-btn {
+            position: sticky;
+            top: -20px;
+            float: right;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-subtle);
+            color: var(--brand-green);
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            z-index: 10;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
         }
 
         .auth-box h3 {
@@ -939,6 +980,7 @@
             text-align: center;
             margin-bottom: 20px;
             letter-spacing: 2px;
+            clear: both;
         }
 
         .form-group {
@@ -1113,6 +1155,7 @@
             .container { padding: 0 20px; }
             .history-item { flex-direction: column; align-items: flex-start; gap: 8px; }
             .gallery-stage { height: 260px; }
+            .auth-box { padding: 28px 20px; }
         }
     </style>
 </head>
@@ -1595,9 +1638,9 @@
         </div>
     </div>
 
-    <div class="auth-modal" id="vipModal">
+    <div class="auth-modal" id="vipModal" onclick="if(event.target===this)closeVipModal()">
         <div class="auth-box">
-            <div style="position: absolute; top: 15px; right: 20px; cursor: pointer;" onclick="closeVipModal()">✕</div>
+            <button type="button" class="modal-close-btn" onclick="closeVipModal()" aria-label="Закрыть">✕</button>
             <h3 data-i18n="vipModalTitle">VIP PRIVATE ACCESS</h3>
             <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 20px;" data-i18n="vipModalDesc">Введите ваш персональный VIP-код для входа в закрытую зону релиза.</p>
             <div class="form-group">
@@ -1608,9 +1651,9 @@
         </div>
     </div>
 
-    <div class="auth-modal" id="profileModal">
+    <div class="auth-modal" id="profileModal" onclick="if(event.target===this)closeProfileModal()">
         <div class="auth-box">
-            <div style="position: absolute; top: 15px; right: 20px; cursor: pointer;" onclick="closeProfileModal()">✕</div>
+            <button type="button" class="modal-close-btn" onclick="closeProfileModal()" aria-label="Закрыть">✕</button>
             
             <div id="profileAuthSection">
                 <h3 style="font-family: var(--font-title); color: var(--brand-green); text-align: center; margin-bottom: 20px; letter-spacing: 2px;">ВХОД / РЕГИСТРАЦИЯ</h3>
@@ -1624,7 +1667,7 @@
 
             <div id="profileInfoSection" style="display: none;">
                 <h3 style="font-family: var(--font-title); color: var(--brand-green); text-align: center; margin-bottom: 5px; letter-spacing: 2px;">МОЙ ПРОФИЛЬ</h3>
-                <p id="currentUserEmailDisplay" style="font-size: 12px; color: var(--accent-gold); text-align: center; font-weight: 600; margin-bottom: 25px;"></p>
+                <p id="currentUserEmailDisplay" style="font-size: 12px; color: var(--accent-gold); text-align: center; font-weight: 600; margin-bottom: 25px; word-break: break-all;"></p>
                 
                 <h4 style="font-family: var(--font-title); font-size: 14px; color: var(--brand-green); margin-bottom: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 5px;">История ваших покупок</h4>
                 <div class="order-history-list" id="clientProfileHistoryList">
@@ -1667,6 +1710,13 @@
             USD: '$',
             EUR: '€',
             CNY: '¥'
+        };
+
+        const statusLabels = {
+            processing: { text: 'В обработке', class: 'status-processing' },
+            purchased: { text: 'Выкуплено', class: 'status-purchased' },
+            shipping: { text: 'В доставке', class: 'status-shipping' },
+            delivered: { text: 'Доставлено', class: 'status-delivered' }
         };
 
         const i18n = {
@@ -2102,6 +2152,10 @@
             renderDraftSizes();
         });
 
+        function lockBodyScroll(locked) {
+            document.body.style.overflow = locked ? 'hidden' : '';
+        }
+
         function setCardSlide(card, index, event) {
             if (event) event.stopPropagation();
             const slides = Array.from(card.querySelectorAll('.carousel-slide'));
@@ -2252,6 +2306,7 @@
 
             viewerCurrentIndex = 0;
             document.getElementById('productViewModal').classList.add('active');
+            lockBodyScroll(true);
         }
 
         function setViewerSlide(idx) {
@@ -2288,6 +2343,7 @@
         function closeProductViewer() {
             document.querySelectorAll('#viewerStage video').forEach(v => v.pause());
             document.getElementById('productViewModal').classList.remove('active');
+            lockBodyScroll(false);
         }
 
         function addViewedProductToCart() {
@@ -2425,14 +2481,21 @@
 
         function openVipModal() {
             document.getElementById('vipModal').classList.add('active');
+            document.getElementById('vipModal').scrollTop = 0;
+            lockBodyScroll(true);
         }
 
         function closeVipModal() {
             document.getElementById('vipModal').classList.remove('active');
+            lockBodyScroll(false);
         }
 
         function openAuthModal() {
-            document.getElementById('profileModal').classList.add('active');
+            const modal = document.getElementById('profileModal');
+            modal.classList.add('active');
+            modal.scrollTop = 0;
+            lockBodyScroll(true);
+
             if (currentUserEmail) {
                 document.getElementById('profileAuthSection').style.display = 'none';
                 document.getElementById('profileInfoSection').style.display = 'block';
@@ -2446,6 +2509,7 @@
 
         function closeProfileModal() {
             document.getElementById('profileModal').classList.remove('active');
+            lockBodyScroll(false);
         }
 
         function loginWithEmail() {
@@ -2484,23 +2548,29 @@
             const historyListEl = document.getElementById('clientProfileHistoryList');
             if (!currentUserEmail) return;
 
-            let allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
-            let userClientOrders = allOrdersDb[currentUserEmail] || [];
+            const allOrdersDb = JSON.parse(localStorage.getItem('ar_buyer_orders_db') || '{}');
+            const userClientOrders = allOrdersDb[currentUserEmail] || [];
 
             if (userClientOrders.length === 0) {
                 historyListEl.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--text-muted);">У вас пока нет оформленных заказов.</p>`;
                 return;
             }
 
-            historyListEl.innerHTML = userClientOrders.map(o => `
-                <div class="history-item">
-                    <div>
-                        <strong style="color: var(--brand-green);">${o.id}</strong> • ${o.item}
-                        <div style="font-size: 10px; color: var(--text-muted);">${o.date} • ${o.price}</div>
+            historyListEl.innerHTML = userClientOrders.map(o => {
+                const syncedOrder = userOrders.find(item => item.id === o.id);
+                const stKey = (syncedOrder && syncedOrder.status) || o.status || 'processing';
+                const st = statusLabels[stKey] || statusLabels.processing;
+
+                return `
+                    <div class="history-item">
+                        <div>
+                            <strong style="color: var(--brand-green);">${o.id}</strong> • ${o.item}
+                            <div style="font-size: 10px; color: var(--text-muted);">${o.date} • ${o.price}</div>
+                        </div>
+                        <span class="order-status ${st.class}">${st.text}</span>
                     </div>
-                    <span class="order-status status-processing">В обработке</span>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function submitVipCode() {
@@ -2569,25 +2639,21 @@
                 return;
             }
 
-            const statusLabels = {
-                processing: { text: 'В обработке', class: 'status-processing' },
-                purchased: { text: 'Выкуплено', class: 'status-purchased' },
-                shipping: { text: 'В доставке', class: 'status-shipping' },
-                delivered: { text: 'Доставлено', class: 'status-delivered' }
-            };
-
-            list.innerHTML = userOrders.map(o => `
-                <div class="history-item">
-                    <div>
-                        <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
-                        <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
+            list.innerHTML = userOrders.map(o => {
+                const st = statusLabels[o.status] || statusLabels.processing;
+                return `
+                    <div class="history-item">
+                        <div>
+                            <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
+                            <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
+                        </div>
+                        <span class="order-status ${st.class}">${st.text}</span>
                     </div>
-                    <span class="order-status ${statusLabels[o.status].class}">${statusLabels[o.status].text}</span>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
             adminList.innerHTML = userOrders.map((o, idx) => `
-                <div style="background: #fff; padding: 10px; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                <div style="background: #fff; padding: 10px; border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 10px; flex-wrap: wrap;">
                     <div>
                         <strong>${o.id}</strong> (${o.tier}) — ${o.item} [${o.price}]
                     </div>
@@ -2601,6 +2667,10 @@
                     </div>
                 </div>
             `).join('');
+
+            if (currentUserEmail) {
+                renderClientHistory();
+            }
         }
 
         function updateOrderStatus(index, newStatus) {
@@ -2909,18 +2979,21 @@
             closeAllDrawers();
             document.getElementById('drawerOverlay').classList.add('active');
             document.getElementById('sideDrawer').classList.add('active');
+            lockBodyScroll(true);
         }
 
         function openCart() {
             closeAllDrawers();
             document.getElementById('drawerOverlay').classList.add('active');
             document.getElementById('cartDrawer').classList.add('active');
+            lockBodyScroll(true);
         }
 
         function closeAllDrawers() {
             document.getElementById('drawerOverlay').classList.remove('active');
             document.getElementById('sideDrawer').classList.remove('active');
             document.getElementById('cartDrawer').classList.remove('active');
+            lockBodyScroll(false);
         }
 
         function addToCartFromElement(btn) {
@@ -3003,7 +3076,8 @@
                     id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
                     item: item.name + ` (${item.size})`,
                     price: item.priceText,
-                    date: new Date().toLocaleDateString('ru-RU')
+                    date: new Date().toLocaleDateString('ru-RU'),
+                    status: 'processing'
                 };
                 allOrdersDb[currentUserEmail].unshift(newRecord);
             });
@@ -3036,7 +3110,8 @@
                     id: 'REQ-' + Math.floor(1000 + Math.random() * 9000),
                     item: details,
                     price: 'По запросу',
-                    date: new Date().toLocaleDateString('ru-RU')
+                    date: new Date().toLocaleDateString('ru-RU'),
+                    status: 'processing'
                 });
                 localStorage.setItem('ar_buyer_orders_db', JSON.stringify(allOrdersDb));
             }
