@@ -77,6 +77,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .header-left {
@@ -137,7 +139,8 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .cart-icon-btn {
@@ -643,12 +646,30 @@
             cursor: pointer;
             transition: all 0.2s;
             background: var(--bg-card);
+            position: relative;
         }
 
         .size-chip.active, .size-chip:hover {
             background: var(--brand-green);
             color: var(--accent-gold);
             border-color: var(--brand-green);
+        }
+
+        .card-size-editor {
+            display: none;
+            margin-top: 10px;
+            gap: 6px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .card-size-editor input {
+            width: 90px;
+            padding: 4px 8px;
+            font-size: 11px;
+            border: 1px solid var(--border-subtle);
+            background: #fff;
         }
 
         .vip-tier-section {
@@ -806,10 +827,54 @@
 
         .admin-panel-box {
             display: none;
-            background: var(--bg-card);
+            background: var(--bg-cream);
             padding: 25px;
             margin-bottom: 30px;
             border: 1px solid var(--accent-gold);
+        }
+
+        .admin-builder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .admin-builder-grid input,
+        .admin-builder-grid select {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 12px;
+            border: 1px solid var(--border-subtle);
+            background: #fff;
+        }
+
+        .size-tags-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 15px;
+        }
+
+        .size-tag-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--brand-green);
+        }
+
+        .size-tag-item button {
+            background: none;
+            border: none;
+            color: #b30000;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
         }
 
         .brands-section {
@@ -997,10 +1062,56 @@
 
             <!-- Панель администратора -->
             <div class="admin-panel-box" id="adminPanelBox">
-                <h4 style="font-family: var(--font-title); color: var(--brand-green); margin-bottom: 15px;" data-i18n="adminPanelTitle">Панель Управления Кодами и Промокодами</h4>
-                
-                <div style="margin-bottom: 20px;">
-                    <button class="btn-luxury btn-gold" onclick="addNewCatalogCard()" data-i18n="btnAddProduct">+ Добавить новый товар в каталог</button>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                    <h4 style="font-family: var(--font-title); color: var(--brand-green);" data-i18n="adminPanelTitle">Панель Управления Сайтом, Каталогом и Кодами</h4>
+                    <button class="btn-luxury" style="padding: 6px 14px; font-size: 10px;" onclick="downloadUpdatedHtml()">Скачать обновленный HTML</button>
+                </div>
+
+                <!-- Оформление сайта -->
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase; color: var(--brand-green);">0. Оформление и внешний вид сайта:</h5>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center; font-size: 12px;">
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Фон: <input type="color" id="themeBgColor" value="#FBF9F5" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Карточки: <input type="color" id="themeCardColor" value="#F4F0E8" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Основной цвет: <input type="color" id="themeBrandColor" value="#0B2B20" onchange="updateThemeColors()">
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            Акцент: <input type="color" id="themeAccentColor" value="#D4AF37" onchange="updateThemeColors()">
+                        </label>
+                        <button class="btn-luxury" style="padding: 5px 10px; font-size: 10px;" onclick="resetThemeColors()">Сбросить цвета</button>
+                    </div>
+                </div>
+
+                <!-- Конструктор новой карточки товара -->
+                <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase; color: var(--brand-green);" data-i18n="btnAddProduct">+ Добавить новый товар в каталог</h5>
+                    <div class="admin-builder-grid">
+                        <select id="newItemCategory">
+                            <option value="Одежда">Одежда</option>
+                            <option value="Сумки">Сумки</option>
+                            <option value="Обувь">Обувь</option>
+                            <option value="Парфюмы">Парфюмы</option>
+                            <option value="Ювелирные изделия">Ювелирные изделия</option>
+                            <option value="Часы">Часы</option>
+                        </select>
+                        <input type="text" id="newItemTitle" placeholder="Название (напр. Loro Piana Summer Walk)">
+                        <input type="number" id="newItemPriceKgs" placeholder="Цена в KGS (напр. 120000)">
+                        <input type="text" id="newItemDesc" placeholder="Краткое описание товара">
+                    </div>
+
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="newItemSizeInput" placeholder="Размер / вариант (напр. S, M, EU 41, 100ml)" style="padding: 6px 10px; font-size: 12px; border: 1px solid var(--border-subtle); background: #fff;" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSize();}">
+                        <button type="button" class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="addDraftSize()">+ Добавить ячейку размера</button>
+                    </div>
+
+                    <div class="size-tags-preview" id="draftSizesList"></div>
+
+                    <button type="button" class="btn-luxury btn-gold" onclick="addNewCatalogCard()">Создать карточку товара</button>
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
@@ -1054,9 +1165,13 @@
                         <div class="size-box">
                             <div class="size-title" data-i18n="sizeFormatTitle">Размер / Формат:</div>
                             <div class="size-chips">
-                                <span class="size-chip active" onclick="selectSize(this)">Nano</span>
-                                <span class="size-chip" onclick="selectSize(this)">PM</span>
-                                <span class="size-chip" onclick="selectSize(this)">MM</span>
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">Nano</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">PM</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">MM</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
                             </div>
                         </div>
                     </div>
@@ -1079,10 +1194,14 @@
                         <div class="size-box">
                             <div class="size-title" data-i18n="sizeTitle">Доступные размеры:</div>
                             <div class="size-chips">
-                                <span class="size-chip active" onclick="selectSize(this)">EU 36</span>
-                                <span class="size-chip" onclick="selectSize(this)">EU 38</span>
-                                <span class="size-chip" onclick="selectSize(this)">EU 40</span>
-                                <span class="size-chip" onclick="selectSize(this)">EU 42</span>
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">EU 36</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 38</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 40</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">EU 42</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
                             </div>
                         </div>
                     </div>
@@ -1105,8 +1224,12 @@
                         <div class="size-box">
                             <div class="size-title" data-i18n="volumeTitle">Объем флакона:</div>
                             <div class="size-chips">
-                                <span class="size-chip active" onclick="selectSize(this)">100 ml</span>
-                                <span class="size-chip" onclick="selectSize(this)">200 ml</span>
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">100 ml</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">200 ml</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
                             </div>
                         </div>
                     </div>
@@ -1129,8 +1252,12 @@
                         <div class="size-box">
                             <div class="size-title" data-i18n="optionTitle">Опции выкупа:</div>
                             <div class="size-chips">
-                                <span class="size-chip active" onclick="selectSize(this)">Standard</span>
-                                <span class="size-chip" onclick="selectSize(this)">Custom Size</span>
+                                <span class="size-chip active" onclick="handleSizeChipClick(this, event)">Standard</span>
+                                <span class="size-chip" onclick="handleSizeChipClick(this, event)">Custom Size</span>
+                            </div>
+                            <div class="card-size-editor">
+                                <input type="text" placeholder="Новый размер">
+                                <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
                             </div>
                         </div>
                     </div>
@@ -1312,6 +1439,7 @@
         let appliedDiscountPercent = 0;
         let activePromoName = "";
         let currentUserEmail = localStorage.getItem('ar_buyer_current_user') || null;
+        let draftSizes = [];
 
         const ADMIN_PASSWORD = "12332112_01.02.2007_15.08.2006";
 
@@ -1369,7 +1497,7 @@
                 btnVipKey: "VIP КЛЮЧ",
                 adminBtnText: "ADMIN",
                 adminSaveText: "СОХРАНИТЬ",
-                adminPanelTitle: "Панель Управления Кодами и Промокодами",
+                adminPanelTitle: "Панель Управления Сайтом, Каталогом и Кодами",
                 btnAddProduct: "+ Добавить новый товар в каталог",
                 adminVipTitle: "1. Создание VIP-кодов доступа (включая цифры):",
                 btnCreateVip: "Создать VIP-код",
@@ -1438,7 +1566,7 @@
                 btnVipKey: "VIP KEY",
                 adminBtnText: "ADMIN",
                 adminSaveText: "SAVE",
-                adminPanelTitle: "Codes & Promo Management Panel",
+                adminPanelTitle: "Site, Catalog & Codes Management Panel",
                 btnAddProduct: "+ Add New Catalog Item",
                 adminVipTitle: "1. Create VIP Access Codes (including digits):",
                 btnCreateVip: "Create VIP Code",
@@ -1732,6 +1860,14 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = JSON.parse(localStorage.getItem('ar_buyer_theme_v1') || 'null');
+            if (savedTheme) {
+                applyThemeColors(savedTheme);
+                document.getElementById('themeBgColor').value = savedTheme.bg;
+                document.getElementById('themeCardColor').value = savedTheme.card;
+                document.getElementById('themeBrandColor').value = savedTheme.brand;
+                document.getElementById('themeAccentColor').value = savedTheme.accent;
+            }
             const savedCatalog = localStorage.getItem('ar_buyer_catalog_v3');
             if (savedCatalog) {
                 document.getElementById('catalogGrid').innerHTML = savedCatalog;
@@ -1751,7 +1887,54 @@
             updateProfileButtonUI();
             switchLang('ru');
             renderHistoryUI();
+            renderDraftSizes();
         });
+
+        function applyThemeColors(theme) {
+            const root = document.documentElement;
+            root.style.setProperty('--bg-cream', theme.bg);
+            root.style.setProperty('--bg-card', theme.card);
+            root.style.setProperty('--brand-green', theme.brand);
+            root.style.setProperty('--accent-gold', theme.accent);
+            root.style.setProperty('--gold-light', theme.accent);
+        }
+
+        function updateThemeColors() {
+            const theme = {
+                bg: document.getElementById('themeBgColor').value,
+                card: document.getElementById('themeCardColor').value,
+                brand: document.getElementById('themeBrandColor').value,
+                accent: document.getElementById('themeAccentColor').value
+            };
+            applyThemeColors(theme);
+            localStorage.setItem('ar_buyer_theme_v1', JSON.stringify(theme));
+        }
+
+        function resetThemeColors() {
+            const defaults = { bg: '#FBF9F5', card: '#F4F0E8', brand: '#0B2B20', accent: '#D4AF37' };
+            document.getElementById('themeBgColor').value = defaults.bg;
+            document.getElementById('themeCardColor').value = defaults.card;
+            document.getElementById('themeBrandColor').value = defaults.brand;
+            document.getElementById('themeAccentColor').value = defaults.accent;
+            applyThemeColors(defaults);
+            localStorage.removeItem('ar_buyer_theme_v1');
+        }
+
+        function downloadUpdatedHtml() {
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelectorAll('.admin-panel-box, .delete-card-btn, .upload-img-btn, .card-size-editor').forEach(el => {
+                el.style.display = 'none';
+            });
+            clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
 
         function switchLang(lang) {
             currentLang = lang;
@@ -2070,6 +2253,7 @@
             const adminPanel = document.getElementById('adminPanelBox');
             const deleteBtns = document.querySelectorAll('.delete-card-btn');
             const uploadBtns = document.querySelectorAll('.upload-img-btn');
+            const sizeEditors = document.querySelectorAll('.card-size-editor');
             const editables = document.querySelectorAll('.catalog-title, .catalog-desc, .catalog-price, .catalog-category');
 
             if (isAdmin) {
@@ -2079,9 +2263,9 @@
                 adminPanel.style.display = 'block';
                 deleteBtns.forEach(b => b.style.display = 'block');
                 uploadBtns.forEach(b => b.style.display = 'block');
+                sizeEditors.forEach(ed => ed.style.display = 'flex');
                 editables.forEach(el => el.setAttribute('contenteditable', 'true'));
             } else {
-                // Автоматически синхронизируем базовые цены перед сохранением
                 document.querySelectorAll('.catalog-price').forEach(priceEl => {
                     const cleanDigits = priceEl.innerText.replace(/[^0-9]/g, '');
                     if (cleanDigits) {
@@ -2095,6 +2279,7 @@
                 adminPanel.style.display = 'none';
                 deleteBtns.forEach(b => b.style.display = 'none');
                 uploadBtns.forEach(b => b.style.display = 'none');
+                sizeEditors.forEach(ed => ed.style.display = 'none');
                 editables.forEach(el => el.removeAttribute('contenteditable'));
                 
                 localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
@@ -2102,11 +2287,53 @@
             }
         }
 
+        function addDraftSize() {
+            const input = document.getElementById('newItemSizeInput');
+            const val = input.value.trim();
+            if (!val) return;
+            val.split(',').forEach(part => {
+                const clean = part.trim();
+                if (clean && !draftSizes.includes(clean)) {
+                    draftSizes.push(clean);
+                }
+            });
+            input.value = '';
+            renderDraftSizes();
+        }
+
+        function removeDraftSize(idx) {
+            draftSizes.splice(idx, 1);
+            renderDraftSizes();
+        }
+
+        function renderDraftSizes() {
+            const container = document.getElementById('draftSizesList');
+            if (!container) return;
+            if (draftSizes.length === 0) {
+                container.innerHTML = `<span style="font-size: 11px; color: var(--text-muted);">Ячейки размеров не добавлены (будет использован вариант Standard, если не добавить).</span>`;
+                return;
+            }
+            container.innerHTML = draftSizes.map((s, idx) => `
+                <span class="size-tag-item">${s}<button type="button" onclick="removeDraftSize(${idx})">✕</button></span>
+            `).join('');
+        }
+
         function addNewCatalogCard() {
+            const category = document.getElementById('newItemCategory').value;
+            const title = document.getElementById('newItemTitle').value.trim() || 'Новый Товар';
+            const rawPrice = parseInt(document.getElementById('newItemPriceKgs').value, 10);
+            const baseKgs = (!isNaN(rawPrice) && rawPrice > 0) ? rawPrice : 100000;
+            const desc = document.getElementById('newItemDesc').value.trim() || 'Описание эксклюзивного товара.';
+            const sizesToRender = draftSizes.length > 0 ? [...draftSizes] : ['Standard'];
+
+            const chipsHtml = sizesToRender.map((sz, i) => `
+                <span class="size-chip ${i === 0 ? 'active' : ''}" onclick="handleSizeChipClick(this, event)">${sz}</span>
+            `).join('');
+
             const grid = document.getElementById('catalogGrid');
             const newCard = document.createElement('div');
             newCard.className = 'catalog-card';
-            newCard.setAttribute('data-category', 'Одежда');
+            newCard.setAttribute('data-category', category);
             newCard.innerHTML = `
                 <button class="delete-card-btn" style="display:block;" onclick="deleteCard(this)">Удалить</button>
                 <div>
@@ -2115,23 +2342,70 @@
                         <button class="upload-img-btn" style="display:block;" onclick="triggerImgUpload(this)">Загрузить фото</button>
                         <input type="file" accept="image/*" style="display:none;" onchange="handleImageUpload(event, this)">
                     </div>
-                    <div class="catalog-category" contenteditable="true">Одежда</div>
-                    <h3 class="catalog-title" contenteditable="true">Новый Товар</h3>
-                    <div class="catalog-price" contenteditable="true" data-base-kgs="100000">100 000 KGS</div>
-                    <p class="catalog-desc" contenteditable="true">Описание эксклюзивного товара.</p>
+                    <div class="catalog-category" contenteditable="true">${category}</div>
+                    <h3 class="catalog-title" contenteditable="true">${title}</h3>
+                    <div class="catalog-price" contenteditable="true" data-base-kgs="${baseKgs}">${baseKgs.toLocaleString('ru-RU')} KGS</div>
+                    <p class="catalog-desc" contenteditable="true">${desc}</p>
                     
                     <div class="size-box">
-                        <div class="size-title">Размеры:</div>
-                        <div class="size-chips">
-                            <span class="size-chip active" onclick="selectSize(this)">S</span>
-                            <span class="size-chip" onclick="selectSize(this)">M</span>
+                        <div class="size-title">В наличии:</div>
+                        <div class="size-chips">${chipsHtml}</div>
+                        <div class="card-size-editor" style="display:flex;">
+                            <input type="text" placeholder="Новый размер">
+                            <button type="button" class="btn-luxury" style="padding: 3px 8px; font-size: 10px;" onclick="addSizeToExistingCard(this)">+ Размер</button>
                         </div>
                     </div>
                 </div>
                 <button class="btn-luxury btn-gold btn-card-action" onclick="addToCartFromElement(this)">ПЕРЕЙТИ</button>
             `;
             grid.appendChild(newCard);
+
+            document.getElementById('newItemTitle').value = '';
+            document.getElementById('newItemPriceKgs').value = '';
+            document.getElementById('newItemDesc').value = '';
+            draftSizes = [];
+            renderDraftSizes();
+
             switchCurrency(currentCurrency);
+            localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
+        }
+
+        function addSizeToExistingCard(btn) {
+            const editor = btn.closest('.card-size-editor');
+            const input = editor.querySelector('input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const chipsContainer = btn.closest('.size-box').querySelector('.size-chips');
+            val.split(',').forEach(part => {
+                const clean = part.trim();
+                if (!clean) return;
+                const chip = document.createElement('span');
+                chip.className = 'size-chip';
+                chip.textContent = clean;
+                chip.setAttribute('onclick', 'handleSizeChipClick(this, event)');
+                chipsContainer.appendChild(chip);
+            });
+            input.value = '';
+            localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
+        }
+
+        function handleSizeChipClick(chipElement, event) {
+            if (isAdmin && event && event.shiftKey) {
+                const container = chipElement.parentElement;
+                if (container.children.length > 1) {
+                    const wasActive = chipElement.classList.contains('active');
+                    chipElement.remove();
+                    if (wasActive && container.firstElementChild) {
+                        container.firstElementChild.classList.add('active');
+                    }
+                    localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
+                } else {
+                    alert('Должен остаться хотя бы один размер/вариант.');
+                }
+                return;
+            }
+            selectSize(chipElement);
         }
 
         function createVipCode() {
@@ -2168,6 +2442,7 @@
         function deleteCard(btn) {
             if (confirm('Удалить эту карточку из каталога?')) {
                 btn.closest('.catalog-card').remove();
+                localStorage.setItem('ar_buyer_catalog_v3', document.getElementById('catalogGrid').innerHTML);
             }
         }
 
