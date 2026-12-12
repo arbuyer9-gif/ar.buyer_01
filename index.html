@@ -839,14 +839,125 @@
             border-color: var(--brand-green);
         }
 
+        /* ================= VIP DYNAMIC TIER THEMES ================= */
         .vip-tier-section {
+            --vip-bg: linear-gradient(180deg, #081D16 0%, #05120E 100%);
+            --vip-accent: #D4AF37;
+            --vip-client-color: #D4AF37;
+            --vip-card-bg: rgba(255, 255, 255, 0.04);
+            --vip-border: rgba(212, 175, 55, 0.45);
+            --vip-text: #FBF9F5;
+            --vip-muted: rgba(251, 249, 245, 0.72);
+            --vip-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+
             display: none;
-            padding: 80px 0;
-            background: #081D16;
-            color: var(--bg-cream);
-            border-top: 2px solid var(--accent-gold);
-            border-bottom: 2px solid var(--accent-gold);
+            padding: 85px 0;
+            background: var(--vip-bg);
+            color: var(--vip-text);
+            border-top: 2px solid var(--vip-accent);
+            border-bottom: 2px solid var(--vip-accent);
             margin-bottom: 40px;
+            box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45);
+            transition: all 0.45s ease;
+        }
+
+        .vip-tier-section.vip-theme-silver {
+            --vip-bg: linear-gradient(160deg, #1A1F24 0%, #0F1317 55%, #181D22 100%);
+            --vip-accent: #C8D0D8;
+            --vip-client-color: #D6DDE5;
+            --vip-card-bg: rgba(214, 221, 229, 0.05);
+            --vip-border: rgba(200, 208, 216, 0.35);
+            --vip-text: #F2F5F8;
+            --vip-muted: rgba(242, 245, 248, 0.68);
+        }
+
+        .vip-tier-section.vip-theme-gold {
+            --vip-bg: linear-gradient(160deg, #1E1708 0%, #120E04 55%, #231A07 100%);
+            --vip-accent: #F2C94C;
+            --vip-client-color: #FFD54F;
+            --vip-card-bg: rgba(242, 201, 76, 0.07);
+            --vip-border: rgba(242, 201, 76, 0.55);
+            --vip-text: #FFFDF7;
+            --vip-muted: rgba(255, 248, 220, 0.76);
+        }
+
+        .vip-tier-section.vip-theme-platinum {
+            --vip-bg: linear-gradient(160deg, #111824 0%, #090D14 55%, #162030 100%);
+            --vip-accent: #E5E9F0;
+            --vip-client-color: #E2E8F0;
+            --vip-card-bg: rgba(226, 232, 240, 0.07);
+            --vip-border: rgba(226, 232, 240, 0.5);
+            --vip-text: #F8FAFC;
+            --vip-muted: rgba(226, 232, 240, 0.74);
+        }
+
+        .vip-tier-section.vip-theme-black {
+            --vip-bg: radial-gradient(circle at top, #1D1506 0%, #060606 58%, #020202 100%);
+            --vip-accent: #D4AF37;
+            --vip-client-color: #111111;
+            --vip-card-bg: rgba(212, 175, 55, 0.06);
+            --vip-border: rgba(212, 175, 55, 0.75);
+            --vip-text: #FFFFFF;
+            --vip-muted: rgba(255, 255, 255, 0.78);
+            --vip-shadow: 0 24px 65px rgba(212, 175, 55, 0.14);
+        }
+
+        .vip-client-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--vip-border);
+            background: rgba(255, 255, 255, 0.06);
+            margin-bottom: 14px;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+        }
+
+        .vip-client-name {
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--vip-client-color);
+            text-transform: uppercase;
+        }
+
+        .vip-theme-black .vip-client-name {
+            background: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #9E7B1E 100%);
+            color: #090909;
+            padding: 3px 12px;
+            border-radius: 999px;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+        }
+
+        .vip-tier-section .catalog-card {
+            background: var(--vip-card-bg);
+            border-color: var(--vip-border);
+            color: var(--vip-text);
+            box-shadow: var(--vip-shadow);
+        }
+
+        .vip-tier-section .catalog-title,
+        .vip-tier-section .catalog-price {
+            color: var(--vip-accent);
+        }
+
+        .vip-tier-section .catalog-desc {
+            color: var(--vip-muted);
+        }
+
+        .vip-tier-section .btn-luxury.btn-gold {
+            background: var(--vip-accent);
+            color: #0B0B0B;
+            border-color: var(--vip-accent);
+            font-weight: 700;
+        }
+
+        .vip-tier-section .btn-luxury.btn-gold:hover {
+            background: transparent;
+            color: var(--vip-accent);
         }
 
         .vip-tier-badge {
@@ -860,14 +971,14 @@
             border: 1px solid currentColor;
         }
 
-        .tier-silver { color: #C0C0C0; }
-        .tier-gold { color: #D4AF37; }
-        .tier-platinum { color: #E5E4E2; }
-        .tier-black { color: #FFFFFF; background: #000; border-color: #333; }
+        .tier-silver { color: #D6DDE5; background: rgba(214, 221, 229, 0.1); }
+        .tier-gold { color: #FFD54F; background: rgba(255, 213, 79, 0.12); }
+        .tier-platinum { color: #E2E8F0; background: rgba(226, 232, 240, 0.12); }
+        .tier-black { color: #D4AF37; background: #050505; border-color: #D4AF37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.28); }
 
         .vip-history-box {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: var(--vip-card-bg);
+            border: 1px solid var(--vip-border);
             padding: 25px;
             margin-top: 40px;
             border-radius: 4px;
@@ -875,7 +986,7 @@
 
         .vip-history-title {
             font-family: var(--font-title);
-            color: var(--accent-gold);
+            color: var(--vip-accent);
             font-size: 16px;
             letter-spacing: 2px;
             margin-bottom: 20px;
@@ -890,8 +1001,8 @@
         }
 
         .history-item {
-            background: rgba(0,0,0,0.3);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(0,0,0,0.35);
+            border: 1px solid var(--vip-border);
             padding: 15px;
             display: flex;
             justify-content: space-between;
@@ -1145,6 +1256,25 @@
             font-size: 12px;
         }
 
+        .vip-codes-manager-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .vip-code-row {
+            background: #fff;
+            border: 1px solid var(--border-subtle);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+
         .brands-section {
             padding: 90px 0;
             background: var(--brand-green);
@@ -1288,8 +1418,17 @@
     <section class="vip-tier-section" id="vipSectionTier">
         <div class="container">
             <div style="text-align: center;">
-                <div class="vip-tier-badge" id="vipTierBadge">SILVER VIP ACCESS</div>
-                <h2 style="font-family: var(--font-title); color: var(--accent-gold); margin-bottom: 30px;" data-i18n="vipTitleText">ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ</h2>
+                <div class="vip-client-banner" id="vipClientBanner">
+                    <span style="font-size: 11px; text-transform: uppercase; opacity: 0.8;">VIP Клиент:</span>
+                    <span class="vip-client-name" id="vipClientNameDisplay">VIP GUEST</span>
+                </div>
+                <div>
+                    <div class="vip-tier-badge" id="vipTierBadge">SILVER VIP ACCESS</div>
+                </div>
+                <h2 style="font-family: var(--font-title); color: var(--vip-accent); margin-bottom: 20px;" data-i18n="vipTitleText">ЗАКРЫТЫЙ ПОДИУМНЫЙ РЕЛИЗ</h2>
+                <div style="margin-bottom: 30px;">
+                    <button type="button" class="btn-luxury" style="border-color: var(--vip-border); color: var(--vip-text); padding: 6px 14px; font-size: 10px;" onclick="exitVipSession()">ВЫЙТИ ИЗ VIP-СЕССИИ</button>
+                </div>
             </div>
             
             <div class="catalog-grid" id="vipTierGrid"></div>
@@ -1367,17 +1506,20 @@
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
-                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. Создание VIP-кодов доступа (включая цифры):</h5>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <input type="text" id="newVipCode" placeholder="Код (напр. 7777 или 0000)" style="padding: 6px; font-size: 11px;">
-                        <select id="newVipTier" style="padding: 6px; font-size: 11px;">
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. VIP-ключи, имена клиентов, смена статуса и отмена VIP:</h5>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <input type="text" id="newVipCode" placeholder="Код (напр. 7777 или 0000)" style="padding: 6px 8px; font-size: 11px; width: 150px;">
+                        <input type="text" id="newVipClientName" placeholder="Имя Фамилия клиента (напр. Алия Токтогулова)" style="padding: 6px 8px; font-size: 11px; min-width: 210px;">
+                        <select id="newVipTier" style="padding: 6px 8px; font-size: 11px;">
                             <option value="SILVER">SILVER</option>
                             <option value="GOLD">GOLD</option>
                             <option value="PLATINUM">PLATINUM</option>
                             <option value="BLACK">BLACK</option>
+                            <option value="NONE">NONE (VIP отменён)</option>
                         </select>
-                        <button class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="createVipCode()" data-i18n="btnCreateVip">Создать VIP-код</button>
+                        <button class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="createVipCode()" data-i18n="btnCreateVip">Сохранить VIP-код</button>
                     </div>
+                    <div class="vip-codes-manager-list" id="vipCodesManagerList"></div>
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
@@ -1761,6 +1903,7 @@
         let currentCurrency = 'KGS';
         let isAdmin = false;
         let activeVipTier = null;
+        let activeVipClientName = null;
         let userOrders = [];
         let appliedDiscountPercent = 0;
         let activePromoName = "";
@@ -1856,8 +1999,8 @@
                 adminSaveText: "СОХРАНИТЬ",
                 adminPanelTitle: "Панель Управления Сайтом, Каталогом и Кодами",
                 btnAddProduct: "+ Добавить новый товар в каталог",
-                adminVipTitle: "1. Создание VIP-кодов доступа (включая цифры):",
-                btnCreateVip: "Создать VIP-код",
+                adminVipTitle: "1. VIP-ключи, имена клиентов, смена статуса и отмена VIP:",
+                btnCreateVip: "Сохранить VIP-код",
                 adminPromoTitle: "2. Управление Промокодами на скидку:",
                 btnCreatePromo: "Создать промокод",
                 adminOrdersTitle: "3. Все Заказы Клиентов (Быстрые статусы, цвета и ручной текст):",
@@ -1925,8 +2068,8 @@
                 adminSaveText: "SAVE",
                 adminPanelTitle: "Site, Catalog & Codes Management Panel",
                 btnAddProduct: "+ Add New Catalog Item",
-                adminVipTitle: "1. Create VIP Access Codes (including digits):",
-                btnCreateVip: "Create VIP Code",
+                adminVipTitle: "1. VIP Keys, Client Names, Status & VIP Cancellation:",
+                btnCreateVip: "Save VIP Code",
                 adminPromoTitle: "2. Manage Discount Promos:",
                 btnCreatePromo: "Create Promo",
                 adminOrdersTitle: "3. All Client Orders (Status Management):",
@@ -1994,8 +2137,8 @@
                 adminSaveText: "ENREGISTRER",
                 adminPanelTitle: "Panneau de Gestion des Codes et Promos",
                 btnAddProduct: "+ Ajouter un nouvel article",
-                adminVipTitle: "1. Créer des codes VIP (chiffres acceptés):",
-                btnCreateVip: "Créer Code VIP",
+                adminVipTitle: "1. Codes VIP, Noms, Statuts & Annulation VIP:",
+                btnCreateVip: "Enregistrer Code VIP",
                 adminPromoTitle: "2. Gérer les codes promo:",
                 btnCreatePromo: "Créer Promo",
                 adminOrdersTitle: "3. Commandes Clients (Gestion du Statut):",
@@ -2063,8 +2206,8 @@
                 adminSaveText: "GUARDAR",
                 adminPanelTitle: "Panel de Gestión de Códigos y Promos",
                 btnAddProduct: "+ Agregar nuevo producto",
-                adminVipTitle: "1. Crear códigos VIP (números permitidos):",
-                btnCreateVip: "Crear Código VIP",
+                adminVipTitle: "1. Códigos VIP, Nombres, Estado y Cancelación VIP:",
+                btnCreateVip: "Guardar Código VIP",
                 adminPromoTitle: "2. Gestionar códigos promocionales:",
                 btnCreatePromo: "Crear Promo",
                 adminOrdersTitle: "3. Pedidos de Clientes (Gestión de Estado):",
@@ -2132,8 +2275,8 @@
                 adminSaveText: "保存",
                 adminPanelTitle: "兑换码与优惠券管理后台",
                 btnAddProduct: "+ 添加新目录商品",
-                adminVipTitle: "1. 创建 VIP 访问密钥（支持纯数字）：",
-                btnCreateVip: "创建VIP密钥",
+                adminVipTitle: "1. VIP密钥、客户姓名、等级与取消VIP：",
+                btnCreateVip: "保存VIP密钥",
                 adminPromoTitle: "2. 管理折扣优惠码：",
                 btnCreatePromo: "创建优惠码",
                 adminOrdersTitle: "3. 所有客户订单（状态管理）：",
@@ -2162,16 +2305,27 @@
             }
         };
 
-        const defaultVipCodes = {
-            "7777": "BLACK",
-            "0000": "BLACK",
-            "SILVER-100": "SILVER",
-            "GOLD-200": "GOLD",
-            "PLATINUM-300": "PLATINUM",
-            "BLACK-9900": "BLACK"
+        const defaultVipEntries = {
+            "7777": { tier: "BLACK", clientName: "VIP Client Black" },
+            "0000": { tier: "BLACK", clientName: "VIP Client Black" },
+            "SILVER-100": { tier: "SILVER", clientName: "Silver Client" },
+            "GOLD-200": { tier: "GOLD", clientName: "Gold Client" },
+            "PLATINUM-300": { tier: "PLATINUM", clientName: "Platinum Client" },
+            "BLACK-9900": { tier: "BLACK", clientName: "Black Client" }
         };
 
-        let vipDatabase = { ...defaultVipCodes };
+        function normalizeVipEntry(rawVal) {
+            if (!rawVal) return { tier: "NONE", clientName: "VIP Guest" };
+            if (typeof rawVal === "string") {
+                return { tier: rawVal, clientName: "VIP Guest" };
+            }
+            return {
+                tier: rawVal.tier || "SILVER",
+                clientName: rawVal.clientName || "VIP Guest"
+            };
+        }
+
+        let vipDatabase = { ...defaultVipEntries };
 
         let promoDatabase = {
             "VIP10": 10,
@@ -2208,7 +2362,7 @@
                 </div>
             `,
             BLACK: `
-                <div class="catalog-card" style="border-color: var(--accent-gold);">
+                <div class="catalog-card" style="border-color: var(--vip-accent);">
                     <div class="catalog-category">BLACK VIP PRIVATE COLLECTION</div>
                     <h3 class="catalog-title">Rolex Daytona Cosmograph Oystersteel</h3>
                     <div class="catalog-price" data-base-kgs="2900000">2 900 000 KGS</div>
@@ -2235,9 +2389,9 @@
             if (savedCodes) {
                 try {
                     const parsed = JSON.parse(savedCodes);
-                    vipDatabase = { ...defaultVipCodes, ...parsed };
+                    vipDatabase = { ...defaultVipEntries, ...parsed };
                 } catch (_) {
-                    vipDatabase = { ...defaultVipCodes };
+                    vipDatabase = { ...defaultVipEntries };
                 }
             }
             const savedPromos = localStorage.getItem('ar_buyer_promos');
@@ -2256,6 +2410,7 @@
             switchLang('ru');
             renderHistoryUI();
             renderDraftSizes();
+            renderVipCodesManager();
         });
 
         function lockBodyScroll(locked) {
@@ -2602,6 +2757,55 @@
             lockBodyScroll(false);
         }
 
+        function exitVipSession() {
+            activeVipTier = null;
+            activeVipClientName = null;
+            const section = document.getElementById('vipSectionTier');
+            if (section) {
+                section.style.display = 'none';
+                section.classList.remove('vip-theme-silver', 'vip-theme-gold', 'vip-theme-platinum', 'vip-theme-black');
+            }
+        }
+
+        function applyVipTierVisuals(tier, clientName) {
+            const section = document.getElementById('vipSectionTier');
+            const badge = document.getElementById('vipTierBadge');
+            const grid = document.getElementById('vipTierGrid');
+            const clientNameEl = document.getElementById('vipClientNameDisplay');
+
+            if (!section) return;
+
+            section.classList.remove('vip-theme-silver', 'vip-theme-gold', 'vip-theme-platinum', 'vip-theme-black');
+
+            const normalizedTier = (tier || 'SILVER').toUpperCase();
+            if (normalizedTier === 'NONE' || normalizedTier === 'REVOKED') {
+                exitVipSession();
+                return;
+            }
+
+            activeVipTier = normalizedTier;
+            activeVipClientName = clientName || 'VIP GUEST';
+
+            section.classList.add(`vip-theme-${normalizedTier.toLowerCase()}`);
+
+            if (clientNameEl) {
+                clientNameEl.innerText = activeVipClientName;
+            }
+
+            if (badge) {
+                badge.innerText = `${normalizedTier} VIP ACCESS`;
+                badge.className = `vip-tier-badge tier-${normalizedTier.toLowerCase()}`;
+            }
+
+            if (grid) {
+                grid.innerHTML = vipTierContent[normalizedTier] || vipTierContent.SILVER;
+            }
+
+            section.style.display = 'block';
+            switchCurrency(currentCurrency);
+            renderHistoryUI();
+        }
+
         function openAuthModal() {
             const modal = document.getElementById('profileModal');
             modal.classList.add('active');
@@ -2664,7 +2868,7 @@
                 unified.push({
                     source: 'vip',
                     vipIndex: idx,
-                    email: o.email || 'VIP',
+                    email: o.email || o.clientName || 'VIP',
                     id: o.id,
                     item: o.item,
                     price: o.price,
@@ -2732,7 +2936,7 @@
                 return;
             }
 
-            const mergedCodes = { ...defaultVipCodes, ...vipDatabase };
+            const mergedCodes = { ...defaultVipEntries, ...vipDatabase };
             const matchedKey = Object.keys(mergedCodes).find(
                 key => String(key).trim().toUpperCase() === upperInput
             );
@@ -2743,27 +2947,19 @@
                 return;
             }
 
-            const tier = mergedCodes[matchedKey] || 'SILVER';
-            activeVipTier = tier;
+            const entry = normalizeVipEntry(mergedCodes[matchedKey]);
+            if (!entry.tier || entry.tier.toUpperCase() === 'NONE' || entry.tier.toUpperCase() === 'REVOKED') {
+                exitVipSession();
+                closeVipModal();
+                alert('VIP-статус по этому ключу отменён.');
+                return;
+            }
+
+            closeVipModal();
+            applyVipTierVisuals(entry.tier, entry.clientName);
 
             const section = document.getElementById('vipSectionTier');
-            const badge = document.getElementById('vipTierBadge');
-            const grid = document.getElementById('vipTierGrid');
-
-            if (badge) {
-                badge.innerText = `${tier} VIP ACCESS`;
-                badge.className = `vip-tier-badge tier-${tier.toLowerCase()}`;
-            }
-
-            if (grid) {
-                grid.innerHTML = vipTierContent[tier] || vipTierContent.SILVER;
-            }
-
             if (section) {
-                section.style.display = 'block';
-                closeVipModal();
-                switchCurrency(currentCurrency);
-                renderHistoryUI();
                 setTimeout(() => {
                     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 60);
@@ -2777,6 +2973,7 @@
                 price: price,
                 date: new Date().toLocaleDateString('ru-RU'),
                 tier: activeVipTier || 'SILVER',
+                clientName: activeVipClientName || 'VIP Guest',
                 email: currentUserEmail || '',
                 status: 'processing'
             };
@@ -2803,6 +3000,7 @@
             const message = encodeURIComponent(
                 `Здравствуйте, личный байер!\n\n` +
                 `Запрос на бронирование VIP-релиза:\n` +
+                `• Клиент: ${activeVipClientName || 'VIP Guest'} (${activeVipTier || 'VIP'})\n` +
                 `• Товар: ${itemName}\n` +
                 `• Цена: ${price}\n` +
                 `• Код заказа: ${newOrder.id}\n\n` +
@@ -2817,15 +3015,15 @@
             const t = i18n[currentLang] || i18n.ru;
 
             if (userOrders.length === 0) {
-                list.innerHTML = `<p style="text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);">${t.emptyHistoryText}</p>`;
+                list.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--vip-muted);">${t.emptyHistoryText}</p>`;
             } else {
                 list.innerHTML = userOrders.map(o => {
                     const st = resolveStatusBadge(o.status);
                     return `
                         <div class="history-item">
                             <div>
-                                <strong style="color: var(--accent-gold);">${o.id}</strong> • ${o.item}
-                                <div style="font-size: 10px; color: rgba(255,255,255,0.6);">${o.date} • ${o.price}</div>
+                                <strong style="color: var(--vip-accent);">${o.id}</strong> • ${o.item}
+                                <div style="font-size: 10px; color: var(--vip-muted);">${o.date} • ${o.price}</div>
                             </div>
                             <span class="order-status ${st.cssClass}">${st.label}</span>
                         </div>
@@ -3044,6 +3242,7 @@
                 uploadBtns.forEach(b => b.style.display = 'block');
                 sizeEditors.forEach(ed => ed.style.display = 'flex');
                 editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+                renderVipCodesManager();
                 renderHistoryUI();
                 closeAllDrawers();
                 adminPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3203,6 +3402,7 @@
 
         function createVipCode() {
             const code = document.getElementById('newVipCode').value.trim().toUpperCase();
+            const clientName = document.getElementById('newVipClientName').value.trim() || 'VIP Guest';
             const tier = document.getElementById('newVipTier').value;
 
             if (!code) {
@@ -3210,10 +3410,66 @@
                 return;
             }
 
-            vipDatabase[code] = tier;
+            vipDatabase[code] = { tier, clientName };
             localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
-            alert(`Успешно создан VIP-код ${code} (${tier})!`);
+            renderVipCodesManager();
+            alert(`Сохранено: ключ ${code} • ${clientName} • статус ${tier}`);
             document.getElementById('newVipCode').value = '';
+            document.getElementById('newVipClientName').value = '';
+        }
+
+        function updateVipCodeTier(code, newTier) {
+            const existing = normalizeVipEntry(vipDatabase[code]);
+            vipDatabase[code] = {
+                tier: newTier,
+                clientName: existing.clientName
+            };
+            localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
+            renderVipCodesManager();
+
+            if (newTier === 'NONE') {
+                exitVipSession();
+            } else if (activeVipClientName === existing.clientName) {
+                applyVipTierVisuals(newTier, existing.clientName);
+            }
+        }
+
+        function revokeVipStatusByCode(code) {
+            updateVipCodeTier(code, 'NONE');
+            alert(`VIP-статус для ключа ${code} отменён.`);
+        }
+
+        function renderVipCodesManager() {
+            const listEl = document.getElementById('vipCodesManagerList');
+            if (!listEl) return;
+
+            const merged = { ...defaultVipEntries, ...vipDatabase };
+            const keys = Object.keys(merged);
+            if (keys.length === 0) {
+                listEl.innerHTML = '';
+                return;
+            }
+
+            listEl.innerHTML = keys.map(code => {
+                const entry = normalizeVipEntry(merged[code]);
+                return `
+                    <div class="vip-code-row">
+                        <div>
+                            <strong>Ключ:</strong> ${code} • <strong>Клиент:</strong> ${entry.clientName}
+                        </div>
+                        <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                            <select onchange="updateVipCodeTier('${code}', this.value)" style="padding: 4px 6px; font-size: 11px;">
+                                <option value="SILVER" ${entry.tier === 'SILVER' ? 'selected' : ''}>SILVER</option>
+                                <option value="GOLD" ${entry.tier === 'GOLD' ? 'selected' : ''}>GOLD</option>
+                                <option value="PLATINUM" ${entry.tier === 'PLATINUM' ? 'selected' : ''}>PLATINUM</option>
+                                <option value="BLACK" ${entry.tier === 'BLACK' ? 'selected' : ''}>BLACK</option>
+                                <option value="NONE" ${entry.tier === 'NONE' ? 'selected' : ''}>NONE (Отменён)</option>
+                            </select>
+                            <button type="button" class="btn-luxury" style="padding: 4px 8px; font-size: 10px; border-color: #b30000; color: #b30000;" onclick="revokeVipStatusByCode('${code}')">Отменить VIP</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function createPromoCode() {
