@@ -1506,10 +1506,10 @@
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px; margin-bottom: 20px;">
-                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. VIP-ключи, имена клиентов, смена статуса и отмена VIP:</h5>
+                    <h5 style="margin-bottom: 10px; font-size: 12px; text-transform: uppercase;" data-i18n="adminVipTitle">1. VIP-ключи, имена и фамилии клиентов, редактирование и удаление:</h5>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
                         <input type="text" id="newVipCode" placeholder="Код (напр. 7777 или 0000)" style="padding: 6px 8px; font-size: 11px; width: 150px;">
-                        <input type="text" id="newVipClientName" placeholder="Имя Фамилия клиента (напр. Алия Токтогулова)" style="padding: 6px 8px; font-size: 11px; min-width: 210px;">
+                        <input type="text" id="newVipClientName" placeholder="Имя Фамилия клиента (напр. Алия Токтогулова)" style="padding: 6px 8px; font-size: 11px; min-width: 220px;">
                         <select id="newVipTier" style="padding: 6px 8px; font-size: 11px;">
                             <option value="SILVER">SILVER</option>
                             <option value="GOLD">GOLD</option>
@@ -1529,6 +1529,7 @@
                         <input type="number" id="newPromoDiscount" placeholder="% Скидки (напр. 10)" style="padding: 6px; font-size: 11px; width: 110px;">
                         <button class="btn-luxury" style="padding: 6px 12px; font-size: 10px;" onclick="createPromoCode()" data-i18n="btnCreatePromo">Создать промокод</button>
                     </div>
+                    <div class="vip-codes-manager-list" id="promoCodesManagerList"></div>
                 </div>
 
                 <div style="border-top: 1px solid var(--border-subtle); padding-top: 15px;">
@@ -1904,6 +1905,7 @@
         let isAdmin = false;
         let activeVipTier = null;
         let activeVipClientName = null;
+        let activeVipCodeKey = null;
         let userOrders = [];
         let appliedDiscountPercent = 0;
         let activePromoName = "";
@@ -1999,7 +2001,7 @@
                 adminSaveText: "СОХРАНИТЬ",
                 adminPanelTitle: "Панель Управления Сайтом, Каталогом и Кодами",
                 btnAddProduct: "+ Добавить новый товар в каталог",
-                adminVipTitle: "1. VIP-ключи, имена клиентов, смена статуса и отмена VIP:",
+                adminVipTitle: "1. VIP-ключи, имена и фамилии клиентов, редактирование и удаление:",
                 btnCreateVip: "Сохранить VIP-код",
                 adminPromoTitle: "2. Управление Промокодами на скидку:",
                 btnCreatePromo: "Создать промокод",
@@ -2068,7 +2070,7 @@
                 adminSaveText: "SAVE",
                 adminPanelTitle: "Site, Catalog & Codes Management Panel",
                 btnAddProduct: "+ Add New Catalog Item",
-                adminVipTitle: "1. VIP Keys, Client Names, Status & VIP Cancellation:",
+                adminVipTitle: "1. VIP Keys, Client Names, Editing & Deletion:",
                 btnCreateVip: "Save VIP Code",
                 adminPromoTitle: "2. Manage Discount Promos:",
                 btnCreatePromo: "Create Promo",
@@ -2137,7 +2139,7 @@
                 adminSaveText: "ENREGISTRER",
                 adminPanelTitle: "Panneau de Gestion des Codes et Promos",
                 btnAddProduct: "+ Ajouter un nouvel article",
-                adminVipTitle: "1. Codes VIP, Noms, Statuts & Annulation VIP:",
+                adminVipTitle: "1. Codes VIP, Noms, Modification & Suppression:",
                 btnCreateVip: "Enregistrer Code VIP",
                 adminPromoTitle: "2. Gérer les codes promo:",
                 btnCreatePromo: "Créer Promo",
@@ -2206,7 +2208,7 @@
                 adminSaveText: "GUARDAR",
                 adminPanelTitle: "Panel de Gestión de Códigos y Promos",
                 btnAddProduct: "+ Agregar nuevo producto",
-                adminVipTitle: "1. Códigos VIP, Nombres, Estado y Cancelación VIP:",
+                adminVipTitle: "1. Códigos VIP, Nombres, Edición y Eliminación:",
                 btnCreateVip: "Guardar Código VIP",
                 adminPromoTitle: "2. Gestionar códigos promocionales:",
                 btnCreatePromo: "Crear Promo",
@@ -2275,7 +2277,7 @@
                 adminSaveText: "保存",
                 adminPanelTitle: "兑换码与优惠券管理后台",
                 btnAddProduct: "+ 添加新目录商品",
-                adminVipTitle: "1. VIP密钥、客户姓名、等级与取消VIP：",
+                adminVipTitle: "1. VIP密钥、客户姓名、编辑与删除：",
                 btnCreateVip: "保存VIP密钥",
                 adminPromoTitle: "2. 管理折扣优惠码：",
                 btnCreatePromo: "创建优惠码",
@@ -2389,7 +2391,7 @@
             if (savedCodes) {
                 try {
                     const parsed = JSON.parse(savedCodes);
-                    vipDatabase = { ...defaultVipEntries, ...parsed };
+                    vipDatabase = { ...parsed };
                 } catch (_) {
                     vipDatabase = { ...defaultVipEntries };
                 }
@@ -2411,6 +2413,7 @@
             renderHistoryUI();
             renderDraftSizes();
             renderVipCodesManager();
+            renderPromoCodesManager();
         });
 
         function lockBodyScroll(locked) {
@@ -2760,6 +2763,7 @@
         function exitVipSession() {
             activeVipTier = null;
             activeVipClientName = null;
+            activeVipCodeKey = null;
             const section = document.getElementById('vipSectionTier');
             if (section) {
                 section.style.display = 'none';
@@ -2767,7 +2771,7 @@
             }
         }
 
-        function applyVipTierVisuals(tier, clientName) {
+        function applyVipTierVisuals(tier, clientName, codeKey = null) {
             const section = document.getElementById('vipSectionTier');
             const badge = document.getElementById('vipTierBadge');
             const grid = document.getElementById('vipTierGrid');
@@ -2785,6 +2789,7 @@
 
             activeVipTier = normalizedTier;
             activeVipClientName = clientName || 'VIP GUEST';
+            if (codeKey) activeVipCodeKey = codeKey;
 
             section.classList.add(`vip-theme-${normalizedTier.toLowerCase()}`);
 
@@ -2936,18 +2941,17 @@
                 return;
             }
 
-            const mergedCodes = { ...defaultVipEntries, ...vipDatabase };
-            const matchedKey = Object.keys(mergedCodes).find(
+            const matchedKey = Object.keys(vipDatabase).find(
                 key => String(key).trim().toUpperCase() === upperInput
             );
 
             if (!matchedKey) {
-                alert('Неверный VIP-код.');
+                alert('Неверный или удалённый VIP-код.');
                 if (inputEl) inputEl.select();
                 return;
             }
 
-            const entry = normalizeVipEntry(mergedCodes[matchedKey]);
+            const entry = normalizeVipEntry(vipDatabase[matchedKey]);
             if (!entry.tier || entry.tier.toUpperCase() === 'NONE' || entry.tier.toUpperCase() === 'REVOKED') {
                 exitVipSession();
                 closeVipModal();
@@ -2956,7 +2960,7 @@
             }
 
             closeVipModal();
-            applyVipTierVisuals(entry.tier, entry.clientName);
+            applyVipTierVisuals(entry.tier, entry.clientName, matchedKey);
 
             const section = document.getElementById('vipSectionTier');
             if (section) {
@@ -3156,13 +3160,13 @@
                 return;
             }
 
-            if (promoDatabase[input]) {
+            if (promoDatabase[input] !== undefined) {
                 appliedDiscountPercent = promoDatabase[input];
                 activePromoName = input;
                 statusEl.innerText = `ПРОМОКОД ${input} ПРИМЕНЕН: -${appliedDiscountPercent}%`;
                 updateCartUI();
             } else {
-                alert('Промокод не найден или недействителен.');
+                alert('Промокод не найден или удалён.');
             }
         }
 
@@ -3243,6 +3247,7 @@
                 sizeEditors.forEach(ed => ed.style.display = 'flex');
                 editables.forEach(el => el.setAttribute('contenteditable', 'true'));
                 renderVipCodesManager();
+                renderPromoCodesManager();
                 renderHistoryUI();
                 closeAllDrawers();
                 adminPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3418,6 +3423,58 @@
             document.getElementById('newVipClientName').value = '';
         }
 
+        function saveEditedVipCode(oldCode) {
+            const codeEl = document.getElementById(`editCode_${encodeURIComponent(oldCode)}`);
+            const nameEl = document.getElementById(`editName_${encodeURIComponent(oldCode)}`);
+            if (!codeEl || !nameEl) return;
+
+            const newCode = codeEl.innerText.trim().toUpperCase();
+            const newName = nameEl.innerText.trim() || 'VIP Guest';
+
+            if (!newCode) {
+                alert('VIP-код не может быть пустым.');
+                return;
+            }
+
+            const existingEntry = normalizeVipEntry(vipDatabase[oldCode]);
+            if (newCode !== oldCode) {
+                delete vipDatabase[oldCode];
+            }
+
+            vipDatabase[newCode] = {
+                tier: existingEntry.tier,
+                clientName: newName
+            };
+
+            localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
+
+            if (activeVipCodeKey === oldCode) {
+                activeVipCodeKey = newCode;
+                activeVipClientName = newName;
+                if (existingEntry.tier === 'NONE' || existingEntry.tier === 'REVOKED') {
+                    exitVipSession();
+                } else {
+                    applyVipTierVisuals(existingEntry.tier, newName, newCode);
+                }
+            }
+
+            renderVipCodesManager();
+            alert(`Сохранено: ключ ${newCode} • ${newName}`);
+        }
+
+        function deleteVipCode(code) {
+            if (!confirm(`Полностью удалить VIP-ключ "${code}"?`)) return;
+
+            delete vipDatabase[code];
+            localStorage.setItem('ar_buyer_vip_codes', JSON.stringify(vipDatabase));
+
+            if (activeVipCodeKey && activeVipCodeKey.toUpperCase() === String(code).toUpperCase()) {
+                exitVipSession();
+            }
+
+            renderVipCodesManager();
+        }
+
         function updateVipCodeTier(code, newTier) {
             const existing = normalizeVipEntry(vipDatabase[code]);
             vipDatabase[code] = {
@@ -3428,44 +3485,47 @@
             renderVipCodesManager();
 
             if (newTier === 'NONE') {
-                exitVipSession();
-            } else if (activeVipClientName === existing.clientName) {
-                applyVipTierVisuals(newTier, existing.clientName);
+                if (activeVipCodeKey === code) {
+                    exitVipSession();
+                }
+            } else if (activeVipCodeKey === code || activeVipClientName === existing.clientName) {
+                applyVipTierVisuals(newTier, existing.clientName, code);
             }
-        }
-
-        function revokeVipStatusByCode(code) {
-            updateVipCodeTier(code, 'NONE');
-            alert(`VIP-статус для ключа ${code} отменён.`);
         }
 
         function renderVipCodesManager() {
             const listEl = document.getElementById('vipCodesManagerList');
             if (!listEl) return;
 
-            const merged = { ...defaultVipEntries, ...vipDatabase };
-            const keys = Object.keys(merged);
+            const keys = Object.keys(vipDatabase);
             if (keys.length === 0) {
-                listEl.innerHTML = '';
+                listEl.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">Список VIP-ключей пуст.</p>`;
                 return;
             }
 
             listEl.innerHTML = keys.map(code => {
-                const entry = normalizeVipEntry(merged[code]);
+                const entry = normalizeVipEntry(vipDatabase[code]);
+                const safeId = encodeURIComponent(code);
+                const encodedCode = encodeURIComponent(code);
+
                 return `
                     <div class="vip-code-row">
-                        <div>
-                            <strong>Ключ:</strong> ${code} • <strong>Клиент:</strong> ${entry.clientName}
+                        <div style="flex: 1; min-width: 240px;">
+                            <strong>Ключ:</strong>
+                            <span contenteditable="true" id="editCode_${safeId}" style="background:#f4f0e8; padding:2px 6px; border-radius:3px; font-weight:600;">${code}</span>
+                            • <strong>Имя Фамилия:</strong>
+                            <span contenteditable="true" id="editName_${safeId}" style="background:#f4f0e8; padding:2px 6px; border-radius:3px;">${entry.clientName}</span>
                         </div>
                         <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-                            <select onchange="updateVipCodeTier('${code}', this.value)" style="padding: 4px 6px; font-size: 11px;">
+                            <select onchange="updateVipCodeTier(decodeURIComponent('${encodedCode}'), this.value)" style="padding: 4px 6px; font-size: 11px;">
                                 <option value="SILVER" ${entry.tier === 'SILVER' ? 'selected' : ''}>SILVER</option>
                                 <option value="GOLD" ${entry.tier === 'GOLD' ? 'selected' : ''}>GOLD</option>
                                 <option value="PLATINUM" ${entry.tier === 'PLATINUM' ? 'selected' : ''}>PLATINUM</option>
                                 <option value="BLACK" ${entry.tier === 'BLACK' ? 'selected' : ''}>BLACK</option>
                                 <option value="NONE" ${entry.tier === 'NONE' ? 'selected' : ''}>NONE (Отменён)</option>
                             </select>
-                            <button type="button" class="btn-luxury" style="padding: 4px 8px; font-size: 10px; border-color: #b30000; color: #b30000;" onclick="revokeVipStatusByCode('${code}')">Отменить VIP</button>
+                            <button type="button" class="btn-luxury" style="padding: 4px 8px; font-size: 10px;" onclick="saveEditedVipCode(decodeURIComponent('${encodedCode}'))">Сохранить</button>
+                            <button type="button" class="btn-luxury" style="padding: 4px 8px; font-size: 10px; border-color: #b30000; color: #b30000;" onclick="deleteVipCode(decodeURIComponent('${encodedCode}'))">Удалить</button>
                         </div>
                     </div>
                 `;
@@ -3474,7 +3534,7 @@
 
         function createPromoCode() {
             const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
-            const discount = parseInt(document.getElementById('newPromoDiscount').value);
+            const discount = parseInt(document.getElementById('newPromoDiscount').value, 10);
 
             if (!code || isNaN(discount) || discount <= 0 || discount > 100) {
                 alert('Введите корректный промокод и процент скидки (от 1 до 100)!');
@@ -3483,9 +3543,51 @@
 
             promoDatabase[code] = discount;
             localStorage.setItem('ar_buyer_promos', JSON.stringify(promoDatabase));
+            renderPromoCodesManager();
             alert(`Успешно создан промокод ${code} со скидкой ${discount}%!`);
             document.getElementById('newPromoCode').value = '';
             document.getElementById('newPromoDiscount').value = '';
+        }
+
+        function deletePromoCode(code) {
+            if (!confirm(`Удалить промокод "${code}"?`)) return;
+
+            delete promoDatabase[code];
+            localStorage.setItem('ar_buyer_promos', JSON.stringify(promoDatabase));
+
+            if (activePromoName === code) {
+                appliedDiscountPercent = 0;
+                activePromoName = "";
+                const statusEl = document.getElementById('promoDiscountStatus');
+                if (statusEl) statusEl.innerText = '';
+                updateCartUI();
+            }
+
+            renderPromoCodesManager();
+        }
+
+        function renderPromoCodesManager() {
+            const listEl = document.getElementById('promoCodesManagerList');
+            if (!listEl) return;
+
+            const codes = Object.keys(promoDatabase);
+            if (codes.length === 0) {
+                listEl.innerHTML = `<p style="font-size: 11px; color: var(--text-muted);">Активных промокодов нет.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = codes.map(code => {
+                const discount = promoDatabase[code];
+                const encodedCode = encodeURIComponent(code);
+                return `
+                    <div class="vip-code-row">
+                        <div>
+                            <strong>Промокод:</strong> <span style="font-weight:700; color:var(--brand-green);">${code}</span> • <strong>Скидка:</strong> -${discount}%
+                        </div>
+                        <button type="button" class="btn-luxury" style="padding: 4px 8px; font-size: 10px; border-color: #b30000; color: #b30000;" onclick="deletePromoCode(decodeURIComponent('${encodedCode}'))">Удалить</button>
+                    </div>
+                `;
+            }).join('');
         }
 
         function deleteCard(btn) {
